@@ -50,7 +50,7 @@ Three and a half weeks later, Ollama 0.40.18 (24 November) bumped its llama.cpp 
 * Jetsons in production, such as the crack-detection and logistics projects where TensorRT on Jetson went into my own work [7], are exactly the boxes that should not quietly fall off security updates. If one stays on JetPack 5, write that down as a decision, not a default.
 * After the reflash, rebuild your TensorRT engines and re-run your accuracy checks: the CUDA and TensorRT versions change with JetPack.
 
-![A Jetson AGX Orin developer kit: the kind of board that now needs a JetPack decision (photo: Auledas, CC BY 4.0, Wikimedia Commons)](./assets/img1-jetson.jpg)
+[![A Jetson AGX Orin developer kit: the kind of board that now needs a JetPack decision. Click for NVIDIA's JetPack 5 end-of-life announcement (photo: Auledas, CC BY 4.0, Wikimedia Commons)](./assets/img1-jetson.jpg)](https://forums.developer.nvidia.com/t/announcing-end-of-life-for-nvidia-jetpack-5-with-the-release-of-jetpack-5-1-8/387451)
 
 ## 2. Ultralytics: more accurate TensorRT INT8 and more flexible tiling
 
@@ -64,7 +64,7 @@ Three and a half weeks later, Ollama 0.40.18 (24 November) bumped its llama.cpp 
 * For large frames (aerial, inspection, high-resolution line cameras), try rectangular tiles that match the image's aspect ratio, with overlap so objects on tile borders aren't cut.
 * The INT8 change is for TensorRT 11 exports [5]; check which TensorRT version your device has before expecting it.
 
-![Find the cars at the bottom right: small objects in a large frame are where tiling helps (photo: BLM Utah, public domain, Wikimedia Commons)](./assets/img2-aerial.jpg)
+[![Ultralytics logo. Click for the v8.4.217 release notes (logo: Ultralytics)](./assets/img2-ultralytics.png)](https://github.com/ultralytics/ultralytics/releases/tag/v8.4.217)
 
 ## 3. OpenCV 5.1: one DNN engine, now with CUDA
 
@@ -79,7 +79,7 @@ Three and a half weeks later, Ollama 0.40.18 (24 November) bumped its llama.cpp 
 * If you store calibration flags as numbers or use fisheye models, re-run one calibration on 5.1 before trusting the old settings.
 * If you calibrate a camera on a robot arm from Python, `calibrateHandEye` is now available there [10].
 
-![Classic colour detection: a red traffic light and the mask that isolates it (screenshot: Jnspringman, CC BY-SA 4.0, Wikimedia Commons)](./assets/img3-opencv.jpg)
+[![OpenCV logo. Click for the OpenCV 5.1.0 change log and migration notes (logo: OpenCV, public domain, Wikimedia Commons)](./assets/img3-opencv.png)](https://github.com/opencv/opencv/wiki/OpenCV-Change-Logs)
 
 ## 4. PyTorch 2.15 drops Python 3.10, ExecuTorch goes down to microcontrollers
 
@@ -92,7 +92,7 @@ Three and a half weeks later, Ollama 0.40.18 (24 November) bumped its llama.cpp 
 * Before upgrading, check the Python version in your base images and CI.
 * If you have a sensor node with a Cortex-M class chip, ExecuTorch is now worth a test for small classifiers; start from the ExecuTorch documentation on the PyTorch site [14].
 
-![A Raspberry Pi Pico 2: its RP2350 chip has Arm Cortex-M33 cores, the microcontroller class ExecuTorch now reaches (photo: Profpcde, CC0, Wikimedia Commons)](./assets/img4-pico.jpg)
+[![PyTorch logo. Click for the PyTorch November 2026 newsletter (logo: PyTorch, BSD, Wikimedia Commons)](./assets/img4-pytorch.png)](https://pytorch.org/newsletter/november-2026/)
 
 ## 5. MCP moves to a fixed six-month release cycle
 
@@ -105,7 +105,7 @@ Three and a half weeks later, Ollama 0.40.18 (24 November) bumped its llama.cpp 
 * Put the soft freeze (about mid-December) and the beta window in your calendar if you want a feature in the March spec.
 * When the betas land, run them against the servers you already have, before the hard freeze.
 
-![Spec releases now come on a calendar: the last Tuesday of March and September (photo: Claudio Elias, public domain, Wikimedia Commons)](./assets/img5-calendar.jpg)
+[![How MCP connects: a host runs one MCP client per server, each over its own transport. Click for the release-cycle announcement (diagram: MCP developers, MIT, Wikimedia Commons)](./assets/img5-mcp.png)](https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/)
 
 ## The month in one table
 
