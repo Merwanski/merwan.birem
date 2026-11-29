@@ -1,6 +1,6 @@
 # Handoff: merwan.birem site
 
-_Last updated: 1 November 2026 (sessions of 18–25 October: housekeeping, #14.1–3, cream redesign, droplet timeline). Read this first in the next session._
+_Last updated: 29 November 2026 (roadmap sessions 1–2: housekeeping, SVG flags on Travels). Read this first in the next session._
 
 ## Goal
 
@@ -51,13 +51,15 @@ A personal brand, portfolio and **legacy site for my kids**, at https://merwansk
 
 ### 1b. Small follow-ups (offered, not started)
 - Company logos on the timeline (see 2 above).
-- Travels pages use emoji flags, which Windows shows as two letters. Switch them to the vendored SVGs in `public/flags/` (add the missing countries from flag-icons).
+- ~~Travels emoji flags~~: done 2026-11-29. `src/components/Flag.astro` turns the trip's `flag` emoji into its ISO code and shows `public/flags/<code>.svg`. The **full flag-icons 7.6.0 1x1 set** (271 countries) is vendored, so new trips need nothing.
 
 ### 2. Quick checks at the start
 - [x] Dependabot (2026-10-18): `npm audit fix` bumped source-map-js, and 30 stale alerts were dismissed after checking installed versions with `npm ls`. Only **#32 http-cache-semantics** is still open: it has no patch, the advisory says "through 4.2.0" and we have 4.3.0. Dismiss it as "inaccurate" if it's still there (the advisory has since been withdrawn).
 - [x] **Dependabot (2026-11-20)**: astro 7.3.5 → 7.4.13, `npm audit` reports 0 vulnerabilities. The vite, devalue and zod alerts were stale (the lockfile already had patched versions). If any of them is still open after merging, dismiss it as "inaccurate".
-- [ ] Delete the leftover folder `.claude/worktrees/agent-af79f44a3bd9cb2c5`. Claude's delete was blocked by auto mode, so Merwan needs to run `! rm -rf .claude/worktrees`.
-- [ ] Read the latest health report issue (label `health`).
+- [x] Leftover `.claude/worktrees` folder: gone (checked 2026-11-29).
+- [x] **2026-11-29**: November health report (#15) all green. 13 stale Dependabot alerts dismissed as "inaccurate" (lockfile: astro 7.4.13, vite 8.3.x, zod 4.6.7, devalue 6.0.3). 8 merged branches deleted (local and remote).
+- [ ] **Search Console sitemaps show "Couldn't fetch"** (screenshot on #15): the 3 entries were submitted as `/sitemap-index.xml`, `/projects` and `/`, which resolve to the domain root (`merwanski.github.io/sitemap-index.xml` = 404). Merwan removes the 3 entries and submits the full URL `https://merwanski.github.io/merwan.birem/sitemap-index.xml`. Check status on the next health report.
+- [ ] Read the latest health report issue (label `health`); the December one opens on 1 Dec and will likely flag trip freshness (last trip added 30 Sep, target ≤ 60 d).
 
 ### 3. If Merwan has provided content (#13)
 Swap the placeholders for the real files: put media in `public/projects/<id>/`, add them to `gallery` or `youtube`, and remove the matching `pending` entry in `src/content/projects/<id>.md`.
@@ -68,8 +70,8 @@ Merwan provides **one element per session**; Claude finishes it end to end (buil
 
 | # | Session | Merwan provides | Claude does | Status |
 |---|---|---|---|---|
-| 1 | **Housekeeping** | Run `! rm -rf .claude/worktrees` | Read the latest `health` issue, act on it, close stale Dependabot alerts | [ ] |
-| 2 | **Flags fix** | Nothing | Travels use the SVG flags in `public/flags/` instead of emoji (Windows shows two letters) | [ ] |
+| 1 | **Housekeeping** | Run `! rm -rf .claude/worktrees` | Read the latest `health` issue, act on it, close stale Dependabot alerts | [x] 2026-11-29 |
+| 2 | **Flags fix** | Nothing | Travels use the SVG flags in `public/flags/` instead of emoji (Windows shows two letters) | [x] 2026-11-29 |
 | 3 | **Logos** | Flanders Make + Institut Pascal logos (SVG/PNG, square-ish) *or* permission to fetch the official ones | `public/milestones/logos/`, set `logo:` on the 3 milestones, company logos on the timeline | [ ] |
 | 4 | **Profile photo** | One 4:5 portrait | Contact page (and home if it fits), optimised WebP | [ ] |
 | 5 | **ALARMM media** | Results video (YouTube link or file) + 3–6 images | Project page gallery, remove the `pending` entries | [ ] |

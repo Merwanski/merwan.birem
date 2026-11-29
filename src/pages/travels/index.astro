@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
 import TravelMap from '../../components/TravelMap.astro';
+import Flag from '../../components/Flag.astro';
 
 const B = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
@@ -20,7 +21,7 @@ const photosLogged = trips.reduce((sum, trip) => sum + trip.data.photos.length, 
 const mapTrips = trips.map(trip => ({
   lat: trip.data.lat,
   lng: trip.data.lng,
-  title: `${trip.data.flag} ${trip.data.city}, ${trip.data.country}`,
+  title: `${trip.data.city}, ${trip.data.country}`,
   subtitle: trip.data.date.toLocaleDateString('en-GB', { year: 'numeric', month: 'short' }),
   href: `${B}travels/${trip.id}`,
 }));
@@ -81,7 +82,7 @@ const tagColors: Record<string, string> = {
         {Object.entries(byCountry).map(([country, countryTrips]) => (
           <div>
             <div class="flex items-center gap-2 mb-4">
-              <span class="text-xl">{countryTrips[0].data.flag}</span>
+              <Flag emoji={countryTrips[0].data.flag} size={22} class="text-xl" />
               <h2 class="text-base font-medium text-[var(--color-ink)]">{country}</h2>
             </div>
             <div class="focus-list space-y-4">
