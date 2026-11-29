@@ -15,7 +15,9 @@ export async function getStaticPaths() {
 const { trip } = Astro.props;
 const { Content } = await render(trip);
 const B = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const dateLabel = trip.data.date.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' });
+const dateLabel = trip.data.date.toLocaleDateString('en-GB', trip.data.precision === 'month'
+  ? { year: 'numeric', month: 'long' }
+  : { year: 'numeric', month: 'long', day: 'numeric' });
 ---
 
 <Layout title={`${trip.data.city}, ${trip.data.country}`} description={trip.data.highlights}>

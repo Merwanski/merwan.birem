@@ -101,6 +101,7 @@ const categories = [...new Set(asc.map((m) => m.data.category))];
                 style={`border-radius: 50% 50% 50% 0; transform: rotate(${up ? -45 : 135}deg)`} aria-hidden="true"></span>
               <span class="absolute inset-[3px] flex items-center justify-center rounded-full overflow-hidden bg-[var(--color-surface)] text-[var(--color-ink)]">
                 {b?.kind === 'flag' && <img src={`${B}flags/${b.value}.svg`} alt="" width="24" height="24" class="w-full h-full object-cover" />}
+                {b?.kind === 'logo-fill' && <img src={`${B}milestones/logos/${b.value}`} alt="" width="24" height="24" class="w-full h-full object-cover" />}
                 {b?.kind === 'logo' && <img src={`${B}milestones/logos/${b.value}`} alt="" width="24" height="24" class="w-full h-full object-contain bg-white p-0.5" />}
                 {b?.kind === 'icon' && ICONS[b.value] && (
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5" aria-hidden="true"><path d={ICONS[b.value]} /></svg>

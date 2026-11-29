@@ -82,7 +82,7 @@ Merwan provides **one element per session**; Claude finishes it end to end (buil
 | 10 | **Projects batch D** | Same — HiL Setup, Indoor Drone Inspection, Locator, Mecha 4.0 / P-Laser, Blind Spot Detection | Same | [ ] |
 | 11 | **Impossible List** | Your own goals (replace the copied ones): each done / not done, public / private | Rewrite `src/content/impossible-list/`, drop the "under construction" banner | [ ] |
 | 12 | **Personal milestones** | 3–5 moments (year + one line + optional photo). **Privacy rule**: year and country only, no birth dates, no kids' names or schools, no addresses | Add to `src/content/milestones/` | [ ] |
-| 13+ | **Travels backlog (#4)** | One trip per session in `inbox/travels/YYYY-MM-DD-City-Country/` (photos + a few lines of notes) | Pipeline runs; check text and pin. Once 5+ countries: build the visited-countries panel | [ ] |
+| 13+ | **Travels backlog (#4)** | One trip per session in `inbox/travels/YYYY-MM-DD-City-Country/` (photos + a few lines of notes) | Pipeline runs; check text and pin. Once 5+ countries: build the visited-countries panel | [~] 2026-11-29: 11 trips added (Murol/Chambon, Bouharoune, Versailles, Dec 2011 road trip Geneva→Bern→Zurich→Stuttgart→Frankfurt→Amsterdam→Brussels, Barcelona). Now 8 countries, so the panel (#14.4) is unblocked. Trips accept `precision: month` when the day is unknown (Barcelona). |
 
 Optional, any time: fix the CV at its source (no phone, no village); ask GitHub Support to purge cached views and old PR refs (#1–#19) after the 2026-11-19 history rewrite.
 

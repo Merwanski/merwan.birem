@@ -30,8 +30,9 @@ const milestones = defineCollection({
     // How precisely the date is known: shown as "2011", "Sep 2010" or "20 Jun 2026"
     precision: z.enum(['year', 'month', 'day']).default('day'),
     // Badge on the timeline dot: "flag:be" (public/flags/be.svg), "logo:file.svg"
-    // (public/milestones/logos/), "icon:paper|degree|globe|rocket" or "text:FM"
-    icon: z.string().regex(/^(flag|logo|icon|text):.+$/).optional(),
+    // (public/milestones/logos/), "logo-fill:file.png" (same folder, full-bleed
+    // square that fills the whole pin), "icon:paper|degree|globe|rocket" or "text:FM"
+    icon: z.string().regex(/^(flag|logo|logo-fill|icon|text):.+$/).optional(),
   }),
 });
 
@@ -61,6 +62,8 @@ const travels = defineCollection({
     tags: z.array(z.string()).default([]),
     cover: z.string().nullable().optional(),
     photos: z.array(z.string()).default([]),
+    // "month" when the exact day is not known: shown as "December 2011"
+    precision: z.enum(['month', 'day']).default('day'),
   }),
 });
 
