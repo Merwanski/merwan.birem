@@ -72,7 +72,7 @@ Merwan provides **one element per session**; Claude finishes it end to end (buil
 |---|---|---|---|---|
 | 1 | **Housekeeping** | Run `! rm -rf .claude/worktrees` | Read the latest `health` issue, act on it, close stale Dependabot alerts | [x] 2026-11-29 |
 | 2 | **Flags fix** | Nothing | Travels use the SVG flags in `public/flags/` instead of emoji (Windows shows two letters) | [x] 2026-11-29 |
-| 3 | **Logos** | Flanders Make + Institut Pascal logos (SVG/PNG, square-ish) *or* permission to fetch the official ones | `public/milestones/logos/`, set `logo:` on the 3 milestones, company logos on the timeline | [ ] |
+| 3 | **Logos** | Flanders Make + Institut Pascal logos (SVG/PNG, square-ish) *or* permission to fetch the official ones | `public/milestones/logos/`, set `logo:` on the 3 milestones, company logos on the timeline | [x] 2026-11-29: FM (symbol on brand teal #00bdaf, from flandersmake.be), Institut Pascal (P mark, institutpascal.uca.fr), Flanders' DRIVE (2013 wordmark via Wayback Machine; too wide to read at pin size). **LASMEA not found online**: Merwan to provide |
 | 4 | **Profile photo** | One 4:5 portrait | Contact page (and home if it fits), optimised WebP | [ ] |
 | 5 | **ALARMM media** | Results video (YouTube link or file) + 3–6 images | Project page gallery, remove the `pending` entries | [ ] |
 | 6 | **ROBOCONS media** | 3–6 prototype images | Same as 5; replaces the "Coming soon" card on the home page | [ ] |
