@@ -62,6 +62,8 @@ const travels = defineCollection({
     tags: z.array(z.string()).default([]),
     cover: z.string().nullable().optional(),
     photos: z.array(z.string()).default([]),
+    // "month" when the exact day is not known: shown as "December 2011"
+    precision: z.enum(['month', 'day']).default('day'),
   }),
 });
 
