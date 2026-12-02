@@ -66,6 +66,9 @@ const B = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const mediumId = (url: string) => url.split('?')[0].replace(/\/$/, '').split('-').pop() ?? url;
 const sitePosts = (await getCollection('blog')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const onSite = new Set(sitePosts.filter(p => p.data.medium_url).map(p => mediumId(p.data.medium_url)));
+// Fallback for site posts whose medium_url hasn't been filled in yet: match on the title.
+const normTitle = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const onSiteTitles = new Set(sitePosts.map(p => normTitle(p.data.title)));
 const MEDIUM_ONLY = 'More on Medium';
 const items = [
   ...sitePosts.map(p => ({
@@ -74,7 +77,7 @@ const items = [
     tags: p.data.tags.slice(0, 4), category: p.data.category, hero: p.data.hero ?? p.data.thumb, heroAlt: p.data.hero_alt,
     image: null as string | null, readingTime: null as string | null,
   })),
-  ...posts.filter(p => !onSite.has(mediumId(p.url))).map(p => ({
+  ...posts.filter(p => !onSite.has(mediumId(p.url)) && !onSiteTitles.has(normTitle(p.title))).map(p => ({
     key: p.url, title: p.title, href: p.url, external: true, date: p.date, summary: p.summary,
     tags: p.tags, category: MEDIUM_ONLY, hero: undefined, heroAlt: '', image: p.image ?? null, readingTime: p.readingTime ?? null,
   })),
