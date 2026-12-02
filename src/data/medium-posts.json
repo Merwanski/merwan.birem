@@ -1,5 +1,33 @@
 [
   {
+    "title": "What Changed for AI Builders in November 2026?",
+    "url": "https://just-merwan.medium.com/what-changed-for-ai-builders-in-november-2026-d441a831d1a4",
+    "date": "2026-11-29",
+    "summary": "",
+    "tags": [
+      "ai",
+      "edge-computing",
+      "computer-vision",
+      "news"
+    ],
+    "readingTime": null,
+    "image": "https://cdn-images-1.medium.com/max/1024/1*brpKV5520Ba8UVWzYu6HaA.png"
+  },
+  {
+    "title": "Responsible AI in Practice: Debugging a Vision Model for Errors, Fairness and Explainability",
+    "url": "https://just-merwan.medium.com/responsible-ai-in-practice-debugging-a-vision-model-for-errors-fairness-and-explainability-38eb69c2ee3c",
+    "date": "2026-11-17",
+    "summary": "",
+    "tags": [
+      "machine-learning",
+      "computer-vision",
+      "data-science",
+      "object-detection"
+    ],
+    "readingTime": null,
+    "image": "https://cdn-images-1.medium.com/max/1024/1*pjnuKXxhEDxYfVAGzZn_Rg.png"
+  },
+  {
     "title": "How to Give a Project Update Leadership Remembers",
     "url": "https://just-merwan.medium.com/how-to-give-a-project-update-leadership-remembers-f4059c8bc62c",
     "date": "2026-11-09",
@@ -110,33 +138,5 @@
     ],
     "readingTime": null,
     "image": "https://cdn-images-1.medium.com/max/1600/1*i9qZ6aXvtBBonnDoqmsnaA.png"
-  },
-  {
-    "title": "I Built My Content Studio on a Jetson: n8n, Playwright and Local LLMs in 40 Minutes",
-    "url": "https://just-merwan.medium.com/i-built-my-content-studio-on-a-jetson-n8n-playwright-and-local-llms-in-40-minutes-bdb5dde543c3",
-    "date": "2026-10-13",
-    "summary": "AI Systems",
-    "tags": [
-      "nvidia-jetson",
-      "llm",
-      "automation",
-      "n8n-workflow"
-    ],
-    "readingTime": null,
-    "image": "https://cdn-images-1.medium.com/max/1600/1*iqC8KAG3G_M6FvsB2sq5sw.png"
-  },
-  {
-    "title": "Particle Filters Explained: When the Kalman Filter Isn’t Enough",
-    "url": "https://just-merwan.medium.com/particle-filters-explained-when-the-kalman-filter-isnt-enough-2f6f93c16465",
-    "date": "2026-10-09",
-    "summary": "AI Update & More",
-    "tags": [
-      "localization",
-      "state-estimation",
-      "robotics",
-      "python"
-    ],
-    "readingTime": null,
-    "image": "https://cdn-images-1.medium.com/max/1536/1*U_fz8u1c35RhbHKrSh-IiQ.png"
   }
 ]
