@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import { getCollection, render } from 'astro:content';
 import TravelMap from '../../components/TravelMap.astro';
 import Flag from '../../components/Flag.astro';
+import { loadTravels, tripHref, coverOf, monthLabel, url, round2 } from '../../lib/travels';
 
 export async function getStaticPaths() {
   const trips = await getCollection('travels');
@@ -18,9 +19,22 @@ const B = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const dateLabel = trip.data.date.toLocaleDateString('en-GB', trip.data.precision === 'month'
   ? { year: 'numeric', month: 'long' }
   : { year: 'numeric', month: 'long', day: 'numeric' });
+
+// Hero first, then the other photos; the viewer pages through them in this order
+const hero = trip.data.cover ?? trip.data.photos[0] ?? null;
+const photos = [hero, ...trip.data.photos.filter(p => p !== hero)].filter(Boolean).map(p => url(p)!);
+const alt = `${trip.data.city}, ${trip.data.country}`;
+
+// Previous / next trip in date order, and the trip's place in its journey
+const { trips, journeys } = await loadTravels();
+const i = trips.findIndex(t => t.id === trip.id);
+const prev = trips[i - 1];
+const next = trips[i + 1];
+const journey = journeys.find(j => j.name === trip.data.journey);
+const stopNo = journey ? journey.stops.findIndex(s => s.id === trip.id) + 1 : 0;
 ---
 
-<Layout title={`${trip.data.city}, ${trip.data.country}`} description={trip.data.highlights}>
+<Layout title={alt} description={trip.data.highlights}>
 
   <div class="mb-4">
     <a href={`${B}travels`} class="text-xs text-[var(--color-muted)] hover:text-[var(--color-accent)] transition-colors">
@@ -31,11 +45,33 @@ const dateLabel = trip.data.date.toLocaleDateString('en-GB', trip.data.precision
   <article>
     <div class="flex items-center gap-2 mb-1">
       <Flag emoji={trip.data.flag} size={26} class="text-2xl" />
-      <h1 class="text-2xl font-semibold tracking-tight text-[var(--color-ink)]">{trip.data.city}, {trip.data.country}</h1>
+      <h1 class="text-2xl font-semibold tracking-tight text-[var(--color-ink)]">{alt}</h1>
     </div>
-    <p class="text-sm text-[var(--color-faint)] mb-6">{dateLabel}</p>
+    <p class="text-sm text-[var(--color-faint)] mb-6">
+      {dateLabel}
+      {journey && (
+        <span class="ml-2 inline-flex items-center gap-1 rounded-full bg-accent-soft text-accent px-2 py-0.5 text-xs font-medium">
+          Stop {stopNo} of {journey.stops.length} · {journey.name}
+        </span>
+      )}
+    </p>
 
-    <p class="text-[var(--color-muted)] leading-relaxed mb-6">{trip.data.highlights}</p>
+    {photos.length > 0 && (
+      <button type="button" data-photo="0" class="group block w-full mb-2 overflow-hidden rounded-xl bg-surface-2 cursor-zoom-in" aria-label={`Open photo 1 of ${photos.length}`}>
+        <img src={photos[0]} alt={alt} class="w-full max-h-[65vh] aspect-[16/10] object-cover transition-transform duration-700 group-hover:scale-[1.02]" />
+      </button>
+    )}
+    {photos.length > 1 && (
+      <div class="grid grid-cols-3 sm:grid-cols-4 gap-2 mb-8">
+        {photos.slice(1).map((src, n) => (
+          <button type="button" data-photo={n + 1} class="group overflow-hidden rounded-lg bg-surface-2 cursor-zoom-in" aria-label={`Open photo ${n + 2} of ${photos.length}`}>
+            <img src={src} alt={alt} loading="lazy" class="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105" />
+          </button>
+        ))}
+      </div>
+    )}
+
+    <p class="text-[var(--color-muted)] leading-relaxed mb-6 mt-6">{trip.data.highlights}</p>
 
     <div class="flex flex-wrap gap-1.5 mb-8">
       {trip.data.tags.map(tag => (
@@ -43,22 +79,9 @@ const dateLabel = trip.data.date.toLocaleDateString('en-GB', trip.data.precision
       ))}
     </div>
 
-    {trip.data.photos.length > 0 && (
-      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-8">
-        {trip.data.photos.map(photo => (
-          <img
-            src={`${B}${photo.replace(/^\//, '')}`}
-            alt={`${trip.data.city}, ${trip.data.country}`}
-            class="w-full h-40 object-cover rounded-md"
-            loading="lazy"
-          />
-        ))}
-      </div>
-    )}
-
     <TravelMap
-      trips={[{ lat: trip.data.lat, lng: trip.data.lng, title: trip.data.city, href: '#' }]}
-      height="280px"
+      trips={[{ lat: round2(trip.data.lat), lng: round2(trip.data.lng), title: trip.data.city, href: '#' }]}
+      height="260px"
       zoom={11}
     />
 
@@ -66,4 +89,78 @@ const dateLabel = trip.data.date.toLocaleDateString('en-GB', trip.data.precision
       <Content />
     </div>
   </article>
+
+  {(prev || next) && (
+    <nav aria-label="Other trips" class="focus-list grid sm:grid-cols-2 gap-3 mt-12 pt-8 border-t border-[var(--color-border)]">
+      {[{ t: prev, label: '← Previous trip' }, { t: next, label: 'Next trip →' }].map(({ t, label }, k) => t ? (
+        <a href={tripHref(t)} class={`group flex items-center gap-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-3 hover:border-faint transition-colors ${k === 1 ? 'sm:flex-row-reverse sm:text-right sm:col-start-2' : ''}`}>
+          <span class="w-16 h-16 shrink-0 overflow-hidden rounded-lg bg-surface-2">
+            {coverOf(t) && <img src={coverOf(t)} alt="" loading="lazy" class="w-full h-full object-cover" />}
+          </span>
+          <span class="min-w-0">
+            <span class="block text-xs text-[var(--color-faint)]">{label}</span>
+            <span class="flex items-center gap-1.5 font-medium truncate group-hover:text-accent">
+              <Flag emoji={t.data.flag} size={14} class="rounded-full shrink-0" />{t.data.city}
+            </span>
+            <span class="block text-xs font-mono text-[var(--color-faint)]">{monthLabel(t)}</span>
+          </span>
+        </a>
+      ) : null)}
+    </nav>
+  )}
+
+  {photos.length > 0 && (
+    <dialog id="viewer" data-photos={JSON.stringify(photos)} aria-label={`Photos of ${alt}`}
+      class="m-0 w-screen h-dvh max-w-none max-h-none bg-black/95 p-0 text-white backdrop:bg-black/80">
+      <div class="relative flex h-full w-full items-center justify-center select-none" data-stage>
+        <img data-img src={photos[0]} alt={alt} class="max-h-[88vh] max-w-[94vw] object-contain" />
+        <span data-count class="absolute top-4 left-4 text-sm font-mono text-white/70" aria-live="polite"></span>
+        <button type="button" data-close class="absolute top-3 right-3 grid place-items-center w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-2xl leading-none" aria-label="Close">×</button>
+        {photos.length > 1 && (
+          <>
+            <button type="button" data-step="-1" class="absolute left-3 top-1/2 -translate-y-1/2 grid place-items-center w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-xl" aria-label="Previous photo">←</button>
+            <button type="button" data-step="1" class="absolute right-3 top-1/2 -translate-y-1/2 grid place-items-center w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-xl" aria-label="Next photo">→</button>
+          </>
+        )}
+      </div>
+    </dialog>
+  )}
 </Layout>
+
+<script>
+  // Full-screen photo viewer: arrow keys, swipe, Esc (native <dialog> handles Esc and focus)
+  const dlg = document.getElementById('viewer') as HTMLDialogElement | null;
+  if (dlg) {
+    const photos = JSON.parse(dlg.dataset.photos!) as string[];
+    const img = dlg.querySelector<HTMLImageElement>('[data-img]')!;
+    const count = dlg.querySelector<HTMLElement>('[data-count]')!;
+    let at = 0;
+    const show = (n: number) => {
+      at = (n + photos.length) % photos.length;
+      img.src = photos[at];
+      count.textContent = `${at + 1} / ${photos.length}`;
+      [1, -1].forEach((d) => { const pre = new Image(); pre.src = photos[(at + d + photos.length) % photos.length]; });
+    };
+    document.querySelectorAll<HTMLButtonElement>('[data-photo]').forEach((b) =>
+      b.addEventListener('click', () => { show(Number(b.dataset.photo)); dlg.showModal(); }));
+    dlg.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) =>
+      b.addEventListener('click', (e) => { e.stopPropagation(); show(at + Number(b.dataset.step)); }));
+    dlg.querySelector('[data-close]')!.addEventListener('click', () => dlg.close());
+    // click on the dark background closes
+    dlg.querySelector('[data-stage]')!.addEventListener('click', (e) => { if (e.target === e.currentTarget) dlg.close(); });
+    dlg.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') show(at + 1);
+      if (e.key === 'ArrowLeft') show(at - 1);
+    });
+    let x0: number | null = null;
+    dlg.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') x0 = e.clientX; });
+    dlg.addEventListener('pointerup', (e) => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0;
+      x0 = null;
+      if (Math.abs(dx) > 40) show(at + (dx < 0 ? 1 : -1));
+    });
+    dlg.addEventListener('close', () => document.documentElement.style.removeProperty('overflow'));
+    dlg.addEventListener('toggle', () => { if (dlg.open) document.documentElement.style.overflow = 'hidden'; });
+  }
+</script>
