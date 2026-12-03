@@ -1,126 +1,107 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { getCollection } from 'astro:content';
-import TravelMap from '../../components/TravelMap.astro';
 import Flag from '../../components/Flag.astro';
+import TravelOverviewMap from '../../components/travels/TravelOverviewMap.astro';
+import { loadTravels, tripHref, url, monthLabel } from '../../lib/travels';
 
-const B = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const { trips, countries, stats } = await loadTravels();
 
-const allTrips = await getCollection('travels');
-const trips = allTrips.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-
-const byCountry = trips.reduce<Record<string, typeof trips>>((acc, trip) => {
-  (acc[trip.data.country] ??= []).push(trip);
-  return acc;
-}, {});
-
-const TOTAL_COUNTRIES = 195; // UN member + observer states, for the "of the world" stat
-const countriesVisited = Object.keys(byCountry).length;
-const photosLogged = trips.reduce((sum, trip) => sum + trip.data.photos.length, 0);
-
-const mapTrips = trips.map(trip => ({
-  lat: trip.data.lat,
-  lng: trip.data.lng,
-  title: `${trip.data.city}, ${trip.data.country}`,
-  subtitle: trip.data.date.toLocaleDateString('en-GB', { year: 'numeric', month: 'short' }),
-  href: `${B}travels/${trip.id}`,
-}));
-
-const sky = 'bg-tint-sky text-tint-sky-ink';
-const navy = 'bg-tint-navy text-tint-navy-ink';
-const warm = 'bg-warning-soft text-warning';
-const home = 'bg-success-soft text-success';
-const tagColors: Record<string, string> = {
-  Nature: sky, Adventure: sky, Aurora: sky,
-  Culture: navy, History: navy, Architecture: navy, Art: navy,
-  Food: warm, Desert: warm,
-  Home: home, Family: home,
-};
+const TOTAL_COUNTRIES = 195; // UN member + observer states
+// Best two photos per trip (the pipeline puts the best first), newest trips first
+const wall = [...trips].reverse().flatMap((t) => {
+  const first = t.data.cover ?? t.data.photos[0];
+  const second = t.data.photos.find((p) => p !== first);
+  return [first, second].filter(Boolean).map((p) => ({ t, src: url(p)!, slug: countries.find((c) => c.name === t.data.country)!.slug }));
+});
+const years = [...new Set(trips.map((t) => t.data.date.getFullYear()))].reverse();
 ---
 
-<Layout title="Travels" description="Places Merwan Birem has explored around the world.">
-  <div class="max-w-2xl">
-
-    <div class="mb-10">
+<Layout title="Travels" description="Places Merwan Birem has explored around the world." wide>
+  <header class="mb-6 flex flex-wrap items-end justify-between gap-4">
+    <div class="max-w-xl">
       <h1 class="text-2xl font-semibold tracking-tight mb-2">Travels</h1>
-      <p class="text-[var(--color-muted)] leading-relaxed">
-        A few places that left a mark. Every trip teaches something the lab never could.
-      </p>
+      <p class="text-[var(--color-muted)] leading-relaxed">A few places that left a mark. Every trip teaches something the lab never could.</p>
     </div>
-
     {trips.length > 0 && (
-      <div class="flex gap-6 mb-10 p-4 bg-[var(--color-surface)] rounded-lg border border-[var(--color-border)]">
-        <div class="text-center">
-          <div class="text-2xl font-semibold">{countriesVisited}<span class="text-sm font-normal text-[var(--color-faint)]">/{TOTAL_COUNTRIES}</span></div>
-          <div class="text-xs text-[var(--color-faint)] mt-0.5">Countries</div>
-        </div>
-        <div class="w-px bg-[var(--color-border)]"></div>
-        <div class="text-center">
-          <div class="text-2xl font-semibold">{trips.length}</div>
-          <div class="text-xs text-[var(--color-faint)] mt-0.5">Trips</div>
-        </div>
-        <div class="w-px bg-[var(--color-border)]"></div>
-        <div class="text-center">
-          <div class="text-2xl font-semibold">{photosLogged}</div>
-          <div class="text-xs text-[var(--color-faint)] mt-0.5">Photos</div>
-        </div>
-      </div>
-    )}
-
-    {trips.length > 0 && (
-      <div class="mb-10">
-        <TravelMap trips={mapTrips} height="360px" />
-      </div>
-    )}
-
-    {trips.length === 0 ? (
-      <p class="text-[var(--color-muted)] text-sm italic">
-        No trips logged yet — drop a folder into <code class="font-mono text-xs bg-surface-2 px-1.5 py-0.5 rounded">inbox/travels/</code> named <code class="font-mono text-xs bg-surface-2 px-1.5 py-0.5 rounded">YYYY-MM-DD-city-country</code> with photos (and optionally notes.md).
+      <p class="text-sm text-[var(--color-muted)]">
+        <strong class="text-[var(--color-ink)]">{stats.countries}</strong><span class="text-[var(--color-faint)]">/{TOTAL_COUNTRIES}</span> countries ·
+        <strong class="text-[var(--color-ink)]">{stats.trips}</strong> trips ·
+        <strong class="text-[var(--color-ink)]">{stats.photos}</strong> photos · since {stats.firstYear}
       </p>
-    ) : (
-      <div class="focus-scope space-y-10">
-        {Object.entries(byCountry).map(([country, countryTrips]) => (
-          <div>
-            <div class="flex items-center gap-2 mb-4">
-              <Flag emoji={countryTrips[0].data.flag} size={22} class="text-xl" />
-              <h2 class="text-base font-medium text-[var(--color-ink)]">{country}</h2>
-            </div>
-            <div class="focus-list space-y-4">
-              {countryTrips.map(trip => (
-                <a href={`${B}travels/${trip.id}`} class="flex gap-4 border border-[var(--color-border)] rounded-lg p-5 hover:border-faint transition-colors">
-                  {trip.data.cover && (
-                    <img
-                      src={`${B}${trip.data.cover.replace(/^\//, '')}`}
-                      alt=""
-                      class="w-16 h-16 rounded-md object-cover shrink-0"
-                      loading="lazy"
-                    />
-                  )}
-                  <div class="min-w-0">
-                    <div class="flex items-start justify-between gap-4 mb-2">
-                      <h3 class="text-base font-medium text-[var(--color-ink)]">{trip.data.city}</h3>
-                      <span class="text-xs font-mono text-[var(--color-faint)] shrink-0 pt-0.5">
-                        {trip.data.date.toLocaleDateString('en-GB', { year: 'numeric', month: 'short' })}
-                      </span>
-                    </div>
-                    <p class="text-sm text-[var(--color-muted)] leading-relaxed mb-3 line-clamp-2">{trip.data.highlights}</p>
-                    <div class="flex flex-wrap gap-1.5">
-                      {trip.data.tags.map(tag => (
-                        <span class={`text-[10px] px-1.5 py-0.5 rounded ${tagColors[tag] ?? 'bg-surface-2 text-muted'}`}>{tag}</span>
-                      ))}
-                    </div>
-                  </div>
-                </a>
-              ))}
-            </div>
-          </div>
+    )}
+  </header>
+
+  {trips.length === 0 ? (
+    <p class="text-[var(--color-muted)] text-sm italic">
+      No trips logged yet — drop a folder into <code class="font-mono text-xs bg-surface-2 px-1.5 py-0.5 rounded">inbox/travels/</code> named <code class="font-mono text-xs bg-surface-2 px-1.5 py-0.5 rounded">YYYY-MM-DD-city-country</code> with photos (and optionally notes.md).
+    </p>
+  ) : (
+    <>
+      <div class="grid lg:grid-cols-[1fr_15rem] gap-6 mb-8">
+        <TravelOverviewMap trips={trips} countries={countries} />
+        <aside>
+          <h2 class="heading-label mb-3">In the order I first went</h2>
+          <ol class="focus-list grid sm:grid-cols-2 lg:grid-cols-1 gap-1">
+            {countries.map((c, i) => (
+              <li>
+                <button type="button" data-country={c.slug} aria-pressed="false"
+                  class="w-full flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-sm hover:bg-surface-2 aria-pressed:bg-accent-soft aria-pressed:text-accent transition-colors">
+                  <span class="text-[10px] font-mono text-[var(--color-faint)] w-4">{i + 1}</span>
+                  <Flag emoji={c.flag} size={20} class="rounded-full" />
+                  <span class="flex-1 truncate">{c.name}</span>
+                  <span class="text-[10px] font-mono text-[var(--color-faint)]" title={`First visit ${c.firstYear}, ${c.trips} trip${c.trips > 1 ? 's' : ''}`}>{c.firstYear} · {c.trips}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </aside>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 mb-5" role="group" aria-label="Filter photos by year">
+        <button type="button" data-year="" aria-pressed="true" class="chip aria-pressed:bg-accent aria-pressed:text-on-accent">All years</button>
+        {years.map((y) => <button type="button" data-year={y} aria-pressed="false" class="chip aria-pressed:bg-accent aria-pressed:text-on-accent">{y}</button>)}
+        <span id="wall-status" class="ml-auto text-xs text-[var(--color-faint)]" aria-live="polite"></span>
+      </div>
+
+      <div id="wall" class="focus-list columns-2 md:columns-3 lg:columns-4 gap-3 [&>*]:mb-3">
+        {wall.map(({ t, src, slug }) => (
+          <a href={tripHref(t)} data-y={t.data.date.getFullYear()} data-c={slug}
+            class="group relative block break-inside-avoid overflow-hidden rounded-lg bg-surface-2">
+            <img src={src} alt={`${t.data.city}, ${t.data.country}`} loading="lazy" class="w-full h-auto transition-transform duration-500 group-hover:scale-105" />
+            <span class="absolute inset-x-0 bottom-0 flex items-end gap-2 bg-gradient-to-t from-black/70 to-transparent p-3 pt-10 text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">
+              <Flag emoji={t.data.flag} size={16} class="rounded-full shrink-0" />
+              <span class="text-sm font-medium leading-tight">{t.data.city}<br /><span class="text-[11px] font-normal opacity-80">{monthLabel(t)}{t.data.journey && ` · ${t.data.journey}`}</span></span>
+            </span>
+          </a>
         ))}
       </div>
-    )}
+    </>
+  )}
 
-    <p class="mt-10 text-xs text-[var(--color-faint)] italic">
-      More destinations to add — the list keeps growing.
-    </p>
-
-  </div>
+  <p class="mt-10 text-xs text-[var(--color-faint)] italic">More destinations to add — the list keeps growing.</p>
 </Layout>
+
+<script>
+  // Filters: one country (list or map) and one year, combined
+  const state = { country: null as string | null, year: '' };
+  const countryBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-country]')];
+  const yearBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-year]')];
+  const tiles = [...document.querySelectorAll<HTMLElement>('#wall > a')];
+  const status = document.getElementById('wall-status');
+
+  function apply() {
+    countryBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.country === state.country)));
+    yearBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.year === state.year)));
+    let shown = 0;
+    tiles.forEach((t) => {
+      t.hidden = (!!state.country && t.dataset.c !== state.country) || (!!state.year && t.dataset.y !== state.year);
+      if (!t.hidden) shown++;
+    });
+    if (status) status.textContent = state.country || state.year ? `${shown} photo${shown === 1 ? '' : 's'}${shown ? '' : ' for this filter'}` : '';
+    document.dispatchEvent(new CustomEvent('travel-state', { detail: { country: state.country } }));
+  }
+  const pickCountry = (c: string) => { state.country = state.country === c ? null : c; apply(); };
+  countryBtns.forEach((b) => b.addEventListener('click', () => pickCountry(b.dataset.country!)));
+  yearBtns.forEach((b) => b.addEventListener('click', () => { state.year = b.dataset.year!; apply(); }));
+  document.addEventListener('travel-filter', (e) => pickCountry((e as CustomEvent).detail.country));
+</script>

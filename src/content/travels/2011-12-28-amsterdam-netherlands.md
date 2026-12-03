@@ -4,6 +4,8 @@ country: "Netherlands"
 flag: "🇳🇱"
 city: "Amsterdam"
 date: 2011-12-28
+journey: "Road trip, December 2011"
+stop: 6
 lat: 52.38
 lng: 4.88
 highlights: "The grey December morning found me strolling along the quiet canals, the air crisp and the city hushed. Bikes threaded through the historic centre as I admired the spires of old churches and the narrow façades lining the streets. It was a brief, reflective pause in an otherwise long road trip across Europe."

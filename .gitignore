@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# project proposals are confidential: read locally, never committed
+inbox/projects/

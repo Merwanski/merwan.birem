@@ -1,0 +1,77 @@
+---
+// Travels overview map (Leaflet + OSM tiles, no API key): visited countries shaded
+// by trip count (Natural Earth outlines via world-atlas, public domain, built at
+// compile time) and a pin per trip with a photo popup. Clicking a country fires a
+// "travel-filter" event; the map highlights the country picked in the page's list.
+import 'leaflet/dist/leaflet.css';
+import { feature } from 'topojson-client';
+import world from 'world-atlas/countries-50m.json';
+import { type Trip, type Country, tripHref, coverOf, monthLabel, round2 } from '../../lib/travels';
+
+interface Props { trips: Trip[]; countries: Country[]; height?: string }
+const { trips, countries, height = '460px' } = Astro.props;
+
+const maxTrips = Math.max(...countries.map((c) => c.trips));
+const byName = new Map(countries.map((c) => [c.name, c]));
+const shapes = ((feature(world as any, (world as any).objects.countries) as any).features as any[])
+  .filter((f) => byName.has(f.properties.name))
+  .map((f) => {
+    const c = byName.get(f.properties.name)!;
+    return { type: 'Feature', geometry: f.geometry, properties: { name: c.name, slug: c.slug, trips: c.trips, w: c.trips / maxTrips } };
+  });
+
+// Privacy rule: pins at 2 decimals at most
+const pins = trips.map((t) => ({
+  lat: round2(t.data.lat), lng: round2(t.data.lng), city: t.data.city, when: monthLabel(t), href: tripHref(t), img: coverOf(t),
+}));
+---
+
+<div id="travel-overview-map" style={`height:${height}`} class="rounded-xl border border-[var(--color-border)] overflow-hidden"
+  role="region" aria-label="Map of visited places"
+  data-shapes={JSON.stringify({ type: 'FeatureCollection', features: shapes })} data-pins={JSON.stringify(pins)}></div>
+
+<script>
+  import L from 'leaflet';
+
+  const el = document.getElementById('travel-overview-map');
+  if (el) {
+    const css = (v: string) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+    const pins = JSON.parse(el.dataset.pins!) as { lat: number; lng: number; city: string; when: string; href: string; img: string | null }[];
+    const map = L.map(el, { scrollWheelZoom: false });
+    // the view must exist before vector layers are added
+    map.fitBounds(L.latLngBounds(pins.map((p) => [p.lat, p.lng] as [number, number])).pad(0.15));
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors', maxZoom: 18,
+    }).addTo(map);
+
+    let active: string | null = null;
+    const style = (f: any) => {
+      const accent = css('--color-accent');
+      const on = f.properties.slug === active;
+      return { color: accent, weight: on ? 2.5 : 1, fillColor: accent, fillOpacity: on ? 0.55 : 0.12 + f.properties.w * 0.3 };
+    };
+    const countries = L.geoJSON(JSON.parse(el.dataset.shapes!), {
+      style,
+      onEachFeature: (f: any, layer) => {
+        layer.bindTooltip(`${f.properties.name} · ${f.properties.trips} trip${f.properties.trips > 1 ? 's' : ''}`, { sticky: true });
+        layer.on('click', () => document.dispatchEvent(new CustomEvent('travel-filter', { detail: { country: f.properties.slug, from: 'map' } })));
+      },
+    }).addTo(map);
+
+    const markers = pins.map((p) =>
+      L.circleMarker([p.lat, p.lng], { radius: 7, color: '#fff', weight: 2.5, fillColor: css('--color-accent'), fillOpacity: 1 })
+        .bindPopup(`<a href="${p.href}" style="display:block;width:180px;color:inherit;text-decoration:none">${p.img ? `<img src="${p.img}" alt="" style="width:100%;height:110px;object-fit:cover;border-radius:6px;margin-bottom:6px">` : ''}<strong>${p.city}</strong><br><span style="opacity:.6">${p.when}</span></a>`)
+        .addTo(map),
+    );
+
+    document.addEventListener('travel-state', (e) => {
+      active = (e as CustomEvent).detail.country;
+      countries.setStyle(style);
+    });
+    // follow the theme toggle
+    new MutationObserver(() => {
+      countries.setStyle(style);
+      markers.forEach((m) => m.setStyle({ fillColor: css('--color-accent') }));
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  }
+</script>

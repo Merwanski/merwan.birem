@@ -27,6 +27,9 @@ const milestones = defineCollection({
     category: z.enum(['professional', 'personal', 'academic', 'travel', 'family']),
     summary: z.string(),
     featured: z.boolean().default(false),
+    // "milestone" = a step in education/career (big pin in its lane); "achievement" = a
+    // highlight along the way (paper, project start, tech transfer), shown as a small icon
+    type: z.enum(['milestone', 'achievement']).default('milestone'),
     // How precisely the date is known: shown as "2011", "Sep 2010" or "20 Jun 2026"
     precision: z.enum(['year', 'month', 'day']).default('day'),
     // Badge on the timeline dot: "flag:be" (public/flags/be.svg), "logo:file.svg"
@@ -64,6 +67,9 @@ const travels = defineCollection({
     photos: z.array(z.string()).default([]),
     // "month" when the exact day is not known: shown as "December 2011"
     precision: z.enum(['month', 'day']).default('day'),
+    // Multi-stop trips: same journey name on every stop, stop = order along the route
+    journey: z.string().optional(),
+    stop: z.number().int().positive().optional(),
   }),
 });
 

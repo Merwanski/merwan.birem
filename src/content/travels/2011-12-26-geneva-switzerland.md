@@ -4,6 +4,8 @@ country: "Switzerland"
 flag: "🇨🇭"
 city: "Geneva"
 date: 2011-12-26
+journey: "Road trip, December 2011"
+stop: 1
 lat: 46.21
 lng: 6.15
 highlights: "I arrived at dawn, watching the lake sparkle as swans glided past the quays and the Rhône‑spanning bridges. The crisp December air made the city feel both serene and ready for the long road ahead."
