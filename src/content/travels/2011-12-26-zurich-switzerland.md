@@ -4,6 +4,8 @@ country: "Switzerland"
 flag: "🇨🇭"
 city: "Zurich"
 date: 2011-12-26
+journey: "Road trip, December 2011"
+stop: 3
 lat: 47.37
 lng: 8.54
 highlights: "I strolled through Zurich's medieval old town, letting the tram bells echo beside the Limmat as I passed centuries‑old churches. The late‑afternoon light painted the river quays, and I lingered until the sun slipped behind Lake Zurich, a quiet close to a busy road‑trip day."

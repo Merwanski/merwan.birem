@@ -1,6 +1,6 @@
 # Handoff: merwan.birem site
 
-_Last updated: 29 November 2026 (roadmap sessions 1–3 done; 11 trips from 2011; issues #27 Travels redesign and #28 Milestones timeline opened for next time). Read this first in the next session._
+_Last updated: 3 December 2026 (Travels and Milestones redesign, #27/#28 in PR #33; blog duplicate fix, PR #31; projects plan). Read this first in the next session._
 
 ## Goal
 
@@ -33,20 +33,16 @@ A personal brand, portfolio and **legacy site for my kids**, at https://merwansk
 
 | # | What | Who |
 |---|---|---|
-| **#27** | **Travels page redesign**: visited-countries map (old #14.4), year timeline, road-trip routes, gallery/lightbox. Ideas list in the issue | Claude, **next** |
-| **#28** | **Milestones timeline is squeezed**: min spacing / horizontal scroll, category lanes, eras, readable logos | Claude, **next** |
 | #15 | November health report: sitemap resubmitted with the full URL on 2026-11-29, still "Couldn't fetch" right after. Recheck in a few days; if it still fails, use URL Inspection → Test live URL | Merwan |
 | **#13** | Content for the placeholders: profile photo, ALARMM results video and images, ROBOCONS prototype images, milestone photos, project details | **Merwan** |
 | #6 | Design system leftovers: self-hosted fonts, `DESIGN.md` | Claude |
-| #4 | Travels backlog 2011 → today. Up to 2011-12 now (19 trips, 8 countries) | Merwan |
+| #4 | Travels backlog 2011 → today. Up to 2011-12 now (19 trips, 7 countries) | Merwan |
 | #3 | Reminders: personal and family milestones, replacing the placeholder Impossible List goals with your own, checking approximate dates | Merwan |
 | #8 | Roadmap: conferences pipeline, email-to-inbox, translations (FR/NL/AR), custom domain | Later |
 
 ## Next session: plan
 
-**Start here (agreed 2026-11-29):** Merwan asked for two design improvements next time. Prototype, show screenshots, let Merwan pick, then build:
-1. **#27 Travels page**: it "doesn't look that great". Start with the visited-countries map + a year-based layout; consider road-trip routes (needs a `journey:` field).
-2. **#28 Milestones timeline**: Merwan likes the timeline idea but finds it squeezed.
+**Start here (2026-12-03):** check PR #33 (Travels/Milestones redesign) is merged and live. Then pick the next roadmap row (profile photo, ALARMM/ROBOCONS media) or the **first projects from the projects plan** (see below), if Merwan has dropped a folder in `inbox/projects/`.
 
 Before that, quick checks: is PR #26 (LASMEA) merged? Is the December health report in (opens 1 Dec)? Has the sitemap turned "Success"? Are Merwan's raw folders still in `inbox/travels/` and `inbox/milestones/`? They are untracked and **must not be committed** (CI would reprocess them with every photo). Ask Merwan to move them out of the repo.
 
@@ -57,7 +53,7 @@ Before that, quick checks: is PR #26 (LASMEA) merged? Is the December health rep
 1. ~~**Maps back to the light style**~~: done 2026-10-18 (`5dd6c85`).
 2. ~~**Milestones timeline**~~: done 2026-10-18, in `src/components/MilestoneTimeline.astro`. Since 2026-10-25 each milestone is a **teardrop pin** in its category colour, placed above or below the line (alternating, and stacking outwards only when neighbours collide), with a stem to its date. The pin's content comes from the milestone's `icon` field: `flag:xx` (`public/flags/`, flag-icons, MIT; dz, fr, be, eu so far), `icon:paper|degree|globe|rocket|factory`, `text:FM`, or `logo:file.svg` (`public/milestones/logos/`, folder not created yet). **Institut Pascal (`2011-started-phd`, IP) and Flanders Make (`2018-joined-flanders-make`, `2022-project-leader`, FM) still show initials until logo files are added.** Merwan either drops the files in or gives permission to fetch the official ones.
 3. ~~**Impossible List "memento mori" side panel**~~: done in `src/components/MementoMori.astro`. **Merwan chose to show age 38 in 2026** (`AGE_IN_2026`): weeks lived, weeks left to 80 and to 100, kept current in the browser. It also has a Seneca quote and a visitor PDF generator (jspdf, loaded only on click, so the visitor's date stays in their browser). **Rule: never write the birth year or date anywhere (site, repo, issues, commits).** Not done: an average life-expectancy figure (needs a verified source).
-4. **Travels visited-countries panel**: country flags joined in visit order, with years and trip counts, linking to each country's trips. Deferred until more trips are uploaded (#4).
+4. ~~**Travels visited-countries panel**~~: done 2026-12-03 as "In the order I first went" beside the Travels map (#27).
 
 ### 1b. Small follow-ups (offered, not started)
 - Company logos on the timeline (see 2 above).
@@ -68,11 +64,30 @@ Before that, quick checks: is PR #26 (LASMEA) merged? Is the December health rep
 - [x] **Dependabot (2026-11-20)**: astro 7.3.5 → 7.4.13, `npm audit` reports 0 vulnerabilities. The vite, devalue and zod alerts were stale (the lockfile already had patched versions). If any of them is still open after merging, dismiss it as "inaccurate".
 - [x] Leftover `.claude/worktrees` folder: gone (checked 2026-11-29).
 - [x] **2026-11-29**: November health report (#15) all green. 13 stale Dependabot alerts dismissed as "inaccurate" (lockfile: astro 7.4.13, vite 8.3.x, zod 4.6.7, devalue 6.0.3). 8 merged branches deleted (local and remote).
-- [ ] **Search Console sitemaps show "Couldn't fetch"** (screenshot on #15): the 3 entries were submitted as `/sitemap-index.xml`, `/projects` and `/`, which resolve to the domain root (`merwanski.github.io/sitemap-index.xml` = 404). Merwan removes the 3 entries and submits the full URL `https://merwanski.github.io/merwan.birem/sitemap-index.xml`. Check status on the next health report.
+- [x] **2026-12-03: Merwan removed the 3 entries and submitted the full sitemap URL.** Confirm "Success" on the January health report. Was: **Search Console sitemaps show "Couldn't fetch"** (screenshot on #15): the 3 entries were submitted as `/sitemap-index.xml`, `/projects` and `/`, which resolve to the domain root (`merwanski.github.io/sitemap-index.xml` = 404). Merwan removes the 3 entries and submits the full URL `https://merwanski.github.io/merwan.birem/sitemap-index.xml`. Check status on the next health report.
 - [ ] Read the latest health report issue (label `health`); the December one opens on 1 Dec and will likely flag trip freshness (last trip added 30 Sep, target ≤ 60 d).
 
 ### 3. If Merwan has provided content (#13)
 Swap the placeholders for the real files: put media in `public/projects/<id>/`, add them to `gallery` or `youtube`, and remove the matching `pending` entry in `src/content/projects/<id>.md`.
+
+## Design refresh (2026-12-03, #27 and #28, PR #33)
+
+Two prototypes were built for each page and Merwan picked one:
+
+- **Travels** (`src/pages/travels/index.astro`, wide layout): a Leaflet map with visited countries shaded by trip count (`src/components/travels/TravelOverviewMap.astro`; Natural Earth outlines from `world-atlas`, built at compile time, no API key). Beside it, "In the order I first went": countries in first-visit order with first year and trip count. Click a country (list or map) to filter. Below: a photo wall (best 2 photos per trip) with year filters. **No dashed route lines** (Merwan asked to drop them). Pins rounded to 2 decimals. Shared data in `src/lib/travels.ts`.
+- Trips can carry `journey: "<name>"` + `stop: <n>` (the Dec 2011 road trip uses them). Only the photo-wall caption shows the journey for now.
+- **Milestones** (`src/components/MilestoneTimeline.astro`, `src/lib/milestones.ts`): horizontal swimlanes. **Education** (category `academic`) and **Career** (`professional`) get big pins with their labels always visible. Milestones with `type: achievement` (papers, project starts, tech transfers, site launch) are small icons on a **Highlights** track, with labels on hover/focus and compact rows in the list. Spacing is not strictly by date, so nothing overlaps. Tinted bands mark life chapters (`ERAS` in `src/lib/milestones.ts`: Algeria, Clermont-Ferrand, Flanders' DRIVE, Flanders Make). It scrolls sideways and opens with the latest step in view. There is no personal lane (Merwan: the move to France was for studies, so it is now `academic`). Other categories fall back to the Highlights track.
+- Pin badges are shared in `src/components/milestones/Badge.astro`.
+- Not checked yet: Lighthouse on the new pages (the health report on 1 Jan will show it; target ≥ 90).
+
+## Projects plan (agreed 2026-12-03)
+
+2–3 projects a month, oldest first (batches A–D below, reordered by year). For each project Merwan drops `inbox/projects/<year>-<name>/` with:
+- `proposal.pdf`: **stays local**. `inbox/projects/` is git-ignored, because proposals are confidential (budgets, partners, unpublished ideas).
+- `notes.md`: Merwan's role and what he did.
+- `links.txt`: public dissemination (CORDIS, Flanders Make pages, news, papers).
+
+Claude reads them in the session (**not** through the Groq pipeline, so confidential text is not sent to a free-tier API). The page uses only high-level facts, Merwan's notes and public sources, and the public sources become its links. Merwan reviews the PR.
 
 ## Roadmap: one element per session (agreed 2026-11-20)
 
@@ -92,7 +107,7 @@ Merwan provides **one element per session**; Claude finishes it end to end (buil
 | 10 | **Projects batch D** | Same — HiL Setup, Indoor Drone Inspection, Locator, Mecha 4.0 / P-Laser, Blind Spot Detection | Same | [ ] |
 | 11 | **Impossible List** | Your own goals (replace the copied ones): each done / not done, public / private | Rewrite `src/content/impossible-list/`, drop the "under construction" banner | [ ] |
 | 12 | **Personal milestones** | 3–5 moments (year + one line + optional photo). **Privacy rule**: year and country only, no birth dates, no kids' names or schools, no addresses | Add to `src/content/milestones/` | [ ] |
-| 13+ | **Travels backlog (#4)** | One trip per session in `inbox/travels/YYYY-MM-DD-City-Country/` (photos + a few lines of notes) | Pipeline runs; check text and pin. Once 5+ countries: build the visited-countries panel | [~] 2026-11-29: 11 trips added (Murol/Chambon, Bouharoune, Versailles, Dec 2011 road trip Geneva→Bern→Zurich→Stuttgart→Frankfurt→Amsterdam→Brussels, Barcelona). Now 8 countries, so the panel (#14.4) is unblocked. Trips accept `precision: month` when the day is unknown (Barcelona). |
+| 13+ | **Travels backlog (#4)** | One trip per session in `inbox/travels/YYYY-MM-DD-City-Country/` (photos + a few lines of notes) | Pipeline runs; check text and pin. Once 5+ countries: build the visited-countries panel | [~] 2026-11-29: 11 trips added (Murol/Chambon, Bouharoune, Versailles, Dec 2011 road trip Geneva→Bern→Zurich→Stuttgart→Frankfurt→Amsterdam→Brussels, Barcelona). That makes 7 countries (not 8: Algeria, France, Spain, Switzerland, Germany, Netherlands, Belgium); the panel is built (#27). Brussels still has no photo. Trips accept `precision: month` when the day is unknown (Barcelona). |
 
 Optional, any time: fix the CV at its source (no phone, no village); ask GitHub Support to purge cached views and old PR refs (#1–#19) after the 2026-11-19 history rewrite.
 

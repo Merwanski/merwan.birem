@@ -4,6 +4,8 @@ country: "Switzerland"
 flag: "🇨🇭"
 city: "Bern"
 date: 2011-12-26
+journey: "Road trip, December 2011"
+stop: 2
 lat: 46.95
 lng: 7.45
 highlights: "I strolled through Bern's medieval old town, marveling at the arcaded streets and the rhythmic chime of the Zytglogge. The Aare river glistened under a bright winter sun, and the bridges offered quiet views of the rooftops."
