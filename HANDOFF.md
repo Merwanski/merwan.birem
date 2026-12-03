@@ -1,6 +1,6 @@
 # Handoff: merwan.birem site
 
-_Last updated: 29 November 2026 (roadmap sessions 1–2: housekeeping, SVG flags on Travels). Read this first in the next session._
+_Last updated: 29 November 2026 (roadmap sessions 1–3 done; 11 trips from 2011; issues #27 Travels redesign and #28 Milestones timeline opened for next time). Read this first in the next session._
 
 ## Goal
 
@@ -33,15 +33,25 @@ A personal brand, portfolio and **legacy site for my kids**, at https://merwansk
 
 | # | What | Who |
 |---|---|---|
-| **#14** | **Next-session improvements** (details below) | Claude |
+| **#27** | **Travels page redesign**: visited-countries map (old #14.4), year timeline, road-trip routes, gallery/lightbox. Ideas list in the issue | Claude, **next** |
+| **#28** | **Milestones timeline is squeezed**: min spacing / horizontal scroll, category lanes, eras, readable logos | Claude, **next** |
+| #15 | November health report: sitemap resubmitted with the full URL on 2026-11-29, still "Couldn't fetch" right after. Recheck in a few days; if it still fails, use URL Inspection → Test live URL | Merwan |
 | **#13** | Content for the placeholders: profile photo, ALARMM results video and images, ROBOCONS prototype images, milestone photos, project details | **Merwan** |
-| #10 | October health report: tick the Search Console checks; **submit `sitemap-index.xml`** if that hasn't been done | Merwan |
 | #6 | Design system leftovers: self-hosted fonts, `DESIGN.md` | Claude |
-| #4 | Travels backlog 2011 → today (2–3 trips a week through `inbox/travels/`) | Merwan |
+| #4 | Travels backlog 2011 → today. Up to 2011-12 now (19 trips, 8 countries) | Merwan |
 | #3 | Reminders: personal and family milestones, replacing the placeholder Impossible List goals with your own, checking approximate dates | Merwan |
 | #8 | Roadmap: conferences pipeline, email-to-inbox, translations (FR/NL/AR), custom domain | Later |
 
 ## Next session: plan
+
+**Start here (agreed 2026-11-29):** Merwan asked for two design improvements next time. Prototype, show screenshots, let Merwan pick, then build:
+1. **#27 Travels page**: it "doesn't look that great". Start with the visited-countries map + a year-based layout; consider road-trip routes (needs a `journey:` field).
+2. **#28 Milestones timeline**: Merwan likes the timeline idea but finds it squeezed.
+
+Before that, quick checks: is PR #26 (LASMEA) merged? Is the December health report in (opens 1 Dec)? Has the sitemap turned "Success"? Are Merwan's raw folders still in `inbox/travels/` and `inbox/milestones/`? They are untracked and **must not be committed** (CI would reprocess them with every photo). Ask Merwan to move them out of the repo.
+
+**How trips were added on 2026-11-29 (repeat this for big uploads):** the user's folders had a README.txt, subfolders, many photos and misfiled shots. Claude scored the photos (sharpness, exposure, near-duplicate hash), picked 5–10 per place by eye (scenery over close-ups of people, no readable plates), re-sorted misfiled photos by EXIF GPS, built clean `YYYY-MM-DD-city-country` staging folders with `notes.md` in the scratchpad, ran `scripts/process-travel.mjs` locally (`.env` holds GROQ_API_KEY), then fixed any invented details in the generated text and wrong geocodes (Bouharoune). Dates come from EXIF. Published photos carry no GPS (checked).
+
 
 ### 1. Improvements from #14 (agreed 2026-10-05)
 1. ~~**Maps back to the light style**~~: done 2026-10-18 (`5dd6c85`).
