@@ -12,7 +12,7 @@ tags:
 - local-ai
 - ai-agents
 summary: November was a maintenance month, and that is why it matters if you run AI on your own hardware. JetPack 5 got its final release and Ollama dropped it a few weeks later, so a Jetson still on JetPack 5 should pin Ollam...
-medium_url: ''
+medium_url: https://just-merwan.medium.com/what-changed-for-ai-builders-in-november-2026-d441a831d1a4
 canonical: ''
 hero: ./assets/hero.jpg
 hero_alt: An edge AI computer and a machine vision camera on a lab bench (image generated locally with FLUX.1 schnell)
