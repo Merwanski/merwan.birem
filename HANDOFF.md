@@ -1,6 +1,6 @@
 # Handoff: merwan.birem site
 
-_Last updated: 3 December 2026 (Travels and Milestones redesign, #27/#28 in PR #33; blog duplicate fix, PR #31; projects plan). Read this first in the next session._
+_Last updated: 6 December 2026 (session closed: blog duplicate fix #31, Travels + Milestones redesign #33, trip pages #34). Read this first in the next session._
 
 ## Goal
 
@@ -42,7 +42,10 @@ A personal brand, portfolio and **legacy site for my kids**, at https://merwansk
 
 ## Next session: plan
 
-**Start here (2026-12-03):** check PR #33 (Travels/Milestones redesign) is merged and live. Then pick the next roadmap row (profile photo, ALARMM/ROBOCONS media) or the **first projects from the projects plan** (see below), if Merwan has dropped a folder in `inbox/projects/`.
+**Start here (next session, agreed 2026-12-06):**
+1. Is **PR #34** (trip pages + this HANDOFF) merged and the deploy green (`gh run list -w deploy.yml -L 1`)? If not, ask Merwan to merge.
+2. **First three projects: GPOS, EMDAS and Blind Spot Detection.** Merwan prepares `inbox/projects/<year>-gpos/`, `<year>-emdas/` and `<year>-blind-spot/`, each with `proposal.pdf` (local only, the folder is git-ignored), `notes.md` (his role and what he did) and `links.txt` (public sources). Follow the projects plan below: read the PDFs in the session (never through Groq), write each page from high-level facts, his notes and public sources only, and open one PR for him to review. Pages go in `src/content/projects/<id>.md` (see alarmm/robocons for the format); also replace their "Details to be added" entries in `src/pages/projects/index.astro` with `fromCollection('<id>')`.
+3. Ask Merwan to move `inbox/milestones/` (raw, untracked) out of the repo; `inbox/travels/` is already clean.
 
 Before that, quick checks: is PR #26 (LASMEA) merged? Is the December health report in (opens 1 Dec)? Has the sitemap turned "Success"? Are Merwan's raw folders still in `inbox/travels/` and `inbox/milestones/`? They are untracked and **must not be committed** (CI would reprocess them with every photo). Ask Merwan to move them out of the repo.
 
@@ -78,6 +81,7 @@ Two prototypes were built for each page and Merwan picked one:
 - Trips can carry `journey: "<name>"` + `stop: <n>` (the Dec 2011 road trip uses them). Only the photo-wall caption shows the journey for now.
 - **Milestones** (`src/components/MilestoneTimeline.astro`, `src/lib/milestones.ts`): horizontal swimlanes. **Education** (category `academic`) and **Career** (`professional`) get big pins with their labels always visible. Milestones with `type: achievement` (papers, project starts, tech transfers, site launch) are small icons on a **Highlights** track, with labels on hover/focus and compact rows in the list. Spacing is not strictly by date, so nothing overlaps. Tinted bands mark life chapters (`ERAS` in `src/lib/milestones.ts`: Algeria, Clermont-Ferrand, Flanders' DRIVE, Flanders Make). It scrolls sideways and opens with the latest step in view. There is no personal lane (Merwan: the move to France was for studies, so it is now `academic`). Other categories fall back to the Highlights track.
 - Pin badges are shared in `src/components/milestones/Badge.astro`.
+- **Trip pages** (`src/pages/travels/[slug].astro`, PR #34): hero photo + grid, full-screen viewer (native `<dialog>`: arrow keys, swipe, Esc, counter, preloads neighbours), previous/next trip cards in date order (journey stops follow `stop`), "Stop n of 7" badge, map pin rounded to 2 decimals. #27 is fully done.
 - Not checked yet: Lighthouse on the new pages (the health report on 1 Jan will show it; target ≥ 90).
 
 ## Projects plan (agreed 2026-12-03)
@@ -88,6 +92,12 @@ Two prototypes were built for each page and Merwan picked one:
 - `links.txt`: public dissemination (CORDIS, Flanders Make pages, news, papers).
 
 Claude reads them in the session (**not** through the Groq pipeline, so confidential text is not sent to a free-tier API). The page uses only high-level facts, Merwan's notes and public sources, and the public sources become its links. Merwan reviews the PR.
+
+## Session log
+
+- **2026-12-02 → 12-06**: fixed article 214 shown twice on /blog (empty `medium_url` + the Medium sync; the page now also matches on title), PR #31. Travels + Milestones redesign from prototypes, PR #33 (closes #27/#28). Trip pages, PR #34. Search Console sitemap resubmitted by Merwan. Projects plan agreed.
+- Tooling notes: auto mode blocks `gh pr merge` and local Lighthouse runs, so Merwan merges PRs himself and Lighthouse waits for the health report. The background preview server can be stopped when memory is low; for screenshots, serve `dist/` with a short Node script instead of leaving a server running.
+- Writing a new blog article? Fill in `medium_url` once it is on Medium (the cause of the duplicate).
 
 ## Roadmap: one element per session (agreed 2026-11-20)
 
