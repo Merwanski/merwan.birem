@@ -44,7 +44,7 @@ A personal brand, portfolio and **legacy site for my kids**, at https://merwansk
 
 **Start here (next session, agreed 2026-12-06):**
 1. Is **PR #34** (trip pages + this HANDOFF) merged and the deploy green (`gh run list -w deploy.yml -L 1`)? If not, ask Merwan to merge.
-2. **First three projects: GPOS, EMDAS and Blind Spot Detection.** Merwan prepares `inbox/projects/<year>-gpos/`, `<year>-emdas/` and `<year>-blind-spot/`, each with `proposal.pdf` (local only, the folder is git-ignored), `notes.md` (his role and what he did) and `links.txt` (public sources). Follow the projects plan below: read the PDFs in the session (never through Groq), write each page from high-level facts, his notes and public sources only, and open one PR for him to review. Pages go in `src/content/projects/<id>.md` (see alarmm/robocons for the format); also replace their "Details to be added" entries in `src/pages/projects/index.astro` with `fromCollection('<id>')`.
+2. **First three projects: GPOS, EMDAS and Blind Spot Detection.** Merwan prepares `inbox/projects/<year>-gpos/`, `<year>-emdas/` and `<year>-blind-spot/`, each with `proposal.pdf` (local only, the folder is git-ignored), `notes.md` (Merwan's role and what was done) and `links.txt` (public sources). Follow the projects plan below: read the PDFs in the session (never through Groq), write each page from high-level facts, Merwan's notes and public sources only, and open one PR for Merwan to review. Pages go in `src/content/projects/<id>.md` (see alarmm/robocons for the format); also replace their "Details to be added" entries in `src/pages/projects/index.astro` with `fromCollection('<id>')`.
 3. Ask Merwan to move `inbox/milestones/` (raw, untracked) out of the repo; `inbox/travels/` is already clean.
 
 Before that, quick checks: is PR #26 (LASMEA) merged? Is the December health report in (opens 1 Dec)? Has the sitemap turned "Success"? Are Merwan's raw folders still in `inbox/travels/` and `inbox/milestones/`? They are untracked and **must not be committed** (CI would reprocess them with every photo). Ask Merwan to move them out of the repo.
@@ -88,7 +88,7 @@ Two prototypes were built for each page and Merwan picked one:
 
 2–3 projects a month, oldest first (batches A–D below, reordered by year). For each project Merwan drops `inbox/projects/<year>-<name>/` with:
 - `proposal.pdf`: **stays local**. `inbox/projects/` is git-ignored, because proposals are confidential (budgets, partners, unpublished ideas).
-- `notes.md`: Merwan's role and what he did.
+- `notes.md`: Merwan's role and what was done.
 - `links.txt`: public dissemination (CORDIS, Flanders Make pages, news, papers).
 
 Claude reads them in the session (**not** through the Groq pipeline, so confidential text is not sent to a free-tier API). The page uses only high-level facts, Merwan's notes and public sources, and the public sources become its links. Merwan reviews the PR.
@@ -96,7 +96,7 @@ Claude reads them in the session (**not** through the Groq pipeline, so confiden
 ## Session log
 
 - **2026-12-02 → 12-06**: fixed article 214 shown twice on /blog (empty `medium_url` + the Medium sync; the page now also matches on title), PR #31. Travels + Milestones redesign from prototypes, PR #33 (closes #27/#28). Trip pages, PR #34. Search Console sitemap resubmitted by Merwan. Projects plan agreed.
-- Tooling notes: auto mode blocks `gh pr merge` and local Lighthouse runs, so Merwan merges PRs himself and Lighthouse waits for the health report. The background preview server can be stopped when memory is low; for screenshots, serve `dist/` with a short Node script instead of leaving a server running.
+- Tooling notes: auto mode blocks `gh pr merge` and local Lighthouse runs, so Merwan merges the PRs and Lighthouse waits for the health report. The background preview server can be stopped when memory is low; for screenshots, serve `dist/` with a short Node script instead of leaving a server running.
 - Writing a new blog article? Fill in `medium_url` once it is on Medium (the cause of the duplicate).
 
 ## Roadmap: one element per session (agreed 2026-11-20)
