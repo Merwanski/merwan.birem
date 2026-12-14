@@ -1,7 +1,7 @@
 ---
 title: What Is Anomaly Detection for Visual Inspection? Finding Defects You Have Never Photographed, with Anomalib
 subtitle: Three model families trained on good parts only, tested on chips, capsules and cashews, and run on a laptop GPU and an Intel NPU
-date: '2026-12-06'
+date: '2026-12-03'
 article_no: 215
 category: AI & Computer Vision
 pillar: perception
