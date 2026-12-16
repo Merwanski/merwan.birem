@@ -1,5 +1,19 @@
 [
   {
+    "title": "What Is Anomaly Detection for Visual Inspection?",
+    "url": "https://just-merwan.medium.com/what-is-anomaly-detection-for-visual-inspection-b6626b22573c",
+    "date": "2026-12-03",
+    "summary": "",
+    "tags": [
+      "visual-inspection",
+      "artificial-intelligence",
+      "vision",
+      "anomaly-detection"
+    ],
+    "readingTime": null,
+    "image": "https://cdn-images-1.medium.com/max/1024/1*PTqIU3oWh3nnNByLyVG68w.png"
+  },
+  {
     "title": "What Changed for AI Builders in November 2026?",
     "url": "https://just-merwan.medium.com/what-changed-for-ai-builders-in-november-2026-d441a831d1a4",
     "date": "2026-11-29",
@@ -124,19 +138,5 @@
     ],
     "readingTime": null,
     "image": "https://cdn-images-1.medium.com/max/1600/1*JnfeRE0vMuIxZcUCWcIfyg.png"
-  },
-  {
-    "title": "6D Object Pose Estimation in 2026: What Changed Since 2022, and Which Method to Pick",
-    "url": "https://just-merwan.medium.com/6d-object-pose-estimation-in-2026-what-changed-since-2022-and-which-method-to-pick-311ae6c0728e",
-    "date": "2026-10-21",
-    "summary": "AI & Computer Vision",
-    "tags": [
-      "robotics",
-      "nvidia",
-      "6d-pose-estimation",
-      "ai"
-    ],
-    "readingTime": null,
-    "image": "https://cdn-images-1.medium.com/max/1600/1*i9qZ6aXvtBBonnDoqmsnaA.png"
   }
 ]
