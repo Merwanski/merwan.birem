@@ -1,8 +1,8 @@
 ---
 title: What Is Model Compression? Pruning, Quantization and Distillation, Measured on One Model
 subtitle: We shrank a ResNet-50 sixteen-fold for a laptop CPU and kept almost all of its accuracy, and found out which tricks don't help
-date: '2026-12-15'
-article_no: 219
+date: '2026-12-19'
+article_no: 216
 category: AI & Computer Vision
 pillar: toolbox
 tags:
@@ -12,7 +12,7 @@ tags:
 - edge-ai
 - deep-learning
 summary: Model compression makes a trained network smaller and faster so it fits the device it has to run on. On one ResNet-50 and one task, removing half of its channels and storing the rest in 8 bits made the file 16 times s...
-medium_url: ''
+medium_url: 'https://just-merwan.medium.com/what-is-model-compression-pruning-quantization-and-distillation-measured-on-one-model-8e9ff2071825'
 canonical: ''
 hero: ./assets/fig-three-methods.png
 hero_alt: 'Three ways to shrink a model: pruning removes weights or whole channels, quantization stores each weight in 8 bits instead of 32, distillation trains a small model to copy a big one (own figure)'

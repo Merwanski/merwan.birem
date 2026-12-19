@@ -12,7 +12,7 @@ tags:
 - openvino
 - edge-ai
 summary: Anomaly detection learns what a good part looks like and flags anything that doesn't fit, so you can start without a library of defect photos. We trained three Anomalib models on good images of circuit boards, capsule...
-medium_url: ''
+medium_url: 'https://just-merwan.medium.com/what-is-anomaly-detection-for-visual-inspection-b6626b22573c'
 canonical: ''
 hero: ./assets/fig-heat-capsules.png
 hero_alt: 'Twenty capsules on a tray, one of them deformed. Left: the photo. Right: PatchCore''s anomaly map, brightest exactly on the odd capsule; the cyan line is the human annotation (own render [20]; VisA image, Zou et al., CC BY 4.0 [5][6])'
