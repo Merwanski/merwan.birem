@@ -31,18 +31,26 @@ const B = import.meta.env.BASE_URL.replace(/\/?$/, '/');
             title: 'ALARMM SBO — Markerless localisation for the factories of tomorrow',
             body: 'Leading this 4M€ project (4 research groups, 7 industrial partners) towards about 1 cm markerless localisation on large shop floors. The project is approaching two years of execution, and we are heading for the mid-term User Group Meeting. With the team, I am now working on the full end-to-end visual SLAM solution for large industrial environments. The latest results will be shared in Q1 2027.',
             tag: 'Research',
-            link: { label: 'Project details', href: `${B}projects/alarmm` },
+            links: [{ label: 'Project details', href: `${B}projects/alarmm` }],
           },
           {
             title: 'ROBOCONS — Cooperative Robotics for Construction',
             body: 'A Horizon Europe project on safer, more efficient construction sites with cooperating robots. Flanders Make is responsible for the P2 AR prototype and for the HMI and human–robot collaboration work. At the third General Assembly (online, December 2026) we shared our progress on the P2 AR Companion: a visual positioning system (VPS) that locates the AR app on a construction site, and the communication with the robot, tested in Gazebo over MQTT and ROS. More in Q1 2027.',
             tag: 'EU project',
-            link: { label: 'Project details', href: `${B}projects/robocons` },
+            links: [
+              { label: 'Project details', href: `${B}projects/robocons` },
+              { label: 'robocons.eu', href: 'https://www.robocons.eu/' },
+              { label: 'CORDIS', href: 'https://cordis.europa.eu/project/id/101235566' },
+            ],
           },
           {
             title: 'Next EU proposals',
             body: 'A few proposals went in during Q4 2026. Now working on two Horizon Europe Cluster 4 calls with a first deadline on 2 February 2027: DIGITAL-EMERGING-52, on new approaches to human–AI collaboration at the workstation, and MAT-PROD-03, on factory processes and automation for de- and re-manufacturing.',
             tag: 'Proposals',
+            links: [
+              { label: 'Call: DIGITAL-EMERGING-52', href: 'https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/horizon-cl4-2027-02-digital-emerging-52-two-stage' },
+              { label: 'Call: MAT-PROD-03', href: 'https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/horizon-cl4-2027-01-mat-prod-03' },
+            ],
           },
           {
             title: 'Two personal projects',
@@ -57,10 +65,18 @@ const B = import.meta.env.BASE_URL.replace(/\/?$/, '/');
                 <span class="text-xs px-1.5 py-0.5 bg-surface-2 text-muted rounded">{item.tag}</span>
               </div>
               <p class="text-sm text-[var(--color-muted)] leading-relaxed">{item.body}</p>
-              {item.link && (
-                <a href={item.link.href} class="inline-block mt-1.5 text-xs text-[var(--color-accent)] hover:underline">
-                  {item.link.label} →
-                </a>
+              {item.links && (
+                <div class="flex flex-wrap gap-x-4 mt-1.5">
+                  {item.links.map(l => {
+                    const ext = l.href.startsWith('http');
+                    return (
+                      <a href={l.href} class="text-xs text-[var(--color-accent)] hover:underline"
+                        {...(ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                        {l.label} {ext ? '↗' : '→'}
+                      </a>
+                    );
+                  })}
+                </div>
               )}
             </div>
           </li>
