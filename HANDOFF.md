@@ -1,6 +1,6 @@
 # Handoff: merwan.birem site
 
-_Last updated: 6 December 2026 (session closed: blog duplicate fix #31, Travels + Milestones redesign #33, trip pages #34). Read this first in the next session._
+_Last updated: 20 December 2026 (session closed: blog duplicate #37, /now refresh #38, GPoS + EMDAS project pages #39, #216 social pack). Read this first in the next session._
 
 ## Goal
 
@@ -42,15 +42,13 @@ A personal brand, portfolio and **legacy site for my kids**, at https://merwansk
 
 ## Next session: plan
 
-**Start here (next session, agreed 2026-12-06):**
-1. Is **PR #34** (trip pages + this HANDOFF) merged and the deploy green (`gh run list -w deploy.yml -L 1`)? If not, ask Merwan to merge.
-2. **First three projects: GPOS, EMDAS and Blind Spot Detection.** Merwan prepares `inbox/projects/<year>-gpos/`, `<year>-emdas/` and `<year>-blind-spot/`, each with `proposal.pdf` (local only, the folder is git-ignored), `notes.md` (Merwan's role and what was done) and `links.txt` (public sources). Follow the projects plan below: read the PDFs in the session (never through Groq), write each page from high-level facts, Merwan's notes and public sources only, and open one PR for Merwan to review. Pages go in `src/content/projects/<id>.md` (see alarmm/robocons for the format); also replace their "Details to be added" entries in `src/pages/projects/index.astro` with `fromCollection('<id>')`.
-3. Ask Merwan to move `inbox/milestones/` (raw, untracked) out of the repo; `inbox/travels/` is already clean.
+**Start here (next session, agreed 2026-12-20):**
+1. Are **PRs #37** (blog duplicate + #216), **#38** (/now December) and **#39** (GPoS + EMDAS pages) merged and the deploy green (`gh run list -w deploy.yml -L 1`)? If not, ask Merwan to merge. Open #39's pages on the live site and check the two YouTube embeds and the archived Flanders Make links.
+2. Open points from #39 for Merwan: GPoS dates (public page 1 Sep 2013 – 1 Mar 2016 vs his profile 1 Nov 2013 – 30 Apr 2016; page shows "2013 – 2016"); Wireless Community talk link returned 503 on 2026-12-20, recheck; role wording OK?
+3. **Blind Spot Detection** (last of the first three projects): Merwan drops its profile in `inbox/projects/`. Then the next batch from the projects plan below.
+4. January health report (opens 1 Jan): sitemap "Success"? Lighthouse on the trip pages and the new project pages (target ≥ 90).
 
-Before that, quick checks: is PR #26 (LASMEA) merged? Is the December health report in (opens 1 Dec)? Has the sitemap turned "Success"? Are Merwan's raw folders still in `inbox/travels/` and `inbox/milestones/`? They are untracked and **must not be committed** (CI would reprocess them with every photo). Ask Merwan to move them out of the repo.
-
-**How trips were added on 2026-11-29 (repeat this for big uploads):** the user's folders had a README.txt, subfolders, many photos and misfiled shots. Claude scored the photos (sharpness, exposure, near-duplicate hash), picked 5–10 per place by eye (scenery over close-ups of people, no readable plates), re-sorted misfiled photos by EXIF GPS, built clean `YYYY-MM-DD-city-country` staging folders with `notes.md` in the scratchpad, ran `scripts/process-travel.mjs` locally (`.env` holds GROQ_API_KEY), then fixed any invented details in the generated text and wrong geocodes (Bouharoune). Dates come from EXIF. Published photos carry no GPS (checked).
-
+**How GPoS / EMDAS were done (2026-12-20, repeat for the next projects):** Merwan dropped one `<NAME>_website_project_profile.docx` per project in `inbox/projects/` (git-ignored; written from internal reports). Claude extracted the text, then wrote the page from **public sources only** plus Merwan's role: archived Flanders Make project pages (web.archive.org; the live pages are gone), Flanders Make YouTube videos (found in the archived pages; embedded via `youtube:`), papers whose acknowledgement names the project (figure + `papers:`), TML/UGent pages. **Left out:** internal budget / DOC / person-month figures, report and file names, deliverable numbers, emails, colleague names, partners not listed publicly, IP/code hand-over, anything marked confidential, and the Copilot concept images in the profiles (AI people; invented hardware). GPoS and EMDAS were Flemish projects (Flanders Make / IWT ICON), so no EU call links; EU call links (Funding & Tenders topic pages) belong on /now for the running proposals.
 
 ### 1. Improvements from #14 (agreed 2026-10-05)
 1. ~~**Maps back to the light style**~~: done 2026-10-18 (`5dd6c85`).
@@ -95,6 +93,7 @@ Claude reads them in the session (**not** through the Groq pipeline, so confiden
 
 ## Session log
 
+- **2026-12-19 → 12-20**: PRs #34–#36 merged by Merwan. /blog showed the anomaly post twice (empty `medium_url`, and the Medium title is a shortened site title): both posts now have `medium_url`, and the title fallback matches a Medium title that is a prefix of the site title, PR #37. Model compression is article **#216** (not #219; slug `219-model-compression` kept, it is live), date 2026-12-19. /now refreshed (ALARMM mid-term UGM, ROBOCONS GA3, two CL4 2027 calls with Funding & Tenders links), PR #38. GPoS + EMDAS project pages, PR #39. `inbox/milestones/` emptied by Merwan. #216 social pack built in content-studio (see its TRACKER).
 - **2026-12-02 → 12-06**: fixed article 214 shown twice on /blog (empty `medium_url` + the Medium sync; the page now also matches on title), PR #31. Travels + Milestones redesign from prototypes, PR #33 (closes #27/#28). Trip pages, PR #34. Search Console sitemap resubmitted by Merwan. Projects plan agreed.
 - Tooling notes: auto mode blocks `gh pr merge` and local Lighthouse runs, so Merwan merges the PRs and Lighthouse waits for the health report. The background preview server can be stopped when memory is low; for screenshots, serve `dist/` with a short Node script instead of leaving a server running.
 - Writing a new blog article? Fill in `medium_url` once it is on Medium (the cause of the duplicate).
