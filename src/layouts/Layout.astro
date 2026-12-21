@@ -21,6 +21,7 @@ const nav = [
   { label: 'Projects', href: `${B}projects` },
   { label: 'Papers', href: `${B}papers` },
   { label: 'Blog', href: `${B}blog` },
+  { label: 'Library', href: `${B}library` },
   { label: 'Milestones', href: `${B}milestones` },
   { label: 'Impossible List', href: `${B}impossible-list` },
   { label: 'Travels', href: `${B}travels` },
@@ -122,7 +123,7 @@ const personSchema = {
         </a>
 
         <div class="flex items-center gap-2 md:gap-6">
-          <nav aria-label="Main" class="hidden md:flex items-center gap-5">
+          <nav aria-label="Main" class="hidden lg:flex items-center gap-5">
             {nav.map(({ label, href }) => {
               const active = currentPath === href || (href !== '/' && currentPath.startsWith(href));
               return (
@@ -151,7 +152,7 @@ const personSchema = {
           </button>
 
           <!-- Small screens: menu -->
-          <details class="md:hidden relative group/menu">
+          <details class="lg:hidden relative group/menu">
             <summary class="list-none cursor-pointer p-2 rounded-md text-muted hover:text-ink hover:bg-surface-2 transition-colors" aria-label="Menu">
               <svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M2 4.75A.75.75 0 0 1 2.75 4h14.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 4.75Zm0 5A.75.75 0 0 1 2.75 9h14.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 9.75Zm0 5a.75.75 0 0 1 .75-.75h14.5a.75.75 0 0 1 0 1.5H2.75a.75.75 0 0 1-.75-.75Z" clip-rule="evenodd"/></svg>
             </summary>

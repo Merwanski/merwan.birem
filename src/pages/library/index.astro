@@ -1,0 +1,332 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import rawBooks from '../../data/books.json';
+import rawNotes from '../../data/book-notes.json';
+
+// Books come from the Goodreads export (scripts/import-goodreads.mjs);
+// book-notes.json adds title fixes, hidden entries and summary links.
+interface Summary { no?: number; url: string; blog?: string; kind?: 'summary' | 'overview' | 'notes' }
+interface Note { title?: string; author?: string; hide?: boolean; summary?: Summary }
+const notes = rawNotes as unknown as Record<string, Note>;
+
+const books = rawBooks
+  .map(b => ({ ...b, ...notes[b.id], summary: notes[b.id]?.summary }))
+  .filter(b => !b.hide);
+
+const B = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
+const byDateDesc = (key: 'dateRead' | 'dateAdded') => (a: typeof books[number], b: typeof books[number]) =>
+  (b[key] ?? '').localeCompare(a[key] ?? '');
+
+const read = books.filter(b => b.shelf === 'read').sort(byDateDesc('dateRead'));
+const reading = books.filter(b => b.shelf === 'currently-reading');
+const toRead = books.filter(b => b.shelf === 'to-read').sort(byDateDesc('dateAdded'));
+const pile = toRead.slice(0, 10);
+const lessons = read.filter(b => b.summary).sort((a, b) => (a.summary!.no ?? 99) - (b.summary!.no ?? 99));
+
+// Same book → same colour and height on every build (no randomness).
+const hash = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+const SPINE_COLOURS = 8;
+const spine = (b: typeof books[number]) => {
+  const h = hash(b.id);
+  const pages = b.pages ?? 300;
+  return {
+    tone: h % SPINE_COLOURS,
+    width: Math.min(3.1, Math.max(1.5, 1.2 + pages / 330)).toFixed(2), // rem, thicker books are wider
+    height: (8.6 + ((h >> 3) % 9) * 0.35).toFixed(2),                  // rem, 8.6–11.4
+  };
+};
+
+const stars = (r: number) => (r ? '★'.repeat(Math.floor(r)) + (r % 1 ? '½' : '') : '');
+const month = (d: string | null) =>
+  d ? new Date(`${d}T12:00:00`).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' }) : null;
+const caption = (b: typeof books[number]) =>
+  [b.title, b.author, stars(b.rating), b.dateRead && `read ${month(b.dateRead)}`].filter(Boolean).join(' · ');
+
+const years = [...new Set(read.map(b => b.dateRead?.slice(0, 4)).filter(Boolean))].sort();
+---
+
+<Layout title="Library" wide={true} description="The books Merwan Birem has read, the pile waiting next, and the lessons written down from them.">
+
+  <div class="mb-10 max-w-3xl">
+    <h1 class="text-2xl font-semibold tracking-tight mb-2">Library</h1>
+    <p class="text-muted">
+      The books I have read, the pile waiting for me, and the lessons I wrote down along the way.
+      Kept in sync with <a href="https://www.goodreads.com/" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">Goodreads</a>;
+      the longer summaries are on <a href="https://medium.com/@just-merwan" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">Medium</a>.
+    </p>
+    <p class="mt-4 flex flex-wrap gap-2 text-sm">
+      <span class="chip">{read.length} read</span>
+      <span class="chip">{reading.length} reading now</span>
+      <span class="chip">{toRead.length} on the pile</span>
+      <span class="chip chip-accent">{lessons.length} with written lessons</span>
+    </p>
+  </div>
+
+  <!-- ── The shelf: every book read, newest first ── -->
+  <section aria-labelledby="shelf-h" class="mb-16">
+    <h2 id="shelf-h" class="heading-label">On the shelf</h2>
+    <p id="shelf-caption" class="shelf-caption text-sm text-muted" aria-live="polite" data-default={`${read.length} books, newest on the left · ${years[0]}–${years.at(-1)} · a ribbon marks a written summary`}>
+      {read.length} books, newest on the left · {years[0]}–{years.at(-1)} · a ribbon marks a written summary
+    </p>
+
+    <div class="bookcase" aria-hidden="true">
+      {read.map(b => {
+        const s = spine(b);
+        const style = `--w:${s.width}rem;--h:${s.height}rem`;
+        const inner = <span class="spine-title" dir="auto">{b.title}</span>;
+        return b.summary ? (
+          <a href={b.summary.blog ? `${B}blog/${b.summary.blog}` : b.summary.url} {...(!b.summary.blog && { target: '_blank', rel: 'noopener noreferrer' })}
+             class={`spine tone-${s.tone} has-ribbon`} style={style} data-caption={`${caption(b)} · open the summary`} tabindex="-1">{inner}</a>
+        ) : (
+          <span class={`spine tone-${s.tone}`} style={style} data-caption={caption(b)}>{inner}</span>
+        );
+      })}
+    </div>
+
+    <details class="mt-6 group">
+      <summary class="cursor-pointer text-sm text-accent hover:underline">All {read.length} books as a list</summary>
+      <ol class="mt-4 grid gap-x-8 gap-y-1.5 sm:grid-cols-2 text-sm">
+        {read.map(b => (
+          <li class="flex gap-2 min-w-0">
+            <span class="min-w-0">
+              {b.summary
+                ? <a href={b.summary.blog ? `${B}blog/${b.summary.blog}` : b.summary.url} class="text-accent hover:underline" dir="auto">{b.title}</a>
+                : <span dir="auto">{b.title}</span>}
+              <span class="text-faint" dir="auto"> — {b.author}</span>
+            </span>
+            <span class="ml-auto shrink-0 text-faint font-mono text-xs pt-0.5">
+              {stars(b.rating) && <span aria-label={`${b.rating} out of 5`}>{stars(b.rating)}</span>}
+              {b.dateRead && <span> {b.dateRead.slice(0, 4)}</span>}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </details>
+  </section>
+
+  <!-- ── Reading now + the to-read pile ── -->
+  <section aria-label="Reading now and up next" class="mb-16 grid gap-10 md:grid-cols-2">
+    <div>
+      <h2 class="heading-label">Reading now</h2>
+      <ul class="desk">
+        {reading.map(b => (
+          <li class={`lying tone-${spine(b).tone}`}>
+            <span class="lying-title" dir="auto">{b.title}</span>
+            <span class="lying-author" dir="auto">{b.author}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="heading-label">The pile</h2>
+      <ul class="pile">
+        {pile.map((b, i) => (
+          <li class={`lying tone-${spine(b).tone}`} style={`--shift:${((hash(b.id) % 7) - 3) * 0.35}rem;--tilt:${((hash(b.id) >> 4) % 5 - 2) * 0.35}deg`}>
+            <span class="lying-title" dir="auto">{b.title}</span>
+            <span class="lying-author" dir="auto">{b.author}</span>
+          </li>
+        ))}
+      </ul>
+
+      <details class="mt-5">
+        <summary class="cursor-pointer text-sm text-accent hover:underline">…and {toRead.length - pile.length} more waiting</summary>
+        <label class="mt-4 block">
+          <span class="sr-only">Filter the to-read list</span>
+          <input id="pile-filter" type="search" placeholder="Filter by title or author" autocomplete="off"
+                 class="w-full rounded-md border border-border bg-surface px-3 py-2 text-sm text-ink placeholder:text-faint focus:outline-none focus:border-accent" />
+        </label>
+        <ul id="pile-list" class="mt-3 max-h-96 overflow-y-auto pr-2 space-y-1.5 text-sm">
+          {toRead.slice(pile.length).map(b => (
+            <li data-q={`${b.title} ${b.author}`.toLowerCase()}>
+              <span dir="auto">{b.title}</span><span class="text-faint" dir="auto"> — {b.author}</span>
+            </li>
+          ))}
+        </ul>
+        <p id="pile-empty" class="mt-3 text-sm text-faint" hidden>No match.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ── Lessons learned: books with a written summary ── -->
+  <section aria-labelledby="lessons-h" class="mb-6">
+    <h2 id="lessons-h" class="heading-label">Lessons learned</h2>
+    <p class="text-muted mb-6 max-w-3xl">
+      My “Book’s Resume” series: what I took away from a book, written down so I remember it.
+    </p>
+    <ul class="focus-list grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {lessons.map(b => {
+        const s = b.summary!;
+        const label = s.kind === 'overview' ? 'Overview' : s.kind === 'notes' ? 'Notes & lessons' : 'Summary';
+        return (
+          <li class="group">
+            <a href={s.blog ? `${B}blog/${s.blog}` : s.url} {...(!s.blog && { target: '_blank', rel: 'noopener noreferrer' })}
+               class="lesson rounded-xl border border-border bg-surface p-5 h-full flex gap-4">
+              <span class={`lesson-spine tone-${spine(b).tone}`} aria-hidden="true"></span>
+              <span class="min-w-0 flex flex-col">
+                <span class="text-xs text-faint font-mono">{s.no ? `Book n°${s.no}` : 'Book notes'} · {label}</span>
+                <span class="mt-1 font-medium text-ink group-hover:text-accent transition-colors" dir="auto">{b.title}</span>
+                <span class="text-sm text-muted" dir="auto">{b.author}</span>
+                <span class="mt-auto pt-3 flex items-center gap-3 text-xs">
+                  {stars(b.rating) && <span class="text-faint font-mono" aria-label={`Rated ${b.rating} out of 5`}>{stars(b.rating)}</span>}
+                  <span class="ml-auto text-accent">{s.blog ? 'Read on this site →' : 'Read on Medium ↗'}</span>
+                </span>
+              </span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+
+</Layout>
+
+<style>
+  /* Spine colours: deep, cloth-like tones that read on cream and on navy alike. */
+  .tone-0 { --spine: #305286; --spine-ink: #f4efe4; }
+  .tone-1 { --spine: #1f5568; --spine-ink: #f4efe4; }
+  .tone-2 { --spine: #8a5a12; --spine-ink: #fbf4e6; }
+  .tone-3 { --spine: #7a2e3a; --spine-ink: #f8ece9; }
+  .tone-4 { --spine: #2f5d46; --spine-ink: #eef5ef; }
+  .tone-5 { --spine: #3f5260; --spine-ink: #eef1f3; }
+  .tone-6 { --spine: #5a3d6b; --spine-ink: #f3edf6; }
+  .tone-7 { --spine: #d9cdb4; --spine-ink: #2a2f3a; }
+
+  .shelf-caption { min-height: 1.5rem; margin-bottom: 0.75rem; }
+
+  /* Every flex line is exactly one shelf tall, so a repeating gradient draws a plank under each row. */
+  .bookcase {
+    --row: 12.5rem;
+    --plank: 0.7rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    align-content: flex-start;
+    gap: 0 3px;
+    padding: 0 0.75rem;
+    border-radius: 0.5rem;
+    background:
+      repeating-linear-gradient(to bottom,
+        transparent 0 calc(var(--row) - var(--plank)),
+        #b38b5d calc(var(--row) - var(--plank)) calc(var(--row) - var(--plank) + 2px),
+        #8f6a42 calc(var(--row) - var(--plank) + 2px) var(--row)),
+      var(--color-surface-2);
+  }
+  :global(:root[data-theme='dark']) .bookcase {
+    background:
+      repeating-linear-gradient(to bottom,
+        transparent 0 calc(var(--row) - var(--plank)),
+        #5b4a37 calc(var(--row) - var(--plank)) calc(var(--row) - var(--plank) + 2px),
+        #3e3225 calc(var(--row) - var(--plank) + 2px) var(--row)),
+      var(--color-surface-2);
+  }
+
+  .spine {
+    position: relative;
+    flex: none;
+    width: var(--w);
+    height: var(--h);
+    margin-bottom: var(--plank);
+    background:
+      linear-gradient(to right, rgb(0 0 0 / 0.18), transparent 18%, transparent 82%, rgb(0 0 0 / 0.22)),
+      linear-gradient(to bottom, transparent 9%, rgb(255 255 255 / 0.16) 9% 10.5%, transparent 10.5% 89.5%, rgb(255 255 255 / 0.16) 89.5% 91%, transparent 91%),
+      var(--spine);
+    color: var(--spine-ink);
+    border-radius: 2px 2px 1px 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: transform 0.2s ease;
+  }
+  /* Keep every flex line one row tall: an invisible strut the height of the row. */
+  .bookcase::before {
+    content: '';
+    width: 0;
+    height: calc(var(--row) - var(--plank));
+    margin-bottom: var(--plank);
+  }
+  .spine:hover, a.spine:focus-visible { transform: translateY(-0.6rem); }
+  .spine-title {
+    writing-mode: vertical-rl;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+    max-height: 78%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .has-ribbon::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 22%;
+    width: 0.4rem;
+    height: 1.6rem;
+    background: #c8463a;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+  }
+
+  /* Books lying flat: the "reading now" desk and the to-read pile. */
+  .desk, .pile { display: flex; flex-direction: column; gap: 3px; }
+  .pile { align-items: center; }
+  .lying {
+    width: min(100%, 26rem);
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 2px;
+    background:
+      linear-gradient(to bottom, rgb(255 255 255 / 0.14), transparent 30%, transparent 75%, rgb(0 0 0 / 0.2)),
+      var(--spine);
+    color: var(--spine-ink);
+    font-size: 0.8rem;
+  }
+  .pile .lying { transform: translateX(var(--shift, 0)) rotate(var(--tilt, 0)); }
+  .lying-title { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lying-author { margin-left: auto; opacity: 0.8; font-size: 0.72rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 45%; }
+
+  .lesson-spine {
+    flex: none;
+    width: 0.55rem;
+    border-radius: 2px;
+    background: linear-gradient(to right, rgb(0 0 0 / 0.15), transparent 40%), var(--spine);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spine { transition: none; }
+  }
+</style>
+
+<script>
+  // The shelf caption follows the book under the pointer.
+  const caption = document.getElementById('shelf-caption');
+  const shelf = document.querySelector('.bookcase');
+  if (caption && shelf) {
+    const reset = () => { caption.textContent = caption.dataset.default ?? ''; };
+    shelf.addEventListener('pointerover', e => {
+      const book = (e.target as Element).closest<HTMLElement>('.spine');
+      if (book) caption.textContent = book.dataset.caption ?? '';
+    });
+    shelf.addEventListener('pointerleave', reset);
+  }
+
+  // Filter the long to-read list.
+  const input = document.getElementById('pile-filter') as HTMLInputElement | null;
+  const items = [...document.querySelectorAll<HTMLElement>('#pile-list li')];
+  const empty = document.getElementById('pile-empty');
+  input?.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    let shown = 0;
+    for (const li of items) {
+      const hit = !q || (li.dataset.q ?? '').includes(q);
+      li.hidden = !hit;
+      if (hit) shown++;
+    }
+    if (empty) empty.hidden = shown > 0;
+  });
+</script>

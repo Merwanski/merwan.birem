@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # project proposals are confidential: read locally, never committed
 inbox/projects/
+
+# Goodreads export: holds private reviews/notes, only books.json is committed
+goodreads_library_export*.csv
