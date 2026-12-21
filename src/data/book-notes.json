@@ -1,5 +1,5 @@
 {
-  "_readme": "Hand-kept extras for /library, keyed by Goodreads Book Id. scripts/import-goodreads.mjs never touches this file. Fields: title/author (fix a messy Goodreads value), hide (true = left off the page), summary { no: 'Book's Resume' number, url: Medium link, blog: slug on this site, kind: 'summary' | 'overview' | 'notes' }.",
+  "_readme": "Hand-kept extras for /library, keyed by Goodreads Book Id. scripts/import-goodreads.mjs never touches this file. Fields: title/author (fix a messy Goodreads value), hide (true = left off the page), cover (false = never use the Open Library match), coverId (force one), summary { no: 'Book's Resume' number, url: Medium link, blog: slug on this site, kind: 'summary' | 'overview' | 'notes' }.",
   "198980213": { "title": "Never Eat Alone", "author": "Keith Ferrazzi, Tahl Raz" },
   "50665098": { "hide": true, "_why": "duplicate Goodreads entry of The Da Vinci Code (968)" },
   "21983173": { "author": "Rafael C. Gonzalez, Richard E. Woods" },
@@ -13,5 +13,7 @@
     "summary": { "no": 7, "url": "https://just-merwan.medium.com/book-summary-discipline-the-key-to-raising-a-well-behaved-child-8086f5fcebf9" } },
   "89897": { "author": "Richard Hartley, Andrew Zisserman",
     "summary": { "no": 9, "url": "https://just-merwan.medium.com/book-overview-multiple-view-geometry-in-computer-vision-ef7303a32cd0", "kind": "overview" } },
-  "25541028": { "summary": { "url": "https://just-merwan.medium.com/who-is-elon-musk-the-man-who-is-shaping-our-future-4356459efa38", "kind": "notes" } }
+  "25541028": { "summary": { "url": "https://just-merwan.medium.com/who-is-elon-musk-the-man-who-is-shaping-our-future-4356459efa38", "kind": "notes" } },
+  "25435981": { "cover": false, "_why": "Open Library scan is an almost blank page" },
+  "6149437": { "cover": false, "_why": "Open Library returns a No image available placeholder" }
 }
