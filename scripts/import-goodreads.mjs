@@ -66,6 +66,7 @@ const books = lines.map(r => {
     subtitle,
     series,
     author: clean(get(r, 'Author')),
+    isbn: get(r, 'ISBN13').replace(/[^0-9X]/g, '') || get(r, 'ISBN').replace(/[^0-9X]/g, '') || null,
     shelf: get(r, 'Exclusive Shelf'),        // read | currently-reading | to-read
     rating,                                  // 0 = not rated
     pages: Number(get(r, 'Number of Pages')) || null,

@@ -90,6 +90,19 @@ const libHtml = readFileSync(join(DIST, 'library', 'index.html'), 'utf8');
 const readCount = shown.filter(b => b.shelf === 'read').length;
 const spines = (libHtml.match(/class="spine[ "]/g) ?? []).length;
 if (spines !== readCount) fail('/library', `${spines} spines on the shelf, expected ${readCount}`);
+const cats = JSON.parse(readFileSync('src/data/book-categories.json', 'utf8'));
+const shelfIds = new Set(cats.shelves.map(s => s.id));
+for (const b of shown.filter(b => b.shelf !== 'to-read')) {
+  const shelf = cats.books[b.id];
+  if (!shelf) fail('book-categories.json', `"${b.title}" (${b.id}) is on no shelf`);
+  else if (!shelfIds.has(shelf)) fail('book-categories.json', `"${b.title}" uses unknown shelf "${shelf}"`);
+}
+for (const s of cats.shelves) if (!libHtml.includes(`${s.label.replaceAll('&', '&amp;')}</span>`)) fail('/library', `shelf "${s.label}" not rendered`);
+const covers = JSON.parse(readFileSync('src/data/book-covers.json', 'utf8'));
+for (const id of Object.keys(covers))
+  for (const dir of ['covers', 'spines'])
+    if (!existsSync(join(DIST, 'library', dir, `${id}.webp`))) fail('book-covers.json', `missing library/${dir}/${id}.webp`);
+for (const id of ['stand', 'catalog']) if (!libHtml.includes(`id="${id}"`)) fail('/library', `#${id} missing`);
 for (const [id, n] of Object.entries(notes)) {
   if (!n.summary) continue;
   if (!/^https:\/\/[\w.-]*medium\.com\//.test(n.summary.url)) fail('book-notes.json', `summary url for ${id} is not a Medium link`);
