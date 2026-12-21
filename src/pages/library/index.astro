@@ -107,7 +107,7 @@ const years = [...new Set(read.map(b => b.dateRead?.slice(0, 4)).filter(Boolean)
 
   <!-- ── Reading now + the to-read pile ── -->
   <section aria-label="Reading now and up next" class="mb-16 grid gap-10 md:grid-cols-2">
-    <div>
+    <div class="min-w-0">
       <h2 class="heading-label">Reading now</h2>
       <ul class="desk">
         {reading.map(b => (
@@ -119,7 +119,7 @@ const years = [...new Set(read.map(b => b.dateRead?.slice(0, 4)).filter(Boolean)
       </ul>
     </div>
 
-    <div>
+    <div class="min-w-0">
       <h2 class="heading-label">The pile</h2>
       <ul class="pile">
         {pile.map((b, i) => (
@@ -286,7 +286,8 @@ const years = [...new Set(read.map(b => b.dateRead?.slice(0, 4)).filter(Boolean)
     color: var(--spine-ink);
     font-size: 0.8rem;
   }
-  .pile .lying { transform: translateX(var(--shift, 0)) rotate(var(--tilt, 0)); }
+  /* leave room for the shift and tilt so the pile never pushes past the screen edge */
+  .pile .lying { width: min(100% - 2.4rem, 26rem); transform: translateX(var(--shift, 0)) rotate(var(--tilt, 0)); }
   .lying-title { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .lying-author { margin-left: auto; opacity: 0.8; font-size: 0.72rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 45%; }
 

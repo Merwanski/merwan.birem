@@ -32,6 +32,9 @@ jobs:
       - name: Build site
         run: npm run build
 
+      - name: Smoke test (nav, links, library, layout in Chrome)
+        run: npm run smoke
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist/
