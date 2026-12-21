@@ -117,7 +117,7 @@ const personSchema = {
     <div class="spotlight hidden" aria-hidden="true"></div>
 
     <header class="border-b border-border sticky top-0 bg-bg/85 backdrop-blur-md z-20">
-      <div class={`${containerClass} mx-auto px-6 h-14 flex items-center justify-between gap-4`}>
+      <div class="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between gap-4">
         <a href={B} class="text-sm font-semibold tracking-tight text-ink hover:text-accent transition-colors">
           MB<span class="sr-only"> (Merwan Birem, home)</span>
         </a>
@@ -130,7 +130,7 @@ const personSchema = {
                 <a
                   href={href}
                   aria-current={active ? 'page' : undefined}
-                  class={`text-sm transition-colors ${active ? 'text-accent font-medium' : 'text-muted hover:text-ink'}`}
+                  class={`text-sm whitespace-nowrap transition-colors ${active ? 'text-accent font-medium' : 'text-muted hover:text-ink'}`}
                 >
                   {label}
                 </a>
