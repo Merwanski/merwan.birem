@@ -14,11 +14,11 @@ tags:
 summary: 'Three everyday AI tools can run on your own hardware today, and we measured how well. Local dictation is solved for clean speech: faster-whisper transcribed speech with about 4 % of words wrong, faster than real time ...'
 medium_url: ''
 canonical: ''
-hero: ./assets/fig-private-box.png
-hero_alt: 'Three AI tools on two machines at home: dictation, search and a coding agent on a laptop-GPU box, the language model on a Jetson; only search queries leave the network (own figure)'
+hero: ./assets/cover.png
+hero_alt: 'A small AI computer sealed under a glass bell jar: the model stays at home (AI-generated image, FLUX.1 schnell)'
 ---
 
-> **TLDR**: Three everyday AI tools can run on your own hardware today, and we measured how well. Local dictation is solved for clean speech: faster-whisper transcribed speech with about 4 % of words wrong, faster than real time even on a laptop CPU. Private web search with SearXNG and a local model turned confident wrong answers into "I don't know" or right ones, but a wrong answer can still come with a citation, so the links need a click. A local coding agent (OpenCode) with Qwen3 8B or 14B solved 2 of 4 small tasks, failing in the agent loop (stopping early, talking instead of editing); the newer Qwen4-35B-A3B solved both of its tasks, even running on the Jetson's CPU.
+> **TLDR**: Three everyday AI tools can run on your own hardware today, and we measured how well. Local dictation is solved for clean speech: faster-whisper transcribed speech with about 4 % of words wrong, faster than real time even on a laptop CPU. Private web search with SearXNG and a local model turned confident wrong answers into "I don't know" or right ones, but a wrong answer can still come with a citation, so the links need a click. A local coding agent (OpenCode) with Qwen3 8B or 14B solved 2 of 4 small tasks, failing in the agent loop (stopping early, talking instead of editing); the newer Qwen4-35B-A3B solved both of its tasks, even running on the Jetson's CPU. And the cloud agents everyone talks about (Claude Code, Codex, Skydive) are the same idea with the model somewhere else; local still wins when the data can't leave or there is no network.
 
 Hey there, picture yourself dictating notes after a design review: customer name, unreleased product, a defect rate nobody outside the room should hear. The dictation app sends every word to someone else's server. So does the chatbot you then ask to summarise it, and the coding assistant you use to script the follow-up.
 
@@ -34,6 +34,8 @@ Everything runs on two machines on my home network, in containers, with nothing 
 
 * a mini-PC with an **RTX 4070 laptop GPU (8 GB) and an Intel Core Ultra 9 185H**, which runs the tools;
 * a **Jetson AGX Orin 64 GB**, which serves the language models with Ollama (MIT licence, OpenAI-compatible API) [6]: Qwen3 8B and 14B [7], and Qwen4-35B-A3B, a mixture-of-experts model with 35B parameters of which 3B are active per token [12]; all three released under Apache-2.0.
+
+![Three AI tools on two machines at home: dictation, search and a coding agent on a laptop-GPU box, the language model on a Jetson; only search queries leave the network (own figure)](./assets/fig-private-box.png)
 
 After the one-time model download, audio, code and questions to the model never leave the network. The one exception is web search: the search engine has to receive the query. More on that below.
 
@@ -100,6 +102,23 @@ Two catches. Qwen4 needs Ollama 0.40.21 or newer, and the current release no lon
 * **PROS:** your code never leaves the machine; small, well-tested tasks can work; free to run all day.
 * **CONS:** toy tasks, one run each; minutes per task on a Jetson; you have to watch it, so it saves typing, not attention.
 
+## What about Claude Code, Codex and Skydive? (checked 21 December 2026)
+
+You may be asking: why bother with a slow local agent when the big ones ship every week? Fair question, because the pace is real. Claude Code's changelog lists nine versions between 10 and 18 December alone, and since 16 December it runs up to 64 subagents at once [13]. On 14 December OpenAI launched Skydive, an agent in the ChatGPT desktop app that sees your screen, listens to you and clicks and types across your apps [14].
+
+**How they compare to what we tested.** Claude Code, Codex and OpenCode are all *harnesses*: the loop that reads files, edits them and runs the tests, the same read-edit-test loop our local models dropped out of. The big difference is where the model runs. Claude Code and Codex normally call the provider's models in the cloud, and Skydive sends what is on your screen to them [14]. In our setup the model sits on a Jetson in the house.
+
+That line is getting blurry. Codex runs against a local Ollama or LM Studio server when you pass `--oss` [15], and since Ollama v0.14 (January 2026) its server speaks the Anthropic Messages API, so Claude Code can drive a local model too; Ollama recommends at least a 32K-token context [16], the same lesson as our 4,096-token failure. So the question is less "which tool?" and more "which model, and where does it run?".
+
+**Why would anyone still go local?**
+
+* **Data that may not leave.** Customer names, unreleased designs, defect rates, source code under an NDA. A screen agent sees *everything* on the screen, not just the file you meant to share.
+* **No network.** A factory floor, a test track, a drone in the field: an agent that needs the cloud stops where the Wi-Fi stops.
+* **Control.** A local model only changes when you pull a new one, so a script that worked last month works the same way today. Our runs repeat at temperature 0.
+* **No meter.** Once the box is paid for, a run costs electricity, not a subscription tier.
+
+**Why you might not.** The cloud agents run far bigger models, faster, with long context and a polished workflow; for a large refactor on code that may leave the building, that is the better tool. We did not measure them here. A sensible split: one harness, a local model for the sensitive repository, a cloud model for the rest.
+
 ## Which one to set up first
 
 1. **Dictation, today.** It is the most mature of the three: accurate on clean speech, fast even on a CPU.
@@ -117,6 +136,7 @@ Two catches. Qwen4 needs Ollama 0.40.21 or newer, and the current release no lon
 * Local dictation is solved for clean speech: about 4 % of words wrong, faster than real time even on a laptop CPU.
 * A local model plus SearXNG traded confident wrong answers for "I don't know" or right ones; Qwen4 hedges even without search. A citation is not proof: click it and check who wrote the page.
 * A local coding agent with Qwen3 solved 2 of 4 small tasks, failing in the agent loop (stopping, talking instead of editing); Qwen4-35B-A3B solved both, on a CPU, once the context was long enough.
+* Claude Code, Codex and Skydive are the same agent loop with the model in the cloud; Codex and Claude Code can now drive a local model too. Go local when the data can't leave, there is no network, or you want the model to stay the same.
 * Start with dictation, add private search, keep the coding agent for small tasks with tests.
 
 Cheers,
@@ -138,3 +158,7 @@ Merwansky
 10. How to Use AI to Transcribe Audio to Text Using the Whisper Tool. https://medium.com/@just-merwan/how-to-use-ai-to-transcribe-audio-to-text-using-the-whisper-tool-5c6a1afdf6d0
 11. Own experiment for this article (faster-whisper 1.2.1, SearXNG image of 2026-12-04, OpenCode 2.4.5, Ollama 0.40.2 with Qwen3 8B/14B; re-run 2026-12-21 with Ollama 0.40.25 and Qwen4-35B-A3B on the CPU, SearXNG image of 2026-12-20, Qwen3 14B search as a same-day control); scripts, tasks and results as a public GitHub gist: https://gist.github.com/Merwanski/356e25a0fbf992fa61ff724a1067dc4a
 12. Qwen team, Qwen4-35B-A3B model card (Apache-2.0; 35B parameters, 3B activated; released 2026-12-03). https://huggingface.co/Qwen/Qwen4-35B-A3B
+13. Claude Code changelog, versions 2.1.345 (10 December 2026) to 2.1.353 (18 December 2026); v2.1.349: subagent limit 20 → 64. https://code.claude.com/docs/en/changelog
+14. CNBC, "OpenAI rolls out Skydive, lets users control computer by talking to it", 14 December 2026. https://www.cnbc.com/2026/12/14/openai-rolls-out-skydive-lets-users-control-computer-by-talking-to-it.html
+15. OpenAI, Codex advanced configuration: "Codex can run against a local 'open source' provider such as Ollama or LM Studio when you pass `--oss`". https://learn.chatgpt.com/docs/config-file/config-advanced
+16. Ollama blog, "Claude Code with Anthropic API compatibility", 16 January 2026 (v0.14.0+, at least 32K tokens context recommended). https://ollama.com/blog/claude
