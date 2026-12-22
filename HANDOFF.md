@@ -1,6 +1,6 @@
 # Handoff: merwan.birem site
 
-_Last updated: 20 December 2026 (session closed: blog duplicate #37, /now refresh #38, GPoS + EMDAS project pages #39, #216 social pack). Read this first in the next session._
+_Last updated: 22 December 2026 (session closed: new /library page #43, nav fix + smoke test #45, study scene #46, drawn to scale with Goodreads covers and photo pipeline #47). Read this first in the next session._
 
 ## Goal
 
@@ -42,7 +42,13 @@ A personal brand, portfolio and **legacy site for my kids**, at https://merwansk
 
 ## Next session: plan
 
-**Start here (next session, agreed 2026-12-20):**
+**Start here (next session, agreed 2026-12-22):**
+0. **Library follow-ups** (all #43–#47 merged, deploy green, live /library checked: 70 spines, covers served):
+   - Has Merwan sent the Medium links for **Book's Resume n°1, 2, 6, 8, 10–14**? Add each to `src/data/book-notes.json` (`summary: { no, url }`, keyed by Goodreads Book Id) → ribbon + lesson card.
+   - Has Merwan dropped **book photos** in `inbox/books/` (local, git-ignored)? Run `node scripts/process-book-photos.mjs`, check the result on /library, commit `public/library/`, `src/data/book-covers.json`, `inbox/books/NEEDED.md`. Never commit the originals (GPS).
+   - New Goodreads export? `node scripts/import-goodreads.mjs <csv>` → `node scripts/fetch-book-covers.mjs` → shelve new read books in `src/data/book-categories.json` → `npm test`.
+   - PR **#44** "Investigate Search Console sitemap status" is open (opened 2026-12-21, not from this session): ask Merwan what it is for before touching it.
+   - `.impeccable/config.json` (local, uncommitted) holds a design-hook ignore for the library page's book-binding shadow; Merwan to keep or delete.
 1. Are **PRs #37** (blog duplicate + #216), **#38** (/now December) and **#39** (GPoS + EMDAS pages) merged and the deploy green (`gh run list -w deploy.yml -L 1`)? If not, ask Merwan to merge. Open #39's pages on the live site and check the two YouTube embeds and the archived Flanders Make links.
 2. Open points from #39 for Merwan: GPoS dates (public page 1 Sep 2013 – 1 Mar 2016 vs his profile 1 Nov 2013 – 30 Apr 2016; page shows "2013 – 2016"); Wireless Community talk link returned 503 on 2026-12-20, recheck; role wording OK?
 3. **Blind Spot Detection** (last of the first three projects): Merwan drops its profile in `inbox/projects/`. Then the next batch from the projects plan below.
@@ -124,6 +130,7 @@ Merwan provides **one element per session**; Claude finishes it end to end (buil
 Optional, any time: fix the CV at its source (no phone, no village); ask GitHub Support to purge cached views and old PR refs (#1–#19) after the 2026-11-19 history rewrite.
 
 ## Inputs needed from Merwan
+- **Library**: Medium links for Book's Resume n°1, 2, 6, 8, 10–14; photos of fronts (4 missing: see `inbox/books/NEEDED.md`) and spines (any printed book; each one also sets the true thickness).
 - ~~Birth year~~: received, kept private (never public).
 - **Profile photo**, ideally a 4:5 portrait (now only for the contact page).
 - **Logos** for Flanders Make and Institut Pascal (SVG or PNG, square-ish), or permission to fetch the official ones.
@@ -133,6 +140,9 @@ Optional, any time: fix the CV at its source (no phone, no village); ask GitHub 
 - **Projects**: 1–2 sentences, years and tags for the 20 projects still saying "Details to be added" (split into batches A–D in the roadmap above).
 
 ## Working notes for Claude
+- **Run `npm test` before every PR** (build + `scripts/smoke-test.mjs`: nav on every page, internal links, library data, headless Chrome at 390–1440 px). CI runs it on every PR (`test.yml`) and before each deploy. Headless Chrome needs the async `execFile`, not `execFileSync` (the test serves dist/ itself; a sync call deadlocks).
+- **/library data**: `books.json` (generated, public fields only: never reviews/private notes), `book-notes.json` (title/author fixes, `hide`, `cover: false`, `summary`, measured `size: {h, t}` cm), `book-categories.json` (7 shelves), `book-covers.json` (generated: `src` goodreads/openlibrary/photo, `aspect`, `colour`, optional `spine`). The scene is in cm via container-query units (`--cm`); keep new furniture in cm too.
+- Covers: Goodreads book page og:image first (exact edition), Open Library fallback; Google Books API is quota-blocked without a key. Check new covers on a contact sheet before committing.
 - Repo: `Merwanski/merwan.birem`, branch `main`. A push to `main` deploys, so check `gh run list -w deploy.yml`.
 - **Check `git branch --show-current` before committing.** On 2026-10-05 a commit landed on a stale branch, and the output filter hid the push error.
 - Shell quirk: long bash heredocs containing quotes can break. Write a script file with the Write tool and run it instead.
