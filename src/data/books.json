@@ -9,6 +9,7 @@
   "shelf": "currently-reading",
   "rating": 0,
   "pages": null,
+  "binding": "Paperback",
   "year": 2014,
   "dateRead": null,
   "dateAdded": "2026-12-18"
@@ -23,6 +24,7 @@
   "shelf": "read",
   "rating": 2.5,
   "pages": 195,
+  "binding": "Paperback",
   "year": 2013,
   "dateRead": "2026-12-18",
   "dateAdded": "2026-11-10"
@@ -37,6 +39,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 201,
+  "binding": "Paperback",
   "year": 2015,
   "dateRead": null,
   "dateAdded": "2026-12-09"
@@ -51,6 +54,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 339,
+  "binding": "Hardcover",
   "year": 2019,
   "dateRead": null,
   "dateAdded": "2026-12-09"
@@ -65,6 +69,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 240,
+  "binding": "Hardcover",
   "year": 2019,
   "dateRead": null,
   "dateAdded": "2026-12-09"
@@ -79,6 +84,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 432,
+  "binding": "Hardcover",
   "year": 2023,
   "dateRead": null,
   "dateAdded": "2026-12-09"
@@ -93,6 +99,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 160,
+  "binding": "Paperback",
   "year": 1999,
   "dateRead": null,
   "dateAdded": "2026-12-09"
@@ -107,6 +114,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 241,
+  "binding": "Hardcover",
   "year": 2006,
   "dateRead": null,
   "dateAdded": "2026-12-09"
@@ -121,6 +129,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 336,
+  "binding": "Hardcover",
   "year": 2022,
   "dateRead": null,
   "dateAdded": "2026-12-09"
@@ -135,6 +144,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 275,
+  "binding": "Kindle Edition",
   "year": 2015,
   "dateRead": null,
   "dateAdded": "2026-12-09"
@@ -149,6 +159,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 320,
+  "binding": "Hardcover",
   "year": 2021,
   "dateRead": null,
   "dateAdded": "2026-12-09"
@@ -163,6 +174,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 144,
+  "binding": "Paperback",
   "year": 1919,
   "dateRead": null,
   "dateAdded": "2026-12-09"
@@ -177,6 +189,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 385,
+  "binding": "Hardcover",
   "year": 2024,
   "dateRead": null,
   "dateAdded": "2026-12-09"
@@ -191,6 +204,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 208,
+  "binding": "Hardcover",
   "year": 2022,
   "dateRead": null,
   "dateAdded": "2026-12-09"
@@ -205,6 +219,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 209,
+  "binding": "Kindle Edition",
   "year": 2023,
   "dateRead": null,
   "dateAdded": "2026-11-24"
@@ -219,6 +234,7 @@
   "shelf": "read",
   "rating": 2.5,
   "pages": 480,
+  "binding": null,
   "year": 2026,
   "dateRead": "2026-11-10",
   "dateAdded": "2026-08-25"
@@ -233,6 +249,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 288,
+  "binding": null,
   "year": 1998,
   "dateRead": null,
   "dateAdded": "2026-08-11"
@@ -247,6 +264,7 @@
   "shelf": "read",
   "rating": 3,
   "pages": 256,
+  "binding": "Mass Market Paperback",
   "year": -500,
   "dateRead": "2026-08-25",
   "dateAdded": "2021-09-12"
@@ -261,6 +279,7 @@
   "shelf": "read",
   "rating": 0,
   "pages": 77,
+  "binding": "Paperback",
   "year": null,
   "dateRead": null,
   "dateAdded": "2026-08-10"
@@ -275,6 +294,7 @@
   "shelf": "read",
   "rating": 0,
   "pages": null,
+  "binding": "Unknown Binding",
   "year": null,
   "dateRead": null,
   "dateAdded": "2026-08-05"
@@ -289,6 +309,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 160,
+  "binding": "Paperback",
   "year": 2012,
   "dateRead": null,
   "dateAdded": "2026-06-28"
@@ -303,6 +324,7 @@
   "shelf": "read",
   "rating": 3,
   "pages": 198,
+  "binding": "Kindle Edition",
   "year": 1999,
   "dateRead": "2026-06-28",
   "dateAdded": "2026-05-25"
@@ -317,6 +339,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 303,
+  "binding": "Hardcover",
   "year": 2012,
   "dateRead": null,
   "dateAdded": "2026-06-03"
@@ -331,6 +354,7 @@
   "shelf": "read",
   "rating": 3,
   "pages": 720,
+  "binding": "Kindle Edition",
   "year": 2015,
   "dateRead": "2026-05-25",
   "dateAdded": "2024-10-31"
@@ -345,6 +369,7 @@
   "shelf": "read",
   "rating": 4,
   "pages": 224,
+  "binding": "Paperback",
   "year": 2025,
   "dateRead": "2026-03-29",
   "dateAdded": "2026-02-17"
@@ -359,6 +384,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 419,
+  "binding": "Hardcover",
   "year": 2012,
   "dateRead": null,
   "dateAdded": "2026-03-15"
@@ -373,6 +399,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 276,
+  "binding": "Hardcover",
   "year": 2006,
   "dateRead": null,
   "dateAdded": "2026-03-06"
@@ -387,6 +414,7 @@
   "shelf": "read",
   "rating": 2,
   "pages": 108,
+  "binding": "Paperback",
   "year": 2020,
   "dateRead": "2025-09-14",
   "dateAdded": "2025-09-13"
@@ -401,6 +429,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 461,
+  "binding": "Hardcover",
   "year": 2017,
   "dateRead": null,
   "dateAdded": "2019-05-30"
@@ -415,6 +444,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 503,
+  "binding": "Paperback",
   "year": 1808,
   "dateRead": null,
   "dateAdded": "2019-03-19"
@@ -429,6 +459,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 544,
+  "binding": "Paperback",
   "year": 1776,
   "dateRead": null,
   "dateAdded": "2023-01-18"
@@ -443,6 +474,7 @@
   "shelf": "read",
   "rating": 3,
   "pages": 243,
+  "binding": "Paperback",
   "year": 1983,
   "dateRead": "2025-01-06",
   "dateAdded": "2024-10-31"
@@ -457,6 +489,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 240,
+  "binding": "Hardcover",
   "year": 2011,
   "dateRead": null,
   "dateAdded": "2024-12-09"
@@ -471,6 +504,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 27,
+  "binding": "Kindle Edition",
   "year": 2019,
   "dateRead": null,
   "dateAdded": "2024-11-23"
@@ -485,6 +519,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 585,
+  "binding": "Hardcover",
   "year": 2011,
   "dateRead": null,
   "dateAdded": "2024-11-23"
@@ -499,6 +534,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 777,
+  "binding": "Paperback",
   "year": 1979,
   "dateRead": null,
   "dateAdded": "2024-11-23"
@@ -513,6 +549,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 806,
+  "binding": "Paperback",
   "year": 2010,
   "dateRead": null,
   "dateAdded": "2024-11-23"
@@ -527,6 +564,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 1773,
+  "binding": "Kindle Edition",
   "year": 1868,
   "dateRead": null,
   "dateAdded": "2024-11-23"
@@ -541,6 +579,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 752,
+  "binding": "Paperback",
   "year": 1972,
   "dateRead": null,
   "dateAdded": "2024-11-14"
@@ -555,6 +594,7 @@
   "shelf": "currently-reading",
   "rating": 0,
   "pages": 528,
+  "binding": "Hardcover",
   "year": 2018,
   "dateRead": null,
   "dateAdded": "2024-11-08"
@@ -569,6 +609,7 @@
   "shelf": "currently-reading",
   "rating": 0,
   "pages": 1590,
+  "binding": "Hardcover",
   "year": 1611,
   "dateRead": null,
   "dateAdded": "2024-11-03"
@@ -583,6 +624,7 @@
   "shelf": "read",
   "rating": 5,
   "pages": 499,
+  "binding": "Hardcover",
   "year": 2011,
   "dateRead": "2024-10-31",
   "dateAdded": "2019-03-22"
@@ -597,6 +639,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 134,
+  "binding": "Kindle Edition",
   "year": 2010,
   "dateRead": null,
   "dateAdded": "2023-07-30"
@@ -611,6 +654,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 349,
+  "binding": "Kindle Edition",
   "year": 2023,
   "dateRead": null,
   "dateAdded": "2024-09-15"
@@ -625,6 +669,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 328,
+  "binding": "Kindle Edition",
   "year": 2009,
   "dateRead": null,
   "dateAdded": "2023-07-30"
@@ -639,6 +684,7 @@
   "shelf": "read",
   "rating": 2,
   "pages": 336,
+  "binding": "Paperback",
   "year": 2021,
   "dateRead": "2024-09-10",
   "dateAdded": "2024-05-01"
@@ -653,6 +699,7 @@
   "shelf": "read",
   "rating": 5,
   "pages": 608,
+  "binding": "Hardcover",
   "year": null,
   "dateRead": "2020-04-25",
   "dateAdded": "2020-01-26"
@@ -667,6 +714,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 256,
+  "binding": "Audiobook",
   "year": 2013,
   "dateRead": null,
   "dateAdded": "2024-05-18"
@@ -681,6 +729,7 @@
   "shelf": "read",
   "rating": 4,
   "pages": 416,
+  "binding": "Hardcover",
   "year": 2010,
   "dateRead": "2024-05-01",
   "dateAdded": "2019-03-03"
@@ -695,6 +744,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 309,
+  "binding": "Hardcover",
   "year": 2008,
   "dateRead": null,
   "dateAdded": "2024-03-16"
@@ -709,6 +759,7 @@
   "shelf": "read",
   "rating": 3,
   "pages": 640,
+  "binding": "Paperback",
   "year": 2001,
   "dateRead": "2022-02-03",
   "dateAdded": "2020-12-31"
@@ -723,6 +774,7 @@
   "shelf": "read",
   "rating": 3,
   "pages": 132,
+  "binding": "Paperback",
   "year": 2002,
   "dateRead": "2020-04-28",
   "dateAdded": "2020-04-14"
@@ -737,6 +789,7 @@
   "shelf": "read",
   "rating": 3,
   "pages": 600,
+  "binding": "Paperback",
   "year": 1992,
   "dateRead": "2020-12-17",
   "dateAdded": "2020-06-20"
@@ -751,6 +804,7 @@
   "shelf": "read",
   "rating": 2,
   "pages": 467,
+  "binding": "Paperback",
   "year": 2013,
   "dateRead": "2024-01-27",
   "dateAdded": "2023-12-03"
@@ -765,6 +819,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 303,
+  "binding": "Paperback",
   "year": 2005,
   "dateRead": null,
   "dateAdded": "2024-01-14"
@@ -779,6 +834,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 448,
+  "binding": "Paperback",
   "year": 2023,
   "dateRead": null,
   "dateAdded": "2024-01-04"
@@ -793,6 +849,7 @@
   "shelf": "read",
   "rating": 2,
   "pages": 287,
+  "binding": "Hardcover",
   "year": 2006,
   "dateRead": "2023-12-29",
   "dateAdded": "2023-11-29"
@@ -807,6 +864,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 106,
+  "binding": "Paperback",
   "year": 2019,
   "dateRead": null,
   "dateAdded": "2023-12-23"
@@ -821,6 +879,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 144,
+  "binding": "Paperback",
   "year": 2020,
   "dateRead": null,
   "dateAdded": "2023-12-23"
@@ -835,6 +894,7 @@
   "shelf": "read",
   "rating": 3,
   "pages": 460,
+  "binding": "Paperback",
   "year": 2012,
   "dateRead": "2023-12-03",
   "dateAdded": "2023-07-31"
@@ -849,6 +909,7 @@
   "shelf": "read",
   "rating": 4,
   "pages": 299,
+  "binding": "Hardcover",
   "year": 2011,
   "dateRead": "2023-11-28",
   "dateAdded": "2020-05-07"
@@ -863,6 +924,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 115,
+  "binding": "Paperback",
   "year": 2023,
   "dateRead": null,
   "dateAdded": "2023-10-16"
@@ -877,6 +939,7 @@
   "shelf": "read",
   "rating": 0,
   "pages": 725,
+  "binding": "Hardcover",
   "year": 2012,
   "dateRead": "2023-10-15",
   "dateAdded": "2023-07-31"
@@ -891,6 +954,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 656,
+  "binding": "Paperback",
   "year": 2005,
   "dateRead": null,
   "dateAdded": "2023-07-30"
@@ -905,6 +969,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 704,
+  "binding": "Paperback",
   "year": 1997,
   "dateRead": null,
   "dateAdded": "2023-07-30"
@@ -919,6 +984,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 112,
+  "binding": "Kindle Edition",
   "year": 2019,
   "dateRead": null,
   "dateAdded": "2023-07-30"
@@ -933,6 +999,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": null,
+  "binding": "ebook",
   "year": 1999,
   "dateRead": null,
   "dateAdded": "2023-07-30"
@@ -947,6 +1014,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 152,
+  "binding": "Hardcover",
   "year": 1978,
   "dateRead": null,
   "dateAdded": "2023-07-30"
@@ -961,6 +1029,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": null,
+  "binding": "Paperback",
   "year": 2017,
   "dateRead": null,
   "dateAdded": "2023-07-30"
@@ -975,6 +1044,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 448,
+  "binding": "Hardcover",
   "year": 2016,
   "dateRead": null,
   "dateAdded": "2023-07-30"
@@ -989,6 +1059,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 356,
+  "binding": "Kindle Edition",
   "year": 2009,
   "dateRead": null,
   "dateAdded": "2023-07-30"
@@ -1003,6 +1074,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 304,
+  "binding": "Hardcover",
   "year": 2005,
   "dateRead": null,
   "dateAdded": "2023-07-30"
@@ -1017,6 +1089,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 107,
+  "binding": "Kindle Edition",
   "year": 2010,
   "dateRead": null,
   "dateAdded": "2023-07-30"
@@ -1031,6 +1104,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 275,
+  "binding": "Paperback",
   "year": 2003,
   "dateRead": null,
   "dateAdded": "2023-07-30"
@@ -1045,6 +1119,7 @@
   "shelf": "read",
   "rating": 4,
   "pages": 445,
+  "binding": "Paperback",
   "year": 2011,
   "dateRead": "2023-07-29",
   "dateAdded": "2023-02-20"
@@ -1059,6 +1134,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 224,
+  "binding": "Paperback",
   "year": 2012,
   "dateRead": null,
   "dateAdded": "2023-07-27"
@@ -1073,6 +1149,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 62,
+  "binding": "Kindle Edition",
   "year": 2018,
   "dateRead": null,
   "dateAdded": "2023-07-22"
@@ -1087,6 +1164,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 205,
+  "binding": "Hardcover",
   "year": 2013,
   "dateRead": null,
   "dateAdded": "2023-05-21"
@@ -1101,6 +1179,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 176,
+  "binding": "Mass Market Paperback",
   "year": 1985,
   "dateRead": null,
   "dateAdded": "2023-05-21"
@@ -1115,6 +1194,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 238,
+  "binding": "Paperback",
   "year": 1994,
   "dateRead": null,
   "dateAdded": "2023-05-21"
@@ -1129,6 +1209,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 320,
+  "binding": "Mass Market Paperback",
   "year": 2000,
   "dateRead": null,
   "dateAdded": "2023-05-21"
@@ -1143,6 +1224,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 288,
+  "binding": "Paperback",
   "year": 2013,
   "dateRead": null,
   "dateAdded": "2023-05-21"
@@ -1157,6 +1239,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 312,
+  "binding": "Hardcover",
   "year": 2021,
   "dateRead": null,
   "dateAdded": "2023-05-09"
@@ -1171,6 +1254,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 101,
+  "binding": "Kindle Edition",
   "year": 2017,
   "dateRead": null,
   "dateAdded": "2023-05-09"
@@ -1185,6 +1269,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 165,
+  "binding": "Paperback",
   "year": 1946,
   "dateRead": null,
   "dateAdded": "2023-05-09"
@@ -1199,6 +1284,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 288,
+  "binding": "Paperback",
   "year": 2013,
   "dateRead": null,
   "dateAdded": "2023-05-09"
@@ -1213,6 +1299,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 158,
+  "binding": "Kindle Edition",
   "year": 2020,
   "dateRead": null,
   "dateAdded": "2023-05-09"
@@ -1227,6 +1314,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 276,
+  "binding": "Paperback",
   "year": 108,
   "dateRead": null,
   "dateAdded": "2023-05-09"
@@ -1241,6 +1329,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 288,
+  "binding": "Paperback",
   "year": 2017,
   "dateRead": null,
   "dateAdded": "2023-05-09"
@@ -1255,6 +1344,7 @@
   "shelf": "read",
   "rating": 4,
   "pages": 10,
+  "binding": "Kindle Edition",
   "year": 2011,
   "dateRead": "2023-02-14",
   "dateAdded": "2022-07-18"
@@ -1269,6 +1359,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 254,
+  "binding": "Paperback",
   "year": 180,
   "dateRead": null,
   "dateAdded": "2023-04-07"
@@ -1283,6 +1374,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 202,
+  "binding": "Paperback",
   "year": 1997,
   "dateRead": null,
   "dateAdded": "2023-04-07"
@@ -1297,6 +1389,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 184,
+  "binding": "Paperback",
   "year": 2018,
   "dateRead": null,
   "dateAdded": "2020-08-07"
@@ -1311,6 +1404,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": null,
+  "binding": "Kindle Edition",
   "year": 2012,
   "dateRead": null,
   "dateAdded": "2023-03-22"
@@ -1325,6 +1419,7 @@
   "shelf": "read",
   "rating": 2,
   "pages": 320,
+  "binding": "Paperback",
   "year": 2016,
   "dateRead": "2023-02-12",
   "dateAdded": "2022-12-14"
@@ -1339,6 +1434,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 182,
+  "binding": "Paperback",
   "year": 1954,
   "dateRead": null,
   "dateAdded": "2023-02-08"
@@ -1353,6 +1449,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 304,
+  "binding": "ebook",
   "year": 2021,
   "dateRead": null,
   "dateAdded": "2023-02-04"
@@ -1367,6 +1464,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 304,
+  "binding": "Hardcover",
   "year": 2006,
   "dateRead": null,
   "dateAdded": "2023-02-04"
@@ -1381,6 +1479,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 160,
+  "binding": "Paperback",
   "year": 2015,
   "dateRead": null,
   "dateAdded": "2023-01-18"
@@ -1395,6 +1494,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 162,
+  "binding": "Kindle Edition",
   "year": 2010,
   "dateRead": null,
   "dateAdded": "2023-01-18"
@@ -1409,6 +1509,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 176,
+  "binding": "Paperback",
   "year": 1996,
   "dateRead": null,
   "dateAdded": "2023-01-18"
@@ -1423,6 +1524,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 228,
+  "binding": "Hardcover",
   "year": 1995,
   "dateRead": null,
   "dateAdded": "2023-01-18"
@@ -1437,6 +1539,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 352,
+  "binding": "Hardcover",
   "year": 2019,
   "dateRead": null,
   "dateAdded": "2023-01-18"
@@ -1451,6 +1554,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 274,
+  "binding": "Hardcover",
   "year": 2010,
   "dateRead": null,
   "dateAdded": "2023-01-18"
@@ -1465,6 +1569,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 384,
+  "binding": "Audio CD",
   "year": 2017,
   "dateRead": null,
   "dateAdded": "2023-01-18"
@@ -1479,6 +1584,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 480,
+  "binding": "Hardcover",
   "year": 2016,
   "dateRead": null,
   "dateAdded": "2023-01-18"
@@ -1493,6 +1599,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 19,
+  "binding": "Kindle Edition",
   "year": 2015,
   "dateRead": null,
   "dateAdded": "2023-01-18"
@@ -1507,6 +1614,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 352,
+  "binding": "Hardcover",
   "year": 2014,
   "dateRead": null,
   "dateAdded": "2023-01-18"
@@ -1521,6 +1629,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 144,
+  "binding": "Hardcover",
   "year": 2010,
   "dateRead": null,
   "dateAdded": "2023-01-18"
@@ -1535,6 +1644,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 272,
+  "binding": "Paperback",
   "year": 2017,
   "dateRead": null,
   "dateAdded": "2023-01-03"
@@ -1549,6 +1659,7 @@
   "shelf": "read",
   "rating": 3,
   "pages": 560,
+  "binding": "Paperback",
   "year": 1999,
   "dateRead": "2022-12-15",
   "dateAdded": "2022-02-03"
@@ -1563,6 +1674,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 474,
+  "binding": "Mass Market Paperback",
   "year": 1997,
   "dateRead": null,
   "dateAdded": "2022-12-10"
@@ -1577,6 +1689,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 480,
+  "binding": "Mass Market Paperback",
   "year": 1998,
   "dateRead": "2019-09-27",
   "dateAdded": "2019-07-25"
@@ -1591,6 +1704,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 244,
+  "binding": "Kindle Edition",
   "year": 2020,
   "dateRead": null,
   "dateAdded": "2022-10-30"
@@ -1605,6 +1719,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 638,
+  "binding": "Paperback",
   "year": 2004,
   "dateRead": null,
   "dateAdded": "2022-09-18"
@@ -1619,6 +1734,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 431,
+  "binding": "Hardcover",
   "year": 1999,
   "dateRead": null,
   "dateAdded": "2022-09-18"
@@ -1633,6 +1749,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 464,
+  "binding": "Paperback",
   "year": 2004,
   "dateRead": null,
   "dateAdded": "2022-09-18"
@@ -1647,6 +1764,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 322,
+  "binding": "Paperback",
   "year": 1975,
   "dateRead": null,
   "dateAdded": "2022-09-18"
@@ -1661,6 +1779,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 210,
+  "binding": "Paperback",
   "year": 2011,
   "dateRead": null,
   "dateAdded": "2022-09-18"
@@ -1675,6 +1794,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 500,
+  "binding": "Paperback",
   "year": 2008,
   "dateRead": null,
   "dateAdded": "2022-09-18"
@@ -1689,6 +1809,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 470,
+  "binding": "Paperback",
   "year": 2014,
   "dateRead": null,
   "dateAdded": "2022-09-18"
@@ -1703,6 +1824,7 @@
   "shelf": "read",
   "rating": 3,
   "pages": 389,
+  "binding": "Hardcover",
   "year": 1947,
   "dateRead": "2019-07-25",
   "dateAdded": "2019-05-30"
@@ -1717,6 +1839,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 282,
+  "binding": "Hardcover",
   "year": 1959,
   "dateRead": null,
   "dateAdded": "2022-08-09"
@@ -1731,6 +1854,7 @@
   "shelf": "read",
   "rating": 4,
   "pages": 176,
+  "binding": "Paperback",
   "year": 1949,
   "dateRead": "2022-08-01",
   "dateAdded": "2022-04-23"
@@ -1745,6 +1869,7 @@
   "shelf": "read",
   "rating": 3,
   "pages": 347,
+  "binding": "Hardcover",
   "year": null,
   "dateRead": "2022-01-05",
   "dateAdded": "2021-09-08"
@@ -1759,6 +1884,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 110,
+  "binding": "Paperback",
   "year": 1513,
   "dateRead": null,
   "dateAdded": "2021-09-12"
@@ -1773,6 +1899,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 272,
+  "binding": "Hardcover",
   "year": 2019,
   "dateRead": null,
   "dateAdded": "2022-04-12"
@@ -1787,6 +1914,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 294,
+  "binding": "Kindle Edition",
   "year": 2022,
   "dateRead": null,
   "dateAdded": "2022-04-11"
@@ -1801,6 +1929,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 144,
+  "binding": "ebook",
   "year": 2019,
   "dateRead": null,
   "dateAdded": "2022-02-05"
@@ -1815,6 +1944,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 416,
+  "binding": "Hardcover",
   "year": 1994,
   "dateRead": null,
   "dateAdded": "2022-01-18"
@@ -1829,6 +1959,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 176,
+  "binding": "Paperback",
   "year": 2006,
   "dateRead": null,
   "dateAdded": "2022-01-14"
@@ -1843,6 +1974,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 244,
+  "binding": "Paperback",
   "year": 2019,
   "dateRead": null,
   "dateAdded": "2022-01-13"
@@ -1857,6 +1989,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 384,
+  "binding": "Kindle Edition",
   "year": 2024,
   "dateRead": null,
   "dateAdded": "2022-01-12"
@@ -1871,6 +2004,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 304,
+  "binding": "Hardcover",
   "year": 2018,
   "dateRead": null,
   "dateAdded": "2022-01-12"
@@ -1885,6 +2019,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 366,
+  "binding": "Kindle Edition",
   "year": 2018,
   "dateRead": null,
   "dateAdded": "2022-01-12"
@@ -1899,6 +2034,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 277,
+  "binding": "Hardcover",
   "year": 2016,
   "dateRead": null,
   "dateAdded": "2022-01-12"
@@ -1913,6 +2049,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 320,
+  "binding": "Hardcover",
   "year": 2015,
   "dateRead": null,
   "dateAdded": "2022-01-12"
@@ -1927,6 +2064,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 28,
+  "binding": "Paperback",
   "year": 1997,
   "dateRead": null,
   "dateAdded": "2022-01-05"
@@ -1941,6 +2079,7 @@
   "shelf": "read",
   "rating": 3,
   "pages": 264,
+  "binding": "Paperback",
   "year": 2005,
   "dateRead": "2021-12-21",
   "dateAdded": "2021-10-06"
@@ -1955,6 +2094,7 @@
   "shelf": "read",
   "rating": 2,
   "pages": null,
+  "binding": "Paperback",
   "year": 1977,
   "dateRead": "2021-11-27",
   "dateAdded": "2020-07-12"
@@ -1969,6 +2109,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 321,
+  "binding": "Paperback",
   "year": 1999,
   "dateRead": null,
   "dateAdded": "2021-10-18"
@@ -1983,6 +2124,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 431,
+  "binding": "Paperback",
   "year": 2007,
   "dateRead": null,
   "dateAdded": "2021-10-18"
@@ -1997,6 +2139,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 432,
+  "binding": "Paperback",
   "year": 2017,
   "dateRead": null,
   "dateAdded": "2021-10-18"
@@ -2011,6 +2154,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 47,
+  "binding": "ebook",
   "year": 2015,
   "dateRead": null,
   "dateAdded": "2021-10-18"
@@ -2025,6 +2169,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 249,
+  "binding": "Hardcover",
   "year": 2017,
   "dateRead": null,
   "dateAdded": "2021-10-11"
@@ -2039,6 +2184,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 464,
+  "binding": "Paperback",
   "year": 1999,
   "dateRead": null,
   "dateAdded": "2021-10-11"
@@ -2053,6 +2199,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 193,
+  "binding": "Paperback",
   "year": 1979,
   "dateRead": null,
   "dateAdded": "2021-10-06"
@@ -2067,6 +2214,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 288,
+  "binding": "Paperback",
   "year": 1966,
   "dateRead": null,
   "dateAdded": "2021-10-06"
@@ -2081,6 +2229,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 679,
+  "binding": "Mass Market Paperback",
   "year": 1953,
   "dateRead": null,
   "dateAdded": "2021-10-06"
@@ -2095,6 +2244,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 256,
+  "binding": "Hardcover",
   "year": 1953,
   "dateRead": null,
   "dateAdded": "2021-10-06"
@@ -2109,6 +2259,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 256,
+  "binding": "Hardcover",
   "year": 1952,
   "dateRead": null,
   "dateAdded": "2021-10-06"
@@ -2123,6 +2274,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 224,
+  "binding": "Hardcover",
   "year": 1950,
   "dateRead": null,
   "dateAdded": "2021-10-06"
@@ -2137,6 +2289,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 244,
+  "binding": "Hardcover",
   "year": 1951,
   "dateRead": null,
   "dateAdded": "2021-10-06"
@@ -2151,6 +2304,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 1216,
+  "binding": "Paperback",
   "year": 1955,
   "dateRead": null,
   "dateAdded": "2021-10-06"
@@ -2165,6 +2319,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": null,
+  "binding": "Paperback",
   "year": 1999,
   "dateRead": null,
   "dateAdded": "2021-09-12"
@@ -2179,6 +2334,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 350,
+  "binding": "Paperback",
   "year": 2006,
   "dateRead": null,
   "dateAdded": "2021-09-12"
@@ -2193,6 +2349,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 1177,
+  "binding": "Kindle Edition",
   "year": 2018,
   "dateRead": null,
   "dateAdded": "2021-09-12"
@@ -2207,6 +2364,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 218,
+  "binding": "Paperback",
   "year": 1895,
   "dateRead": null,
   "dateAdded": "2021-09-12"
@@ -2221,6 +2379,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 416,
+  "binding": "Paperback",
   "year": 2017,
   "dateRead": null,
   "dateAdded": "2021-09-12"
@@ -2235,6 +2394,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 694,
+  "binding": "Kindle Edition",
   "year": 2016,
   "dateRead": null,
   "dateAdded": "2021-09-12"
@@ -2249,6 +2409,7 @@
   "shelf": "read",
   "rating": 2,
   "pages": 461,
+  "binding": "Unknown Binding",
   "year": 1320,
   "dateRead": "2021-09-07",
   "dateAdded": "2020-12-31"
@@ -2263,6 +2424,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 220,
+  "binding": "Paperback",
   "year": 2019,
   "dateRead": null,
   "dateAdded": "2021-09-01"
@@ -2277,6 +2439,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 382,
+  "binding": "Kindle Edition",
   "year": 2014,
   "dateRead": null,
   "dateAdded": "2021-09-01"
@@ -2291,6 +2454,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 173,
+  "binding": "Mass Market Paperback",
   "year": 1968,
   "dateRead": null,
   "dateAdded": "2021-08-22"
@@ -2305,6 +2469,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 314,
+  "binding": "Hardcover",
   "year": 1977,
   "dateRead": null,
   "dateAdded": "2021-08-22"
@@ -2319,6 +2484,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 366,
+  "binding": "Kindle Edition",
   "year": 1992,
   "dateRead": null,
   "dateAdded": "2021-01-11"
@@ -2333,6 +2499,7 @@
   "shelf": "read",
   "rating": 5,
   "pages": 194,
+  "binding": "ebook",
   "year": 1997,
   "dateRead": "2020-11-29",
   "dateAdded": "2020-07-16"
@@ -2347,6 +2514,7 @@
   "shelf": "read",
   "rating": 1,
   "pages": 200,
+  "binding": "Paperback",
   "year": 1991,
   "dateRead": "2021-04-25",
   "dateAdded": "2021-01-27"
@@ -2361,6 +2529,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 776,
+  "binding": "ebook",
   "year": null,
   "dateRead": null,
   "dateAdded": "2021-04-08"
@@ -2375,6 +2544,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 479,
+  "binding": "Paperback",
   "year": 2014,
   "dateRead": null,
   "dateAdded": "2021-04-08"
@@ -2389,6 +2559,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 296,
+  "binding": "Paperback",
   "year": 2012,
   "dateRead": null,
   "dateAdded": "2021-04-08"
@@ -2403,6 +2574,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 560,
+  "binding": "Paperback",
   "year": 2015,
   "dateRead": null,
   "dateAdded": "2021-04-08"
@@ -2417,6 +2589,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 319,
+  "binding": "Kindle Edition",
   "year": 2017,
   "dateRead": null,
   "dateAdded": "2021-04-08"
@@ -2431,6 +2604,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 240,
+  "binding": "Paperback",
   "year": 1992,
   "dateRead": null,
   "dateAdded": "2021-04-04"
@@ -2445,6 +2619,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 127,
+  "binding": "Paperback",
   "year": 2000,
   "dateRead": null,
   "dateAdded": "2021-03-05"
@@ -2459,6 +2634,7 @@
   "shelf": "read",
   "rating": 2,
   "pages": 50,
+  "binding": "Paperback",
   "year": 2015,
   "dateRead": "2021-01-27",
   "dateAdded": "2021-01-11"
@@ -2473,6 +2649,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 563,
+  "binding": "Paperback",
   "year": 2005,
   "dateRead": null,
   "dateAdded": "2021-01-12"
@@ -2487,6 +2664,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 358,
+  "binding": "Paperback",
   "year": 2010,
   "dateRead": null,
   "dateAdded": "2021-01-11"
@@ -2501,6 +2679,7 @@
   "shelf": "read",
   "rating": 2,
   "pages": 44,
+  "binding": "Paperback",
   "year": 2015,
   "dateRead": "2021-01-08",
   "dateAdded": "2021-01-01"
@@ -2515,6 +2694,7 @@
   "shelf": "read",
   "rating": 4,
   "pages": 371,
+  "binding": "Paperback",
   "year": 2012,
   "dateRead": "2020-12-27",
   "dateAdded": "2020-12-27"
@@ -2529,6 +2709,7 @@
   "shelf": "read",
   "rating": 3,
   "pages": 77,
+  "binding": "Paperback",
   "year": null,
   "dateRead": "2020-12-28",
   "dateAdded": "2020-12-27"
@@ -2543,6 +2724,7 @@
   "shelf": "read",
   "rating": 3,
   "pages": 550,
+  "binding": "Hardcover",
   "year": 1998,
   "dateRead": "2020-12-27",
   "dateAdded": "2020-12-12"
@@ -2557,6 +2739,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 112,
+  "binding": "Paperback",
   "year": 1992,
   "dateRead": null,
   "dateAdded": "2020-12-27"
@@ -2571,6 +2754,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 224,
+  "binding": "Paperback",
   "year": 2006,
   "dateRead": null,
   "dateAdded": "2020-12-27"
@@ -2585,6 +2769,7 @@
   "shelf": "read",
   "rating": 3,
   "pages": 416,
+  "binding": "Paperback",
   "year": 2007,
   "dateRead": null,
   "dateAdded": "2019-01-16"
@@ -2599,6 +2784,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 336,
+  "binding": "Paperback",
   "year": 1992,
   "dateRead": null,
   "dateAdded": "2020-12-25"
@@ -2613,6 +2799,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 384,
+  "binding": "Paperback",
   "year": 1996,
   "dateRead": null,
   "dateAdded": "2020-12-25"
@@ -2627,6 +2814,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 432,
+  "binding": "Paperback",
   "year": 2010,
   "dateRead": null,
   "dateAdded": "2020-12-25"
@@ -2641,6 +2829,7 @@
   "shelf": "read",
   "rating": 2,
   "pages": 80,
+  "binding": "Unknown Binding",
   "year": 2020,
   "dateRead": "2020-12-22",
   "dateAdded": "2020-12-18"
@@ -2655,6 +2844,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 464,
+  "binding": "Paperback",
   "year": 2014,
   "dateRead": null,
   "dateAdded": "2020-12-18"
@@ -2669,6 +2859,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 818,
+  "binding": "Paperback",
   "year": 2004,
   "dateRead": null,
   "dateAdded": "2020-12-18"
@@ -2683,6 +2874,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 303,
+  "binding": "Paperback",
   "year": 1990,
   "dateRead": null,
   "dateAdded": "2020-12-18"
@@ -2697,6 +2889,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 289,
+  "binding": "Hardcover",
   "year": 2020,
   "dateRead": null,
   "dateAdded": "2020-12-12"
@@ -2711,6 +2904,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 225,
+  "binding": "Hardcover",
   "year": 2020,
   "dateRead": null,
   "dateAdded": "2020-12-12"
@@ -2725,6 +2919,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 701,
+  "binding": "Hardcover",
   "year": 2020,
   "dateRead": null,
   "dateAdded": "2020-12-12"
@@ -2739,6 +2934,7 @@
   "shelf": "read",
   "rating": 3,
   "pages": 336,
+  "binding": "Paperback",
   "year": 2004,
   "dateRead": "2020-12-12",
   "dateAdded": "2020-08-05"
@@ -2753,6 +2949,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 45,
+  "binding": "Kindle Edition",
   "year": 2013,
   "dateRead": null,
   "dateAdded": "2020-11-26"
@@ -2767,6 +2964,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 193,
+  "binding": "Paperback",
   "year": 2005,
   "dateRead": null,
   "dateAdded": "2020-08-07"
@@ -2781,6 +2979,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 144,
+  "binding": "Paperback",
   "year": 1994,
   "dateRead": null,
   "dateAdded": "2020-10-06"
@@ -2795,6 +2994,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 432,
+  "binding": "Hardcover",
   "year": 1973,
   "dateRead": null,
   "dateAdded": "2020-10-06"
@@ -2809,6 +3009,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 317,
+  "binding": "Paperback",
   "year": 2001,
   "dateRead": null,
   "dateAdded": "2020-08-19"
@@ -2823,6 +3024,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 272,
+  "binding": "Paperback",
   "year": 2012,
   "dateRead": null,
   "dateAdded": "2020-08-19"
@@ -2837,6 +3039,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": null,
+  "binding": "Audio CD",
   "year": 2013,
   "dateRead": null,
   "dateAdded": "2020-08-16"
@@ -2851,6 +3054,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 217,
+  "binding": "Paperback",
   "year": 2006,
   "dateRead": null,
   "dateAdded": "2020-08-07"
@@ -2865,6 +3069,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 193,
+  "binding": "Paperback",
   "year": 2005,
   "dateRead": null,
   "dateAdded": "2020-08-07"
@@ -2879,6 +3084,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 222,
+  "binding": "Hardcover",
   "year": 2009,
   "dateRead": null,
   "dateAdded": "2020-08-07"
@@ -2893,6 +3099,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 260,
+  "binding": "Hardcover",
   "year": 2011,
   "dateRead": null,
   "dateAdded": "2020-08-07"
@@ -2907,6 +3114,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 304,
+  "binding": "Hardcover",
   "year": 2016,
   "dateRead": null,
   "dateAdded": "2020-08-07"
@@ -2921,6 +3129,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 301,
+  "binding": "Hardcover",
   "year": 2008,
   "dateRead": null,
   "dateAdded": "2020-08-07"
@@ -2935,6 +3144,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 334,
+  "binding": "Paperback",
   "year": 2010,
   "dateRead": null,
   "dateAdded": "2020-08-07"
@@ -2949,6 +3159,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 320,
+  "binding": "Hardcover",
   "year": 2015,
   "dateRead": null,
   "dateAdded": "2020-08-07"
@@ -2963,6 +3174,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 248,
+  "binding": "Paperback",
   "year": 2010,
   "dateRead": null,
   "dateAdded": "2020-08-07"
@@ -2977,6 +3189,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 160,
+  "binding": "Paperback",
   "year": 2010,
   "dateRead": null,
   "dateAdded": "2020-08-07"
@@ -2991,6 +3204,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 122,
+  "binding": "Kindle Edition",
   "year": 2011,
   "dateRead": null,
   "dateAdded": "2020-08-07"
@@ -3005,6 +3219,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 138,
+  "binding": "ebook",
   "year": 2013,
   "dateRead": null,
   "dateAdded": "2020-08-07"
@@ -3019,6 +3234,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 294,
+  "binding": "Hardcover",
   "year": 2008,
   "dateRead": null,
   "dateAdded": "2020-08-07"
@@ -3033,6 +3249,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 288,
+  "binding": "Kindle Edition",
   "year": 2012,
   "dateRead": null,
   "dateAdded": "2020-08-07"
@@ -3047,6 +3264,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 256,
+  "binding": "Paperback",
   "year": 2006,
   "dateRead": null,
   "dateAdded": "2020-08-07"
@@ -3061,6 +3279,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 336,
+  "binding": "Paperback",
   "year": 2014,
   "dateRead": null,
   "dateAdded": "2020-08-07"
@@ -3075,6 +3294,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 296,
+  "binding": "Hardcover",
   "year": 2016,
   "dateRead": null,
   "dateAdded": "2020-08-07"
@@ -3089,6 +3309,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 306,
+  "binding": "Kindle Edition",
   "year": 2010,
   "dateRead": null,
   "dateAdded": "2020-08-07"
@@ -3103,6 +3324,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 224,
+  "binding": "Mass Market Paperback",
   "year": 2007,
   "dateRead": null,
   "dateAdded": "2020-08-07"
@@ -3117,6 +3339,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 180,
+  "binding": "Kindle Edition",
   "year": 2016,
   "dateRead": null,
   "dateAdded": "2020-08-07"
@@ -3131,6 +3354,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 736,
+  "binding": null,
   "year": 2015,
   "dateRead": null,
   "dateAdded": "2020-08-07"
@@ -3145,6 +3369,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 256,
+  "binding": "Hardcover",
   "year": 2016,
   "dateRead": null,
   "dateAdded": "2020-08-07"
@@ -3159,6 +3384,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 287,
+  "binding": "Hardcover",
   "year": 2009,
   "dateRead": null,
   "dateAdded": "2020-08-07"
@@ -3173,6 +3399,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 320,
+  "binding": "Hardcover",
   "year": 2015,
   "dateRead": null,
   "dateAdded": "2020-08-07"
@@ -3187,6 +3414,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 180,
+  "binding": "Paperback",
   "year": 2011,
   "dateRead": null,
   "dateAdded": "2020-08-07"
@@ -3201,6 +3429,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 272,
+  "binding": "Hardcover",
   "year": 2012,
   "dateRead": null,
   "dateAdded": "2020-08-07"
@@ -3215,6 +3444,7 @@
   "shelf": "read",
   "rating": 3,
   "pages": 380,
+  "binding": "Paperback",
   "year": 2005,
   "dateRead": "2020-08-05",
   "dateAdded": "2020-04-23"
@@ -3229,6 +3459,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 134,
+  "binding": "Paperback",
   "year": 1974,
   "dateRead": null,
   "dateAdded": "2020-07-26"
@@ -3243,6 +3474,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 304,
+  "binding": "Hardcover",
   "year": 2014,
   "dateRead": null,
   "dateAdded": "2020-07-23"
@@ -3257,6 +3489,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 279,
+  "binding": "Hardcover",
   "year": 2010,
   "dateRead": null,
   "dateAdded": "2020-07-23"
@@ -3271,6 +3504,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 288,
+  "binding": "Paperback",
   "year": 1936,
   "dateRead": null,
   "dateAdded": "2020-07-23"
@@ -3285,6 +3519,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 301,
+  "binding": "Paperback",
   "year": 2000,
   "dateRead": null,
   "dateAdded": "2020-07-23"
@@ -3299,6 +3534,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 372,
+  "binding": "Paperback",
   "year": 1989,
   "dateRead": null,
   "dateAdded": "2020-07-23"
@@ -3313,6 +3549,7 @@
   "shelf": "read",
   "rating": 4,
   "pages": 392,
+  "binding": "Hardcover",
   "year": 2015,
   "dateRead": "2020-07-16",
   "dateAdded": "2019-02-01"
@@ -3327,6 +3564,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 267,
+  "binding": "Paperback",
   "year": 2001,
   "dateRead": null,
   "dateAdded": "2020-07-13"
@@ -3341,6 +3579,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 269,
+  "binding": null,
   "year": 1985,
   "dateRead": null,
   "dateAdded": "2020-07-13"
@@ -3355,6 +3594,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 664,
+  "binding": "Hardcover",
   "year": 2019,
   "dateRead": null,
   "dateAdded": "2020-07-08"
@@ -3369,6 +3609,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 263,
+  "binding": "Hardcover",
   "year": 2013,
   "dateRead": null,
   "dateAdded": "2020-07-08"
@@ -3383,6 +3624,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 304,
+  "binding": "Hardcover",
   "year": 2013,
   "dateRead": null,
   "dateAdded": "2020-07-08"
@@ -3397,6 +3639,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 256,
+  "binding": "Hardcover",
   "year": 2007,
   "dateRead": null,
   "dateAdded": "2020-07-08"
@@ -3411,6 +3654,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 64,
+  "binding": "Kindle Edition",
   "year": 2011,
   "dateRead": null,
   "dateAdded": "2020-07-08"
@@ -3425,6 +3669,7 @@
   "shelf": "read",
   "rating": 5,
   "pages": 280,
+  "binding": "ebook",
   "year": 2017,
   "dateRead": "2020-07-07",
   "dateAdded": "2020-01-11"
@@ -3439,6 +3684,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 233,
+  "binding": "Paperback",
   "year": 1937,
   "dateRead": null,
   "dateAdded": "2020-07-02"
@@ -3453,6 +3699,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 342,
+  "binding": "Paperback",
   "year": 2009,
   "dateRead": null,
   "dateAdded": "2020-07-02"
@@ -3467,6 +3714,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 146,
+  "binding": "Mass Market Paperback",
   "year": 1910,
   "dateRead": null,
   "dateAdded": "2020-07-02"
@@ -3481,6 +3729,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 584,
+  "binding": "Paperback",
   "year": 2003,
   "dateRead": null,
   "dateAdded": "2020-06-20"
@@ -3495,6 +3744,7 @@
   "shelf": "read",
   "rating": 5,
   "pages": 224,
+  "binding": "Paperback",
   "year": 2004,
   "dateRead": "2020-06-18",
   "dateAdded": "2020-05-03"
@@ -3509,6 +3759,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 299,
+  "binding": "Kindle Edition",
   "year": 2017,
   "dateRead": null,
   "dateAdded": "2020-05-09"
@@ -3523,6 +3774,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 268,
+  "binding": "Hardcover",
   "year": 2012,
   "dateRead": null,
   "dateAdded": "2020-05-09"
@@ -3537,6 +3789,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 320,
+  "binding": "Paperback",
   "year": 1984,
   "dateRead": null,
   "dateAdded": "2020-05-09"
@@ -3551,6 +3804,7 @@
   "shelf": "read",
   "rating": 4,
   "pages": 48,
+  "binding": "Kindle Edition",
   "year": 2015,
   "dateRead": "2020-05-03",
   "dateAdded": "2020-04-28"
@@ -3565,6 +3819,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 131,
+  "binding": "Kindle Edition",
   "year": 2017,
   "dateRead": null,
   "dateAdded": "2020-05-02"
@@ -3579,6 +3834,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 261,
+  "binding": "Kindle Edition",
   "year": 2019,
   "dateRead": null,
   "dateAdded": "2020-05-02"
@@ -3593,6 +3849,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 354,
+  "binding": "Kindle Edition",
   "year": 2016,
   "dateRead": null,
   "dateAdded": "2020-05-02"
@@ -3607,6 +3864,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 448,
+  "binding": "Hardcover",
   "year": 2018,
   "dateRead": null,
   "dateAdded": "2020-04-29"
@@ -3621,6 +3879,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 388,
+  "binding": "Paperback",
   "year": 1983,
   "dateRead": null,
   "dateAdded": "2020-04-25"
@@ -3635,6 +3894,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 615,
+  "binding": "Paperback",
   "year": 2004,
   "dateRead": null,
   "dateAdded": "2020-04-25"
@@ -3649,6 +3909,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 655,
+  "binding": "Paperback",
   "year": 1993,
   "dateRead": null,
   "dateAdded": "2020-04-24"
@@ -3663,6 +3924,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 527,
+  "binding": "Paperback",
   "year": 1997,
   "dateRead": null,
   "dateAdded": "2020-04-23"
@@ -3677,6 +3939,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 256,
+  "binding": "Hardcover",
   "year": 2018,
   "dateRead": null,
   "dateAdded": "2020-04-21"
@@ -3691,6 +3954,7 @@
   "shelf": "read",
   "rating": 1,
   "pages": 94,
+  "binding": "Paperback",
   "year": 2019,
   "dateRead": "2020-04-14",
   "dateAdded": "2020-03-27"
@@ -3705,6 +3969,7 @@
   "shelf": "read",
   "rating": 3,
   "pages": 430,
+  "binding": "Paperback",
   "year": 2015,
   "dateRead": "2020-03-28",
   "dateAdded": "2020-01-12"
@@ -3719,6 +3984,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 152,
+  "binding": "Paperback",
   "year": 2016,
   "dateRead": null,
   "dateAdded": "2020-03-19"
@@ -3733,6 +3999,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 308,
+  "binding": "ebook",
   "year": 2007,
   "dateRead": null,
   "dateAdded": "2020-03-19"
@@ -3747,6 +4014,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 297,
+  "binding": "Paperback",
   "year": 2006,
   "dateRead": null,
   "dateAdded": "2020-03-19"
@@ -3761,6 +4029,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 368,
+  "binding": "Hardcover",
   "year": 1994,
   "dateRead": null,
   "dateAdded": "2020-03-19"
@@ -3775,6 +4044,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 272,
+  "binding": "Hardcover",
   "year": 2018,
   "dateRead": null,
   "dateAdded": "2020-02-04"
@@ -3789,6 +4059,7 @@
   "shelf": "read",
   "rating": 5,
   "pages": 489,
+  "binding": "Paperback",
   "year": 2003,
   "dateRead": "2019-05-30",
   "dateAdded": "2019-03-07"
@@ -3803,6 +4074,7 @@
   "shelf": "read",
   "rating": 5,
   "pages": 330,
+  "binding": "Paperback",
   "year": 2002,
   "dateRead": "2020-01-26",
   "dateAdded": "2019-12-05"
@@ -3817,6 +4089,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 117,
+  "binding": "Kindle Edition",
   "year": 2018,
   "dateRead": null,
   "dateAdded": "2020-01-22"
@@ -3831,6 +4104,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 408,
+  "binding": "Pocket Book",
   "year": 2006,
   "dateRead": null,
   "dateAdded": "2020-01-20"
@@ -3845,6 +4119,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 466,
+  "binding": "Mass Market Paperback",
   "year": 1965,
   "dateRead": null,
   "dateAdded": "2020-01-12"
@@ -3859,6 +4134,7 @@
   "shelf": "read",
   "rating": 3,
   "pages": 233,
+  "binding": "Unknown Binding",
   "year": 20013,
   "dateRead": "2020-01-12",
   "dateAdded": "2019-11-30"
@@ -3873,6 +4149,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 321,
+  "binding": "ebook",
   "year": 2017,
   "dateRead": null,
   "dateAdded": "2020-01-11"
@@ -3887,6 +4164,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": null,
+  "binding": "Kindle Edition",
   "year": null,
   "dateRead": null,
   "dateAdded": "2020-01-11"
@@ -3901,6 +4179,7 @@
   "shelf": "read",
   "rating": 5,
   "pages": 330,
+  "binding": "ebook",
   "year": 2017,
   "dateRead": "2020-01-11",
   "dateAdded": "2019-07-23"
@@ -3915,6 +4194,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 340,
+  "binding": "Mass Market Paperback",
   "year": 1947,
   "dateRead": null,
   "dateAdded": "2020-01-01"
@@ -3929,6 +4209,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 299,
+  "binding": "Hardcover",
   "year": 2013,
   "dateRead": null,
   "dateAdded": "2020-01-01"
@@ -3943,6 +4224,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 675,
+  "binding": "Hardcover",
   "year": 2007,
   "dateRead": null,
   "dateAdded": "2020-01-01"
@@ -3957,6 +4239,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 464,
+  "binding": "Hardcover",
   "year": 2015,
   "dateRead": null,
   "dateAdded": "2020-01-01"
@@ -3971,6 +4254,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 816,
+  "binding": "Hardcover",
   "year": 2009,
   "dateRead": null,
   "dateAdded": "2020-01-01"
@@ -3985,6 +4269,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 400,
+  "binding": "Paperback",
   "year": 1985,
   "dateRead": null,
   "dateAdded": "2020-01-01"
@@ -3999,6 +4284,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 400,
+  "binding": "Hardcover",
   "year": 2016,
   "dateRead": null,
   "dateAdded": "2020-01-01"
@@ -4013,6 +4299,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 660,
+  "binding": "Paperback",
   "year": 1997,
   "dateRead": null,
   "dateAdded": "2020-01-01"
@@ -4027,6 +4314,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 368,
+  "binding": "Hardcover",
   "year": 2016,
   "dateRead": null,
   "dateAdded": "2020-01-01"
@@ -4041,6 +4329,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 974,
+  "binding": "Paperback",
   "year": 2003,
   "dateRead": null,
   "dateAdded": "2020-01-01"
@@ -4055,6 +4344,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 1152,
+  "binding": "Hardcover",
   "year": 1931,
   "dateRead": null,
   "dateAdded": "2019-12-25"
@@ -4069,6 +4359,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 256,
+  "binding": "Hardcover",
   "year": 2009,
   "dateRead": null,
   "dateAdded": "2019-12-25"
@@ -4083,6 +4374,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 326,
+  "binding": "Hardcover",
   "year": 2019,
   "dateRead": null,
   "dateAdded": "2019-12-21"
@@ -4097,6 +4389,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 332,
+  "binding": "Hardcover",
   "year": 2019,
   "dateRead": null,
   "dateAdded": "2019-12-21"
@@ -4111,6 +4404,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 388,
+  "binding": "Hardcover",
   "year": 2019,
   "dateRead": null,
   "dateAdded": "2019-12-21"
@@ -4125,6 +4419,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 332,
+  "binding": "Hardcover",
   "year": 2019,
   "dateRead": null,
   "dateAdded": "2019-12-21"
@@ -4139,6 +4434,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 273,
+  "binding": "Hardcover",
   "year": 2018,
   "dateRead": null,
   "dateAdded": "2019-12-21"
@@ -4153,6 +4449,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 422,
+  "binding": "Hardcover",
   "year": 2019,
   "dateRead": null,
   "dateAdded": "2019-12-21"
@@ -4167,6 +4464,7 @@
   "shelf": "read",
   "rating": 3,
   "pages": 369,
+  "binding": "Hardcover",
   "year": 2003,
   "dateRead": "2019-11-25",
   "dateAdded": "2019-11-30"
@@ -4181,6 +4479,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 256,
+  "binding": "Hardcover",
   "year": 2015,
   "dateRead": null,
   "dateAdded": "2019-12-14"
@@ -4195,6 +4494,7 @@
   "shelf": "read",
   "rating": 4,
   "pages": 421,
+  "binding": "Paperback",
   "year": 2013,
   "dateRead": "2019-12-06",
   "dateAdded": "2019-10-12"
@@ -4209,6 +4509,7 @@
   "shelf": "read",
   "rating": 3,
   "pages": 120,
+  "binding": "Hardcover",
   "year": 2004,
   "dateRead": "2019-11-29",
   "dateAdded": "2019-11-26"
@@ -4223,6 +4524,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 345,
+  "binding": "Hardcover",
   "year": 2014,
   "dateRead": null,
   "dateAdded": "2019-11-29"
@@ -4237,6 +4539,7 @@
   "shelf": "read",
   "rating": 3,
   "pages": 91,
+  "binding": "Hardcover",
   "year": null,
   "dateRead": "2019-11-26",
   "dateAdded": "2019-11-17"
@@ -4251,6 +4554,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 339,
+  "binding": "Hardcover",
   "year": 2019,
   "dateRead": null,
   "dateAdded": "2019-11-17"
@@ -4265,6 +4569,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 948,
+  "binding": "Hardcover",
   "year": 2018,
   "dateRead": null,
   "dateAdded": "2019-11-17"
@@ -4279,6 +4584,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 226,
+  "binding": "Kindle Edition",
   "year": 2016,
   "dateRead": null,
   "dateAdded": "2019-10-26"
@@ -4293,6 +4599,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 339,
+  "binding": "Hardcover",
   "year": 2019,
   "dateRead": null,
   "dateAdded": "2019-10-16"
@@ -4307,6 +4614,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 195,
+  "binding": "Hardcover",
   "year": 2014,
   "dateRead": null,
   "dateAdded": "2019-10-13"
@@ -4321,6 +4629,7 @@
   "shelf": "read",
   "rating": 5,
   "pages": 416,
+  "binding": "Paperback",
   "year": 2005,
   "dateRead": null,
   "dateAdded": "2019-01-16"
@@ -4335,6 +4644,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 274,
+  "binding": "Hardcover",
   "year": 2016,
   "dateRead": null,
   "dateAdded": "2019-10-12"
@@ -4349,6 +4659,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 320,
+  "binding": "Hardcover",
   "year": 2001,
   "dateRead": null,
   "dateAdded": "2019-10-12"
@@ -4363,6 +4674,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 597,
+  "binding": "Audible Audio",
   "year": 2019,
   "dateRead": null,
   "dateAdded": "2019-09-05"
@@ -4377,6 +4689,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 280,
+  "binding": "Paperback",
   "year": 2010,
   "dateRead": null,
   "dateAdded": "2019-09-05"
@@ -4391,6 +4704,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 528,
+  "binding": "Hardcover",
   "year": 2007,
   "dateRead": null,
   "dateAdded": "2019-08-19"
@@ -4405,6 +4719,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 498,
+  "binding": "Paperback",
   "year": 1997,
   "dateRead": null,
   "dateAdded": "2019-08-13"
@@ -4419,6 +4734,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 117,
+  "binding": "ebook",
   "year": 2016,
   "dateRead": null,
   "dateAdded": "2019-08-13"
@@ -4433,6 +4749,7 @@
   "shelf": "read",
   "rating": 3,
   "pages": 416,
+  "binding": "Pocket Book",
   "year": 2007,
   "dateRead": null,
   "dateAdded": "2019-03-10"
@@ -4447,6 +4764,7 @@
   "shelf": "read",
   "rating": 4,
   "pages": 4081,
+  "binding": "Mass Market Paperback",
   "year": 2011,
   "dateRead": "2019-01-01",
   "dateAdded": "2019-01-14"
@@ -4461,6 +4779,7 @@
   "shelf": "read",
   "rating": 3,
   "pages": 670,
+  "binding": "Paperback",
   "year": 2000,
   "dateRead": "2019-01-01",
   "dateAdded": "2019-01-19"
@@ -4475,6 +4794,7 @@
   "shelf": "read",
   "rating": 5,
   "pages": 352,
+  "binding": "Mass Market Paperback",
   "year": 2000,
   "dateRead": "2019-01-01",
   "dateAdded": "2019-07-26"
@@ -4489,6 +4809,7 @@
   "shelf": "read",
   "rating": 4,
   "pages": 352,
+  "binding": "Hardcover",
   "year": 2007,
   "dateRead": null,
   "dateAdded": "2019-01-14"
@@ -4503,6 +4824,7 @@
   "shelf": "read",
   "rating": 3,
   "pages": 108,
+  "binding": "Paperback",
   "year": 2008,
   "dateRead": "2019-07-26",
   "dateAdded": "2019-06-10"
@@ -4517,6 +4839,7 @@
   "shelf": "read",
   "rating": 4,
   "pages": 812,
+  "binding": "Hardcover",
   "year": 2010,
   "dateRead": "2019-07-22",
   "dateAdded": "2019-01-19"
@@ -4531,6 +4854,7 @@
   "shelf": "read",
   "rating": 3,
   "pages": 180,
+  "binding": "Paperback",
   "year": 2009,
   "dateRead": "2019-07-08",
   "dateAdded": "2019-06-10"
@@ -4545,6 +4869,7 @@
   "shelf": "read",
   "rating": 4,
   "pages": 409,
+  "binding": "Paperback",
   "year": 2015,
   "dateRead": "2019-06-10",
   "dateAdded": "2019-04-13"
@@ -4559,6 +4884,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 300,
+  "binding": "Hardcover",
   "year": 2001,
   "dateRead": null,
   "dateAdded": "2019-05-30"
@@ -4573,6 +4899,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 335,
+  "binding": "Kindle Edition",
   "year": 2019,
   "dateRead": null,
   "dateAdded": "2019-05-30"
@@ -4587,6 +4914,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 256,
+  "binding": "Paperback",
   "year": 2017,
   "dateRead": null,
   "dateAdded": "2019-05-30"
@@ -4601,6 +4929,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 190,
+  "binding": "Unknown Binding",
   "year": 1947,
   "dateRead": null,
   "dateAdded": "2019-05-28"
@@ -4615,6 +4944,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 510,
+  "binding": "Paperback",
   "year": 1998,
   "dateRead": null,
   "dateAdded": "2019-05-30"
@@ -4629,6 +4959,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 556,
+  "binding": "Paperback",
   "year": 2001,
   "dateRead": null,
   "dateAdded": "2019-05-30"
@@ -4643,6 +4974,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 509,
+  "binding": "Hardcover",
   "year": 2009,
   "dateRead": null,
   "dateAdded": "2019-05-30"
@@ -4657,6 +4989,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 736,
+  "binding": "Mass Market Paperback",
   "year": 2000,
   "dateRead": null,
   "dateAdded": "2019-05-30"
@@ -4671,6 +5004,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 295,
+  "binding": "Hardcover",
   "year": 2017,
   "dateRead": null,
   "dateAdded": "2019-05-15"
@@ -4685,6 +5019,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 415,
+  "binding": "Paperback",
   "year": 2012,
   "dateRead": null,
   "dateAdded": "2019-04-14"
@@ -4699,6 +5034,7 @@
   "shelf": "read",
   "rating": 4,
   "pages": 623,
+  "binding": "Paperback",
   "year": 1949,
   "dateRead": "2019-04-14",
   "dateAdded": "2019-01-14"
@@ -4713,6 +5049,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 144,
+  "binding": "Hardcover",
   "year": 1955,
   "dateRead": null,
   "dateAdded": "2019-04-13"
@@ -4727,6 +5064,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 784,
+  "binding": "Hardcover",
   "year": 1934,
   "dateRead": null,
   "dateAdded": "2019-04-09"
@@ -4741,6 +5079,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 320,
+  "binding": "Hardcover",
   "year": 2011,
   "dateRead": null,
   "dateAdded": "2019-03-22"
@@ -4755,6 +5094,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 512,
+  "binding": "Paperback",
   "year": 2011,
   "dateRead": null,
   "dateAdded": "2019-03-22"
@@ -4769,6 +5109,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 373,
+  "binding": "Hardcover",
   "year": 2016,
   "dateRead": null,
   "dateAdded": "2019-03-22"
@@ -4783,6 +5124,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 327,
+  "binding": "Paperback",
   "year": 1808,
   "dateRead": null,
   "dateAdded": "2019-03-19"
@@ -4797,6 +5139,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 528,
+  "binding": "Paperback",
   "year": 2011,
   "dateRead": null,
   "dateAdded": "2019-03-19"
@@ -4811,6 +5154,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 257,
+  "binding": "Kindle Edition",
   "year": 2017,
   "dateRead": null,
   "dateAdded": "2019-03-18"
@@ -4825,6 +5169,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 630,
+  "binding": "Hardcover",
   "year": 2011,
   "dateRead": null,
   "dateAdded": "2019-03-17"
@@ -4839,6 +5184,7 @@
   "shelf": "read",
   "rating": 3,
   "pages": 579,
+  "binding": "Paperback",
   "year": 2012,
   "dateRead": "2019-03-10",
   "dateAdded": "2019-01-14"
@@ -4853,6 +5199,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 288,
+  "binding": "Hardcover",
   "year": 2010,
   "dateRead": null,
   "dateAdded": "2019-03-09"
@@ -4867,6 +5214,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 340,
+  "binding": "Hardcover",
   "year": 2011,
   "dateRead": null,
   "dateAdded": "2019-03-09"
@@ -4881,6 +5229,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 232,
+  "binding": "Kindle Edition",
   "year": 1990,
   "dateRead": null,
   "dateAdded": "2019-03-09"
@@ -4895,6 +5244,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 461,
+  "binding": "Hardcover",
   "year": 2013,
   "dateRead": null,
   "dateAdded": "2019-03-07"
@@ -4909,6 +5259,7 @@
   "shelf": "read",
   "rating": 4,
   "pages": 181,
+  "binding": "Paperback",
   "year": 1972,
   "dateRead": "2019-03-08",
   "dateAdded": "2019-02-16"
@@ -4923,6 +5274,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 272,
+  "binding": "Hardcover",
   "year": 2010,
   "dateRead": null,
   "dateAdded": "2019-03-06"
@@ -4937,6 +5289,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 256,
+  "binding": "Hardcover",
   "year": 2005,
   "dateRead": null,
   "dateAdded": "2019-03-03"
@@ -4951,6 +5304,7 @@
   "shelf": "read",
   "rating": 3,
   "pages": 308,
+  "binding": "Paperback",
   "year": 1954,
   "dateRead": "2019-02-16",
   "dateAdded": "2019-01-14"
@@ -4965,6 +5319,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 1147,
+  "binding": "Mass Market Paperback",
   "year": 1960,
   "dateRead": null,
   "dateAdded": "2019-02-21"
@@ -4979,6 +5334,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 291,
+  "binding": "Hardcover",
   "year": 2006,
   "dateRead": null,
   "dateAdded": "2019-02-01"
@@ -4993,6 +5349,7 @@
   "shelf": "to-read",
   "rating": 0,
   "pages": 600,
+  "binding": "Hardcover",
   "year": 2015,
   "dateRead": null,
   "dateAdded": "2019-01-14"

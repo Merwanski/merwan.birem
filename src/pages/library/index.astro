@@ -6,12 +6,12 @@ import rawCovers from '../../data/book-covers.json';
 import categories from '../../data/book-categories.json';
 
 // Books come from the Goodreads export (scripts/import-goodreads.mjs);
-// book-notes.json adds title fixes, hidden entries and summary links;
-// book-covers.json (scripts/fetch-book-covers.mjs) the stored covers and their colours;
+// book-notes.json adds title fixes, hidden entries, summary links and measured sizes;
+// book-covers.json the stored fronts and spine photos (fetch-book-covers.mjs, process-book-photos.mjs);
 // book-categories.json which shelf each book sits on.
 interface Summary { no?: number; url: string; blog?: string; kind?: 'summary' | 'overview' | 'notes' }
-interface Note { title?: string; author?: string; hide?: boolean; summary?: Summary }
-interface Cover { olid: number; colour: string; ink: string }
+interface Note { title?: string; author?: string; hide?: boolean; summary?: Summary; size?: { h?: number; t?: number } }
+interface Cover { src: string | null; aspect: number; colour: string; ink: string; spine?: string; spineAspect?: number }
 const notes = rawNotes as unknown as Record<string, Note>;
 const covers = rawCovers as Record<string, Cover>;
 const shelfOf = categories.books as Record<string, string>;
@@ -27,14 +27,29 @@ const byDateDesc = (key: 'dateRead' | 'dateAdded') => (a: Book, b: Book) => (b[k
 const read = books.filter(b => b.shelf === 'read').sort(byDateDesc('dateRead'));
 const reading = books.filter(b => b.shelf === 'currently-reading');
 const toRead = books.filter(b => b.shelf === 'to-read').sort(byDateDesc('dateAdded'));
-const pile = toRead.slice(0, 7);
+const pile = toRead.slice(0, 10);
 const lessons = read.filter(b => b.summary).sort((a, b) => (a.summary!.no ?? 99) - (b.summary!.no ?? 99));
 const groups = categories.shelves
   .map(s => ({ ...s, books: read.filter(b => shelfOf[b.id] === s.id) }))
   .filter(g => g.books.length);
 
-// Same book → same size and fallback colour on every build (no randomness).
+// ── Real sizes, in centimetres ──────────────────────────────────────
+// Height from the binding, thickness from the page count (≈0.062 mm a page plus covers).
+// A spine photo gives the true thickness/height ratio; book-notes `size` (measured) wins over all.
 const hash = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+const size = (b: Book) => {
+  const bind = (b.binding ?? '').toLowerCase();
+  const pages = b.pages ?? 280;
+  const hard = bind.includes('hardcover');
+  let h = /mass market|pocket/.test(bind) ? 17.8 : hard ? 24 : pages > 550 ? 23.5 : 21;
+  h += ((hash(b.id) % 5) - 2) * 0.3; // editions are never exactly alike
+  let t = Math.min(6.5, Math.max(0.6, 0.3 + pages * 0.0062 + (hard ? 0.4 : 0)));
+  if (b.cover?.spineAspect) t = h * b.cover.spineAspect;
+  h = b.size?.h ?? h;
+  t = b.size?.t ?? t;
+  return { h: +h.toFixed(1), t: +t.toFixed(2), w: +(h * (b.cover?.aspect ?? 0.66)).toFixed(1) };
+};
+
 const TONES = ['#305286', '#1f5568', '#8a5a12', '#7a2e3a', '#2f5d46', '#3f5260', '#5a3d6b', '#d9cdb4'];
 const luminance = (hex: string) => {
   const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255)
@@ -43,19 +58,12 @@ const luminance = (hex: string) => {
 };
 const colourOf = (b: Book) => b.cover?.colour ?? TONES[hash(b.id) % TONES.length];
 const inkOn = (hex: string) => (luminance(hex) > 0.35 ? '#1f2533' : '#fbf7ee');
+const frontOf = (b: Book) => (b.cover?.src ? `${B}library/covers/${b.id}.webp` : null);
+const spineImg = (b: Book) => (b.cover?.spine ? `${B}library/spines/${b.id}.webp` : null);
 
-const spineStyle = (b: Book) => {
-  const h = hash(b.id);
-  const width = Math.min(2.2, Math.max(1.2, 1.05 + (b.pages ?? 300) / 420)).toFixed(2); // thicker books are wider
-  const height = (6.9 + ((h >> 3) % 7) * 0.32).toFixed(2);                              // 6.9–8.8rem
-  const bg = colourOf(b);
-  const ink = b.cover?.ink ?? inkOn(bg);
-  const strip = b.cover ? `,url(${B}library/spines/${b.id}.webp)` : '';
-  return `--w:${width}rem;--h:${height}rem;--bg:${bg};--ink:${ink};--strip:none${strip}`.replace('none,', '');
-};
-const lyingStyle = (b: Book) => {
-  const h = hash(b.id), bg = colourOf(b);
-  return `--bg:${bg};--ink:${inkOn(bg)};--shift:${((h % 7) - 3) * 0.3}rem;--tilt:${(((h >> 4) % 5) - 2) * 0.4}deg;--len:${84 - ((h >> 2) % 5) * 4}%`;
+const bookVars = (b: Book) => {
+  const s = size(b), bg = colourOf(b), img = spineImg(b);
+  return `--h:${s.h};--t:${s.t};--bg:${bg};--ink:${b.cover?.ink ?? inkOn(bg)}${img ? `;--img:url(${img})` : ''}`;
 };
 
 const stars = (r: number) => (r ? '★'.repeat(Math.floor(r)) + (r % 1 ? '½' : '') : '');
@@ -64,21 +72,25 @@ const month = (d: string | null) =>
 const shelfLabel = (b: Book) => categories.shelves.find(s => s.id === shelfOf[b.id])?.label ?? null;
 const linkOf = (s: Summary) => (s.blog ? `${B}blog/${s.blog}` : s.url);
 
-// Everything the book stand on the desk can show, keyed by Goodreads id.
-const catalog = Object.fromEntries([...read, ...reading, ...pile].map(b => [b.id, {
-  title: b.title,
-  author: b.author,
-  stars: stars(b.rating),
-  rating: b.rating,
-  when: b.shelf === 'read' ? (b.dateRead ? `Read ${month(b.dateRead)}` : 'Read') : b.shelf === 'currently-reading' ? 'Reading now' : 'On the pile',
-  shelf: b.shelf === 'to-read' ? null : shelfLabel(b),
-  cover: b.cover ? `${B}library/covers/${b.id}.webp` : null,
-  colour: colourOf(b),
-  ink: inkOn(colourOf(b)),
-  link: b.summary ? linkOf(b.summary) : null,
-  linkLabel: b.summary ? (b.summary.blog ? 'Read my summary →' : 'Read my summary on Medium ↗') : null,
-}]));
-const first = reading.find(b => b.cover) ?? read.find(b => b.cover) ?? read[0];
+// Everything the note and the book stand can show, keyed by Goodreads id.
+const catalog = Object.fromEntries([...read, ...reading, ...pile].map(b => {
+  const s = size(b);
+  return [b.id, {
+    title: b.title,
+    author: b.author,
+    stars: stars(b.rating),
+    when: b.shelf === 'read' ? (b.dateRead ? `Read ${month(b.dateRead)}` : 'Read') : b.shelf === 'currently-reading' ? 'Reading now' : 'On the pile',
+    shelf: b.shelf === 'to-read' ? null : shelfLabel(b),
+    front: frontOf(b),
+    w: s.w,
+    h: s.h,
+    colour: colourOf(b),
+    ink: inkOn(colourOf(b)),
+    link: b.summary ? linkOf(b.summary) : null,
+    linkLabel: b.summary ? (b.summary.blog ? 'Read my summary →' : 'Read my summary on Medium ↗') : null,
+  }];
+}));
+const first = reading.find(b => b.cover?.src) ?? read.find(b => b.cover?.src) ?? read[0];
 const shown = catalog[first.id];
 const years = [...new Set(read.map(b => b.dateRead?.slice(0, 4)).filter(Boolean))].sort();
 ---
@@ -100,94 +112,102 @@ const years = [...new Set(read.map(b => b.dateRead?.slice(0, 4)).filter(Boolean)
     </p>
   </div>
 
-  <!-- ── The study: bookcase on the wall, desk with the book stand, pile under the desk ── -->
-  <section class="study" aria-label="The study: bookcase, desk and to-read pile">
-    <div class="study-wall">
+  <!-- ── The study, drawn to scale: every size below is in centimetres (× --cm) ── -->
+  <section class="study" aria-label="The study: bookcase, desk and to-read pile, drawn to scale">
+    <div class="study-room">
 
-      <div class="bookcase-frame">
-        <div class="bookcase" role="group" aria-label={`Bookcase: ${read.length} books read, by subject. Use the arrow keys to move between books.`}>
-          {groups.map(g => (
-            <div class="shelf-group" role="list" aria-label={`${g.label}, ${g.books.length} books`}>
-              {g.books.map(b => (
-                <span class="slot" role="listitem">
-                  <button type="button" class={`spine${b.summary ? ' has-ribbon' : ''}${b.cover ? ' has-cover' : ''}`}
-                          style={spineStyle(b)} data-id={b.id} tabindex="-1"
-                          aria-label={`${b.title} by ${b.author}${b.rating ? `, rated ${b.rating} of 5` : ''}${b.summary ? ', has a written summary' : ''}`}>
-                    <span class="spine-title" dir="auto">{b.title}</span>
-                  </button>
-                </span>
+      <div class="block block-case">
+        <div class="scaled">
+          <div class="bookcase-frame">
+            <div class="bookcase" role="group" aria-label={`Bookcase: ${read.length} books read, by subject. Use the arrow keys to move between books.`}>
+              {groups.map(g => (
+                <div class="shelf-group" role="list" aria-label={`${g.label}, ${g.books.length} books`}>
+                  {g.books.map(b => (
+                    <span class="slot" role="listitem">
+                      <button type="button" class={`spine${b.summary ? ' has-ribbon' : ''}${spineImg(b) ? ' has-photo' : ''}`}
+                              style={bookVars(b)} data-id={b.id} tabindex="-1"
+                              aria-label={`${b.title} by ${b.author}${b.rating ? `, rated ${b.rating} of 5` : ''}${b.summary ? ', has a written summary' : ''}`}>
+                        {!spineImg(b) && <span class="spine-title" dir="auto">{b.title}</span>}
+                      </button>
+                    </span>
+                  ))}
+                  <span class="plate" aria-hidden="true">{g.label}</span>
+                </div>
               ))}
-              <span class="plate" aria-hidden="true">{g.label}</span>
             </div>
-          ))}
+          </div>
         </div>
       </div>
 
-      <div class="desk-area">
-        <!-- the picked book: a note on the wall, its cover on the stand on the desk -->
-        <figure class="stand" id="stand" aria-live="polite" data-first={first.id}>
-          <figcaption class="stand-card">
-            <span id="stand-when" class="text-[0.7rem] uppercase tracking-wider text-faint">{shown.when}</span>
-            <span id="stand-title" class="block font-semibold text-ink leading-snug" dir="auto">{shown.title}</span>
-            <span id="stand-author" class="block text-sm text-muted" dir="auto">{shown.author}</span>
-            <span id="stand-stars" class="block text-xs font-mono text-faint mt-1" aria-hidden={!shown.stars}>{shown.stars}</span>
-            <span id="stand-shelf" class="block text-xs text-faint">{shown.shelf}</span>
-            <a id="stand-link" class="mt-2 inline-block text-sm text-accent hover:underline" href={shown.link ?? '#'} hidden={!shown.link}
-               target="_blank" rel="noopener noreferrer">{shown.linkLabel}</a>
-          </figcaption>
-        </figure>
-
-        <!-- desk top: lamp, book stand, and the books being read now -->
-        <div class="desk-top">
-          <svg class="lamp" viewBox="0 0 80 150" aria-hidden="true">
+      <div class="block block-desk">
+        <div class="scaled">
+          <svg class="lamp" viewBox="0 0 30 46" aria-hidden="true">
             <defs>
-              <radialGradient id="glow" cx="50%" cy="0%" r="100%">
-                <stop offset="0%" stop-color="#ffd98a" stop-opacity="0.55" />
+              <radialGradient id="glow" cx="62%" cy="18%" r="85%">
+                <stop offset="0%" stop-color="#ffd98a" stop-opacity="0.6" />
                 <stop offset="100%" stop-color="#ffd98a" stop-opacity="0" />
               </radialGradient>
             </defs>
-            <path class="lamp-light" d="M44 38 L80 150 L-6 150 Z" fill="url(#glow)" />
-            <rect x="12" y="140" width="34" height="8" rx="3" class="lamp-metal" />
-            <path d="M29 140 L22 78 L48 34" fill="none" class="lamp-arm" stroke-width="4" stroke-linecap="round" />
-            <circle cx="22" cy="78" r="4" class="lamp-metal" />
-            <path d="M36 22 L64 30 L54 48 L30 40 Z" class="lamp-shade" />
+            <path class="lamp-light" d="M19 12 L34 46 L4 46 Z" fill="url(#glow)" />
+            <rect x="3" y="43.6" width="12" height="2.4" rx="1" class="lamp-metal" />
+            <path d="M9 44 L6 26 L18 11" fill="none" class="lamp-arm" stroke-width="1.3" stroke-linecap="round" />
+            <circle cx="6" cy="26" r="1.3" class="lamp-metal" />
+            <path d="M14 7 L25 9.5 L21.5 16 L12.5 13 Z" class="lamp-shade" />
           </svg>
-          <div class="stand-holder">
-            <div class="stand-cover" style={`--bg:${shown.colour};--ink:${shown.ink}`}>
-              <img id="stand-img" src={shown.cover ?? undefined} alt="" width="120" height="180" hidden={!shown.cover} />
-              <span id="stand-fallback" class="stand-fallback" hidden={!!shown.cover}>
-                <span id="stand-ftitle" dir="auto">{shown.title}</span>
-              </span>
-            </div>
-          </div>
-          <ul class="reading" aria-label="Reading now">
-            {reading.map(b => (
-              <li><button type="button" class="lying" style={lyingStyle(b)} data-id={b.id}>
-                <span class="lying-title" dir="auto">{b.title}</span>
-              </button></li>
-            ))}
-          </ul>
-          <span class="desk-label">Reading now</span>
-        </div>
-        <div class="desk" aria-hidden="true"><span></span><span></span></div>
 
-        <!-- under the desk: the to-read pile on the floor -->
-        <div class="under-desk">
-          <ul class="pile" aria-label={`Up next: the ${pile.length} books added to the pile most recently`}>
-            {pile.map(b => (
-              <li><button type="button" class="lying" style={lyingStyle(b)} data-id={b.id}>
-                <span class="lying-title" dir="auto">{b.title}</span>
+          <!-- the book stand: the picked book's front at its real size -->
+          <div class="easel" aria-hidden="true">
+            <div class="easel-cover" id="easel" style={`--w:${shown.w};--h:${shown.h};--bg:${shown.colour};--ink:${shown.ink}`}>
+              <img id="easel-img" src={shown.front ?? undefined} alt="" hidden={!shown.front} />
+              <span id="easel-fallback" class="fallback" hidden={!!shown.front}><span id="easel-ftitle" dir="auto">{shown.title}</span></span>
+            </div>
+            <span class="easel-leg"></span>
+          </div>
+
+          <ul class="stack on-desk" aria-label="Reading now">
+            {reading.map(b => (
+              <li><button type="button" class={`lying${spineImg(b) ? ' has-photo' : ''}`} style={bookVars(b)} data-id={b.id}
+                          aria-label={`${b.title} by ${b.author}, reading now`}>
+                {!spineImg(b) && <span class="lying-title" dir="auto">{b.title}</span>}
               </button></li>
             ))}
           </ul>
-          <span class="desk-label">Up next</span>
+
+          <div class="desk" aria-hidden="true"><span class="leg l"></span><span class="leg r"></span><span class="drawer"></span></div>
+
+          <ul class="stack under-desk" aria-label={`Up next: the ${pile.length} books added to the pile most recently`}>
+            {pile.map(b => (
+              <li><button type="button" class={`lying${spineImg(b) ? ' has-photo' : ''}`} style={`${bookVars(b)};--shift:${((hash(b.id) % 7) - 3) * 0.9}`} data-id={b.id}
+                          aria-label={`${b.title} by ${b.author}, on the pile`}>
+                {!spineImg(b) && <span class="lying-title" dir="auto">{b.title}</span>}
+              </button></li>
+            ))}
+          </ul>
         </div>
       </div>
+
+      <!-- the note pinned on the wall: the picked book, readable size -->
+      <figure class="note" id="stand" aria-live="polite" data-first={first.id}>
+        <div class="note-cover" style={`--bg:${shown.colour};--ink:${shown.ink}`}>
+          <img id="stand-img" src={shown.front ?? undefined} alt="" width="96" height="144" hidden={!shown.front} />
+          <span id="stand-fallback" class="fallback" hidden={!!shown.front}><span id="stand-ftitle" dir="auto">{shown.title}</span></span>
+        </div>
+        <figcaption class="note-text">
+          <span id="stand-when" class="block text-[0.7rem] uppercase tracking-wider text-faint">{shown.when}</span>
+          <span id="stand-title" class="block font-semibold text-ink leading-snug" dir="auto">{shown.title}</span>
+          <span id="stand-author" class="block text-sm text-muted" dir="auto">{shown.author}</span>
+          <span id="stand-stars" class="block text-xs font-mono text-faint mt-1">{shown.stars}</span>
+          <span id="stand-shelf" class="block text-xs text-faint">{shown.shelf}</span>
+          <a id="stand-link" class="mt-2 inline-block text-sm text-accent hover:underline" href={shown.link ?? '#'} hidden={!shown.link}
+             target="_blank" rel="noopener noreferrer">{shown.linkLabel}</a>
+        </figcaption>
+      </figure>
     </div>
     <div class="study-floor" aria-hidden="true"></div>
     <script type="application/json" id="catalog" set:html={JSON.stringify(catalog)} />
   </section>
   <p class="mt-3 text-sm text-muted">
+    Drawn to scale: a 1.5 m bookcase, a 75 cm desk, each book at its own height and thickness.
     Point at a book, or tap it, to put it on the stand. A red ribbon marks a book I wrote a summary of.
   </p>
 
@@ -245,8 +265,8 @@ const years = [...new Set(read.map(b => b.dateRead?.slice(0, 4)).filter(Boolean)
           <li class="group">
             <a href={linkOf(s)} {...(!s.blog && { target: '_blank', rel: 'noopener noreferrer' })}
                class="rounded-xl border border-border bg-surface p-4 h-full flex gap-4">
-              {b.cover
-                ? <img src={`${B}library/covers/${b.id}.webp`} alt="" width="56" height="84" loading="lazy" decoding="async" class="lesson-cover" />
+              {frontOf(b)
+                ? <img src={frontOf(b)} alt="" width="56" height="84" loading="lazy" decoding="async" class="lesson-cover" />
                 : <span class="lesson-cover lesson-cover-plain" style={`--bg:${colourOf(b)}`} aria-hidden="true"></span>}
               <span class="min-w-0 flex flex-col">
                 <span class="text-xs text-faint font-mono">{s.no ? `Book n°${s.no}` : 'Book notes'} · {label}</span>
@@ -262,7 +282,8 @@ const years = [...new Set(read.map(b => b.dateRead?.slice(0, 4)).filter(Boolean)
         );
       })}
     </ul>
-    <p class="mt-6 text-xs text-faint">Covers from <a href="https://openlibrary.org/" target="_blank" rel="noopener noreferrer" class="hover:underline">Open Library</a>, stored with this site.</p>
+    <p class="mt-6 text-xs text-faint">Covers from <a href="https://www.goodreads.com/" target="_blank" rel="noopener noreferrer" class="hover:underline">Goodreads</a>
+      and <a href="https://openlibrary.org/" target="_blank" rel="noopener noreferrer" class="hover:underline">Open Library</a>, stored with this site.</p>
   </section>
 
 </Layout>
@@ -280,9 +301,7 @@ const years = [...new Set(read.map(b => b.dateRead?.slice(0, 4)).filter(Boolean)
     --floor-line: rgb(60 35 15 / 0.18);
     --plate: #c9a75a;
     --plate-ink: #3b2c12;
-    --glow-opacity: 0.35;
-    --row: 9.6rem;
-    --plank: 1.15rem;
+    --glow-opacity: 0.4;
     border-radius: 0.9rem;
     overflow: hidden;
     border: 1px solid var(--color-border);
@@ -300,137 +319,248 @@ const years = [...new Set(read.map(b => b.dateRead?.slice(0, 4)).filter(Boolean)
     --plate-ink: #22190a;
     --glow-opacity: 1;
   }
-  .study-wall {
+  .study-room {
+    position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 22rem;
+    /* columns in proportion to their width in cm, so both share one scale */
+    grid-template-columns: 104fr 136fr;
     align-items: end;
-    gap: 2rem;
-    padding: 2rem 1.75rem 0;
+    padding: 1.5rem 1.25rem 0;
     background: repeating-linear-gradient(to right, transparent 0 2.4rem, var(--wall-line) 2.4rem 2.5rem), var(--wall);
   }
   .study-floor {
-    height: 2.2rem;
+    height: 1.6rem;
     background:
       repeating-linear-gradient(to right, transparent 0 7.5rem, var(--floor-line) 7.5rem calc(7.5rem + 1px)),
-      linear-gradient(to bottom, var(--wood-dark), var(--floor) 0.35rem);
+      linear-gradient(to bottom, var(--wood-dark), var(--floor) 0.3rem);
   }
 
-  /* ── Bookcase: subject groups flow across shelves; each flex line is exactly one shelf tall ── */
+  /* Each block is a size container; --cm is how many px one centimetre takes at this width */
+  .block { container-type: inline-size; min-width: 0; }
+  .block-case .scaled { --cm: calc(100cqi / 104); }
+  .block-desk .scaled { --cm: calc(100cqi / 136); position: relative; height: calc(150 * var(--cm)); }
+
+  /* ── Bookcase: 100 × 147 cm, four 34 cm compartments, 2 cm shelves ── */
   .bookcase-frame {
-    padding: 0.7rem 0.7rem 0;
-    background: linear-gradient(to right, var(--wood-dark), var(--wood) 6%, var(--wood) 94%, var(--wood-dark));
-    border-radius: 0.35rem 0.35rem 0 0;
+    --row: calc(36 * var(--cm));
+    --plank: calc(2 * var(--cm));
+    width: calc(100 * var(--cm));
+    margin-inline: auto;
+    padding: calc(3 * var(--cm)) calc(2 * var(--cm)) 0;
+    background: linear-gradient(to right, var(--wood-dark), var(--wood) 5%, var(--wood) 95%, var(--wood-dark));
     box-shadow: 0 0.6rem 1.4rem rgb(40 25 10 / 0.18);
   }
   .bookcase {
+    height: calc(4 * var(--row));
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
-    column-gap: 1.1rem;
-    padding: 0 0.6rem;
+    align-content: flex-start;
+    column-gap: calc(5 * var(--cm));
+    padding: 0 calc(1.5 * var(--cm));
+    overflow: hidden;
     background:
       repeating-linear-gradient(to bottom,
         transparent 0 calc(var(--row) - var(--plank)),
-        var(--wood-light) calc(var(--row) - var(--plank)) calc(var(--row) - var(--plank) + 3px),
-        var(--wood) calc(var(--row) - var(--plank) + 3px) calc(var(--row) - 3px),
-        var(--wood-dark) calc(var(--row) - 3px) var(--row)),
-      linear-gradient(to bottom, rgb(0 0 0 / 0.14), transparent 30%),
+        var(--wood-light) calc(var(--row) - var(--plank)) calc(var(--row) - var(--plank) + 2px),
+        var(--wood) calc(var(--row) - var(--plank) + 2px) var(--row)),
+      linear-gradient(to bottom, rgb(0 0 0 / 0.16), transparent 22%),
       var(--case-back);
   }
-  .shelf-group {
-    position: relative;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 2px;
-  }
-  .slot {
-    height: var(--row);
-    padding-bottom: var(--plank);
-    display: flex;
-    align-items: flex-end;
-  }
+  .shelf-group { position: relative; display: flex; flex-wrap: wrap; }
+  .slot { height: var(--row); padding-bottom: var(--plank); display: flex; align-items: flex-end; }
+  /* label hangs from the shelf edge into the top of the compartment below */
   .plate {
     position: absolute;
     left: 0;
-    bottom: calc(var(--plank) / 2 - 0.5rem);
+    bottom: 0;
+    transform: translateY(100%);
     max-width: 100%;
-    padding: 0.1rem 0.45rem;
-    border-radius: 2px;
+    padding: 1px 4px;
+    border-radius: 0 0 2px 2px;
     background: linear-gradient(to bottom, color-mix(in srgb, var(--plate) 80%, white), var(--plate));
     color: var(--plate-ink);
-    font-size: 0.6rem;
+    font-size: clamp(0.5rem, calc(1.45 * var(--cm)), 0.62rem);
     font-weight: 600;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.03em;
+    line-height: 1.2;
     text-transform: uppercase;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
     box-shadow: 0 1px 1px rgb(0 0 0 / 0.25);
   }
 
-  .spine {
+  /* ── Books ──────────────────────────────────────────────────────── */
+  .spine, .lying {
     position: relative;
-    width: var(--w);
-    height: var(--h);
     padding: 0;
     border: 0;
     cursor: pointer;
     color: var(--ink);
     background-color: var(--bg);
+    overflow: hidden;
+  }
+  .spine {
+    width: calc(var(--t) * var(--cm));
+    height: calc(var(--h) * var(--cm));
+    border-radius: 1px 1px 0 0;
     background-image:
-      linear-gradient(to right, rgb(0 0 0 / 0.25), transparent 22%, transparent 78%, rgb(0 0 0 / 0.3)),
-      linear-gradient(to bottom, transparent 7%, rgb(255 255 255 / 0.18) 7% 8.2%, transparent 8.2% 91.8%, rgb(255 255 255 / 0.18) 91.8% 93%, transparent 93%);
-    border-radius: 2px 2px 1px 1px;
+      linear-gradient(to right, rgb(0 0 0 / 0.28), transparent 25%, transparent 75%, rgb(0 0 0 / 0.32)),
+      linear-gradient(to bottom, transparent 8%, rgb(255 255 255 / 0.2) 8% 9.2%, transparent 9.2% 90.8%, rgb(255 255 255 / 0.2) 90.8% 92%, transparent 92%);
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
     transition: transform 0.18s ease;
+    overflow: visible;
   }
-  /* Real cover edge as the spine, under a wash of its own colour so the title stays readable */
-  .spine.has-cover {
-    background-image:
-      linear-gradient(to right, rgb(0 0 0 / 0.3), transparent 22%, transparent 78%, rgb(0 0 0 / 0.35)),
-      linear-gradient(color-mix(in srgb, var(--bg) 58%, transparent), color-mix(in srgb, var(--bg) 58%, transparent)),
-      var(--strip);
-    background-size: 100% 100%;
-  }
-  .spine:hover, .spine:focus-visible, .spine[aria-pressed='true'] { transform: translateY(-0.55rem); }
-  .spine:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  .spine.has-photo { background-image: linear-gradient(to right, rgb(0 0 0 / 0.15), transparent 20%, transparent 80%, rgb(0 0 0 / 0.2)), var(--img); background-size: 100% 100%; }
+  .spine:hover, .spine:focus-visible, .spine[aria-pressed='true'] { transform: translateY(calc(-2 * var(--cm))); }
+  .spine:focus-visible, .lying:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 1px; z-index: 1; }
   .spine-title {
     writing-mode: vertical-rl;
-    font-size: 0.64rem;
+    font-size: min(calc(var(--t) * var(--cm) * 0.62), 0.6rem);
     font-weight: 600;
-    letter-spacing: 0.02em;
-    line-height: 1.1;
+    line-height: 1;
     max-height: 80%;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    text-shadow: 0 0 3px color-mix(in srgb, var(--bg) 85%, transparent);
   }
+  /* a bookmark ribbon sticking out of the top: I wrote a summary of this one */
   .has-ribbon::after {
     content: '';
     position: absolute;
-    top: 0;
-    right: 20%;
-    width: 0.38rem;
-    height: 1.5rem;
+    bottom: 100%;
+    left: 50%;
+    width: max(2px, calc(0.5 * var(--cm)));
+    height: calc(2.5 * var(--cm));
     background: #c8463a;
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
   }
 
-  /* ── Desk, lamp and book stand ──────────────────────────────────── */
-  .desk-area { display: flex; flex-direction: column; min-width: 0; }
-  .lamp { width: 3.8rem; flex: none; overflow: visible; align-self: flex-end; }
+  /* Books lying flat, spine facing us: as long as the book is tall, as high as it is thick */
+  .stack { position: absolute; display: flex; flex-direction: column; align-items: center; }
+  .stack li { display: flex; justify-content: center; }
+  .lying {
+    width: calc(var(--h) * var(--cm));
+    height: calc(var(--t) * var(--cm));
+    background-image: linear-gradient(to bottom, rgb(255 255 255 / 0.16), transparent 35%, transparent 70%, rgb(0 0 0 / 0.25));
+    transform: translateX(calc(var(--shift, 0) * var(--cm)));
+    transition: transform 0.18s ease;
+  }
+  .lying.has-photo::before {
+    /* the spine photo is upright: turn it on its side */
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: calc(var(--t) * var(--cm));
+    height: calc(var(--h) * var(--cm));
+    background: var(--img) center / 100% 100%;
+    transform: translate(-50%, -50%) rotate(-90deg);
+  }
+  .lying:hover, .lying:focus-visible { transform: translateX(calc((var(--shift, 0) + 2) * var(--cm))); }
+  .lying-title {
+    display: block;
+    padding-inline: calc(1.2 * var(--cm));
+    font-size: min(calc(var(--t) * var(--cm) * 0.62), 0.6rem);
+    font-weight: 600;
+    line-height: calc(var(--t) * var(--cm));
+    text-align: left;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* ── Desk 120 × 75 cm, lamp, book stand, pile on the floor ─────── */
+  .desk {
+    position: absolute;
+    left: calc(8 * var(--cm));
+    bottom: calc(72 * var(--cm));
+    width: calc(120 * var(--cm));
+    height: calc(3 * var(--cm));
+    background: linear-gradient(to bottom, var(--wood-light), var(--wood) 45%, var(--wood-dark));
+    border-radius: 2px;
+  }
+  .leg {
+    position: absolute;
+    top: 100%;
+    width: calc(4 * var(--cm));
+    height: calc(72 * var(--cm));
+    background: linear-gradient(to right, var(--wood-dark), var(--wood), var(--wood-dark));
+  }
+  .leg.l { left: calc(3 * var(--cm)); }
+  .leg.r { right: calc(3 * var(--cm)); }
+  .drawer {
+    position: absolute;
+    top: 100%;
+    right: calc(7 * var(--cm));
+    width: calc(40 * var(--cm));
+    height: calc(12 * var(--cm));
+    background: linear-gradient(to bottom, var(--wood), var(--wood-dark));
+    border-radius: 0 0 2px 2px;
+  }
+  .drawer::after { content: ''; position: absolute; left: 50%; top: 45%; width: calc(8 * var(--cm)); height: 2px; translate: -50% 0; background: var(--wood-light); }
+
+  .lamp { position: absolute; left: calc(12 * var(--cm)); bottom: calc(75 * var(--cm)); width: calc(30 * var(--cm)); height: calc(46 * var(--cm)); overflow: visible; }
   .lamp-light { opacity: var(--glow-opacity); }
   .lamp-metal { fill: var(--color-accent); }
   .lamp-arm { stroke: var(--color-accent); }
   .lamp-shade { fill: var(--color-accent); }
 
-  .stand { margin: 0 0 1.2rem; min-width: 0; position: relative; }
-  /* a pin holding the note to the wall */
-  .stand::before {
+  .easel { position: absolute; left: calc(42 * var(--cm)); bottom: calc(75 * var(--cm)); }
+  .easel-cover {
+    position: relative;
+    width: calc(var(--w) * var(--cm));
+    height: calc(var(--h) * var(--cm));
+    background: var(--bg);
+    border-radius: 1px 2px 2px 1px;
+    overflow: hidden;
+    box-shadow: inset 2px 0 0 rgb(0 0 0 / 0.2), 0 0.3rem 0.6rem rgb(30 20 10 / 0.3);
+    transform: perspective(400px) rotateX(6deg);
+    transform-origin: bottom;
+    z-index: 1;
+  }
+  .easel-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .easel-leg {
+    position: absolute;
+    right: calc(3 * var(--cm));
+    bottom: 0;
+    width: calc(1 * var(--cm));
+    height: calc(18 * var(--cm));
+    background: var(--wood-dark);
+    transform: skewX(14deg);
+  }
+  .on-desk { right: calc(14 * var(--cm)); bottom: calc(75 * var(--cm)); }
+  .under-desk { left: calc(26 * var(--cm)); bottom: 0; }
+
+  .fallback {
+    display: flex;
+    height: 100%;
+    padding: 8%;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--ink);
+    font: 600 0.62rem/1.2 Georgia, 'Times New Roman', serif;
+    overflow: hidden;
+  }
+
+  /* ── The note on the wall ───────────────────────────────────────── */
+  .note {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    width: min(21rem, 34%);
+    margin: 0;
+    display: flex;
+    gap: 0.85rem;
+    padding: 0.85rem;
+    border-radius: 0.3rem;
+    background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+    border: 1px solid var(--color-border);
+    box-shadow: 0 0.3rem 0.8rem rgb(40 25 10 / 0.12);
+    align-items: flex-start;
+  }
+  .note-text { flex: 1 1 0; min-width: 0; overflow-wrap: break-word; }
+  .note::before {
     content: '';
     position: absolute;
     top: -0.3rem;
@@ -441,114 +571,28 @@ const years = [...new Set(read.map(b => b.dateRead?.slice(0, 4)).filter(Boolean)
     background: #c8463a;
     box-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
   }
-  .stand-holder { flex: none; padding-bottom: 0.1rem; }
-  .stand-cover {
-    width: 5.6rem;
-    aspect-ratio: 2 / 3;
-    border-radius: 2px 4px 4px 2px;
-    overflow: hidden;
-    background: var(--bg);
-    box-shadow: -3px 0 0 rgb(0 0 0 / 0.2) inset, 0 0.5rem 1rem rgb(30 20 10 / 0.3);
-    transform: perspective(500px) rotateY(-8deg);
-  }
-  .stand-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .stand-fallback {
-    display: flex;
-    height: 100%;
-    padding: 0.6rem;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    color: var(--ink);
-    font: 600 0.72rem/1.25 Georgia, 'Times New Roman', serif;
-    border: 3px double color-mix(in srgb, var(--ink) 40%, transparent);
-    background-clip: padding-box;
-  }
-  .stand-card {
-    display: block;
-    min-width: 0;
-    padding: 0.8rem 0.95rem;
-    border-radius: 0.3rem;
-    box-shadow: 0 0.3rem 0.8rem rgb(40 25 10 / 0.12);
-    background: color-mix(in srgb, var(--color-surface) 88%, transparent);
-    border: 1px solid var(--color-border);
-    overflow-wrap: anywhere;
-  }
-
-  .desk-top { display: flex; align-items: flex-end; gap: 0.6rem; padding: 0 0.4rem; }
-  .desk {
-    height: 1rem;
-    border-radius: 2px;
-    background: linear-gradient(to bottom, var(--wood-light), var(--wood) 40%, var(--wood-dark));
-    position: relative;
-  }
-  .desk span {
-    position: absolute;
-    top: 100%;
-    width: 0.8rem;
-    height: 9.6rem;
-    background: linear-gradient(to right, var(--wood-dark), var(--wood), var(--wood-dark));
-  }
-  .desk span:first-child { left: 0.6rem; }
-  .desk span:last-child { right: 0.6rem; }
-  .under-desk {
-    height: 9.6rem;
-    padding: 0.4rem 1.8rem 0;
-    display: flex;
-    align-items: flex-end;
-    gap: 0.6rem;
-  }
-  .desk-label {
+  .note-cover {
     flex: none;
-    font-size: 0.62rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-faint);
-    padding-bottom: 0.2rem;
-    writing-mode: vertical-rl;
-    transform: rotate(180deg);
+    width: 4.5rem;
+    aspect-ratio: 2 / 3;
+    background: var(--bg);
+    border-radius: 2px 3px 3px 2px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgb(30 20 10 / 0.25);
   }
-
-  /* Books lying flat */
-  .reading, .pile { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; flex: 1; min-width: 0; }
-  .reading li, .pile li { width: 100%; display: flex; justify-content: center; }
-  .lying {
-    width: var(--len, 88%);
-    padding: 0.18rem 0.7rem;
-    border: 0;
-    border-radius: 2px;
-    cursor: pointer;
-    text-align: left;
-    color: var(--ink);
-    background:
-      linear-gradient(to bottom, rgb(255 255 255 / 0.16), transparent 35%, transparent 70%, rgb(0 0 0 / 0.25)),
-      var(--bg);
-    font-size: 0.66rem;
-    line-height: 1.3;
-    transform: translateX(var(--shift, 0)) rotate(var(--tilt, 0));
-    transition: transform 0.18s ease;
-  }
-  .lying:hover, .lying:focus-visible { transform: translateX(calc(var(--shift, 0) + 0.4rem)) rotate(var(--tilt, 0)); }
-  .lying:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
-  .lying-title { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .note-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
   .lesson-cover { flex: none; width: 3.5rem; height: 5.25rem; object-fit: cover; border-radius: 2px 3px 3px 2px; box-shadow: 0 2px 6px rgb(30 20 10 / 0.25); }
   .lesson-cover-plain { background: linear-gradient(to right, rgb(0 0 0 / 0.2), transparent 30%), var(--bg); }
 
-  /* ── Smaller screens: desk goes under the bookcase ───────────────── */
+  /* ── Below desktop: bookcase, then the note, then the desk ───────── */
   @media (max-width: 1023px) {
-    .study-wall { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding: 1.25rem 1rem 0; }
-    .desk-area { max-width: 26rem; width: 100%; justify-self: center; }
+    .study-room { grid-template-columns: minmax(0, 1fr); row-gap: 1.5rem; padding: 1rem 0.75rem 0; }
+    .block-desk { max-width: 34rem; width: 100%; justify-self: center; }
+    .note { position: relative; top: auto; right: auto; width: auto; margin: 0.5rem 0 0; grid-row: 2; }
   }
-  /* Phones: slimmer, shorter books so each subject fits on one shelf */
   @media (max-width: 600px) {
-    .study { --row: 7.6rem; --plank: 1.05rem; margin-inline: -0.5rem; }
-    .study-wall { padding: 1rem 0.6rem 0; }
-    .bookcase { column-gap: 0.6rem; padding: 0 0.25rem; }
-    .bookcase-frame { padding: 0.4rem 0.4rem 0; }
-    .shelf-group { gap: 0 1px; }
-    .spine { width: calc(var(--w) * 0.74); height: calc(var(--h) * 0.8); }
-    .spine-title { font-size: 0.56rem; }
+    .study { margin-inline: -0.5rem; }
   }
   @media (prefers-reduced-motion: reduce) {
     .spine, .lying { transition: none; }
@@ -556,21 +600,28 @@ const years = [...new Set(read.map(b => b.dateRead?.slice(0, 4)).filter(Boolean)
 </style>
 
 <script>
-  // ── Book stand: shows whichever book is pointed at, focused or tapped ──
-  type Entry = { title: string; author: string; stars: string; when: string; shelf: string | null; cover: string | null; colour: string; ink: string; link: string | null; linkLabel: string | null };
+  // ── The note and the book stand show whichever book is pointed at, focused or tapped ──
+  type Entry = { title: string; author: string; stars: string; when: string; shelf: string | null; front: string | null; w: number; h: number; colour: string; ink: string; link: string | null; linkLabel: string | null };
   const catalog: Record<string, Entry> = JSON.parse(document.getElementById('catalog')?.textContent ?? '{}');
   const $ = (id: string) => document.getElementById(id)!;
-  const coverBox = document.querySelector<HTMLElement>('.stand-cover');
   let pinned: HTMLElement | null = null;
+
+  function paint(prefix: 'stand' | 'easel', e: Entry) {
+    const img = $(`${prefix}-img`) as HTMLImageElement;
+    if (e.front) { img.src = e.front; img.hidden = false; $(`${prefix}-fallback`).hidden = true; }
+    else { img.hidden = true; $(`${prefix}-fallback`).hidden = false; $(`${prefix}-ftitle`).textContent = e.title; }
+  }
 
   function show(id: string) {
     const e = catalog[id];
-    if (!e || !coverBox) return;
-    coverBox.style.setProperty('--bg', e.colour);
-    coverBox.style.setProperty('--ink', e.ink);
-    const img = $('stand-img') as HTMLImageElement;
-    if (e.cover) { img.src = e.cover; img.hidden = false; $('stand-fallback').hidden = true; }
-    else { img.hidden = true; $('stand-fallback').hidden = false; $('stand-ftitle').textContent = e.title; }
+    if (!e) return;
+    const note = document.querySelector<HTMLElement>('.note-cover');
+    const easel = $('easel');
+    for (const el of [note, easel]) { el?.style.setProperty('--bg', e.colour); el?.style.setProperty('--ink', e.ink); }
+    easel.style.setProperty('--w', String(e.w));
+    easel.style.setProperty('--h', String(e.h));
+    paint('stand', e);
+    paint('easel', e);
     $('stand-when').textContent = e.when;
     $('stand-title').textContent = e.title;
     $('stand-author').textContent = e.author;
@@ -600,9 +651,9 @@ const years = [...new Set(read.map(b => b.dateRead?.slice(0, 4)).filter(Boolean)
       show(el.dataset.id!);
     });
   }
-  // Leaving the bookcase puts back the pinned book (or the one being read).
-  document.querySelector('.study')?.addEventListener('pointerleave', () =>
-    show(pinned?.dataset.id ?? document.getElementById('stand')?.dataset.first ?? ''));
+  // Leaving the room puts back the pinned book (or the one being read).
+  document.querySelector('.study-room')?.addEventListener('pointerleave', () =>
+    show(pinned?.dataset.id ?? $('stand').dataset.first ?? ''));
 
   // ── Keyboard: one tab stop for the whole bookcase, arrows move along it ──
   if (spines.length) {
@@ -611,10 +662,10 @@ const years = [...new Set(read.map(b => b.dateRead?.slice(0, 4)).filter(Boolean)
       const e = ev as KeyboardEvent;
       const i = spines.indexOf(document.activeElement as HTMLElement);
       if (i < 0) return;
-      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1, Home: -Infinity, End: Infinity }[e.key];
-      if (step === undefined) return;
+      const moves: Record<string, number> = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: spines.length - 1 };
+      if (!(e.key in moves)) return;
       e.preventDefault();
-      const next = spines[Math.max(0, Math.min(spines.length - 1, step === Infinity ? spines.length - 1 : step === -Infinity ? 0 : i + step))];
+      const next = spines[Math.max(0, Math.min(spines.length - 1, moves[e.key]))];
       spines[i].tabIndex = -1;
       next.tabIndex = 0;
       next.focus();

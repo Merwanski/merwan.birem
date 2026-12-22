@@ -70,6 +70,7 @@ const books = lines.map(r => {
     shelf: get(r, 'Exclusive Shelf'),        // read | currently-reading | to-read
     rating,                                  // 0 = not rated
     pages: Number(get(r, 'Number of Pages')) || null,
+    binding: get(r, 'Binding') || null,       // Paperback, Hardcover, Mass Market Paperback... (sets the drawn size)
     year: Number(get(r, 'Original Publication Year') || get(r, 'Year Published')) || null,
     dateRead: isoDate(get(r, 'Date Read')),
     dateAdded: isoDate(get(r, 'Date Added')),
