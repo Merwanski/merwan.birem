@@ -1,257 +1,476 @@
 {
  "968": {
-  "olid": 9255229,
-  "colour": "#880808",
+  "src": "goodreads",
+  "aspect": 0.644,
+  "colour": "#b80808",
   "ink": "#fbf7ee"
  },
  "6288": {
-  "olid": 198120,
+  "src": "goodreads",
+  "aspect": 0.608,
   "colour": "#080808",
   "ink": "#fbf7ee"
  },
  "70196": {
-  "olid": 750648,
+  "src": "goodreads",
+  "aspect": 0.667,
   "colour": "#08a8b8",
-  "ink": "#1f2533"
+  "ink": "#fbf7ee"
  },
  "89897": {
-  "olid": 344564,
-  "colour": "#58e8f8",
+  "src": "goodreads",
+  "aspect": 0.705,
+  "colour": "#08a8e8",
   "ink": "#fbf7ee"
  },
  "101826": {
-  "olid": 6807633,
-  "colour": "#080808",
-  "ink": "#fbf7ee"
+  "src": "goodreads",
+  "aspect": 0.547,
+  "colour": "#f8f8a8",
+  "ink": "#1f2533"
  },
  "106835": {
-  "olid": 36434,
-  "colour": "#382828",
+  "src": "goodreads",
+  "aspect": 0.662,
+  "colour": "#981818",
   "ink": "#fbf7ee"
  },
  "132902": {
-  "olid": 211792,
+  "src": "goodreads",
+  "aspect": 0.618,
   "colour": "#f8f8e8",
   "ink": "#1f2533"
  },
  "192229": {
-  "olid": 479184,
+  "src": "goodreads",
+  "aspect": 0.795,
   "colour": "#f8f8f8",
   "ink": "#1f2533"
  },
  "213031": {
-  "olid": 79399,
-  "colour": "#78c868",
-  "ink": "#fbf7ee"
+  "src": "goodreads",
+  "aspect": 0.809,
+  "colour": "#18c868",
+  "ink": "#1f2533"
  },
  "272985": {
-  "olid": 210025,
+  "src": "goodreads",
+  "aspect": 0.661,
   "colour": "#f8f8f8",
   "ink": "#1f2533"
  },
  "387905": {
-  "olid": 6424160,
-  "colour": "#e81828",
+  "src": "goodreads",
+  "aspect": 0.703,
+  "colour": "#e85828",
   "ink": "#fbf7ee"
  },
  "1483399": {
-  "olid": 12450101,
-  "colour": "#a8a898",
-  "ink": "#fbf7ee"
- },
- "1923820": {
-  "olid": 11484076,
+  "src": "goodreads",
+  "aspect": 0.6,
   "colour": "#080808",
   "ink": "#fbf7ee"
  },
- "2207458": {
-  "olid": 4849549,
+ "1923820": {
+  "src": "goodreads",
+  "aspect": 0.616,
   "colour": "#181818",
   "ink": "#fbf7ee"
  },
+ "2207458": {
+  "src": "goodreads",
+  "aspect": 0.6,
+  "colour": "#f8e8b8",
+  "ink": "#1f2533"
+ },
  "3358207": {
-  "olid": 10323029,
-  "colour": "#989888",
+  "src": "goodreads",
+  "aspect": 0.696,
+  "colour": "#f8f8f8",
+  "ink": "#1f2533"
+ },
+ "3454431": {
+  "src": "goodreads",
+  "aspect": 0.688,
+  "colour": "#882818",
   "ink": "#fbf7ee"
  },
  "4570761": {
-  "olid": 3111460,
+  "src": "goodreads",
+  "aspect": 0.613,
   "colour": "#282828",
   "ink": "#fbf7ee"
  },
+ "6149437": {
+  "src": "goodreads",
+  "aspect": 0.703,
+  "colour": "#b8c878",
+  "ink": "#1f2533"
+ },
+ "6817093": {
+  "src": "goodreads",
+  "aspect": 0.674,
+  "colour": "#f8d898",
+  "ink": "#1f2533"
+ },
+ "6839376": {
+  "src": "goodreads",
+  "aspect": 0.603,
+  "colour": "#c8d8c8",
+  "ink": "#1f2533"
+ },
+ "7495198": {
+  "src": "goodreads",
+  "aspect": 0.71,
+  "colour": "#a8a8c8",
+  "ink": "#1f2533"
+ },
  "9494221": {
-  "olid": 6699277,
-  "colour": "#5878a8",
+  "src": "goodreads",
+  "aspect": 0.698,
+  "colour": "#686898",
   "ink": "#fbf7ee"
  },
  "9512985": {
-  "olid": 6713257,
-  "colour": "#d8d8d8",
+  "src": "goodreads",
+  "aspect": 0.662,
+  "colour": "#f8f8f8",
   "ink": "#1f2533"
  },
- "9814682": {
-  "olid": 11300908,
-  "colour": "#383838",
-  "ink": "#fbf7ee"
- },
  "10127019": {
-  "olid": 7104760,
-  "colour": "#1878b8",
+  "src": "goodreads",
+  "aspect": 0.653,
+  "colour": "#3878b8",
   "ink": "#fbf7ee"
  },
  "11468377": {
-  "olid": 13290711,
+  "src": "goodreads",
+  "aspect": 0.674,
   "colour": "#f8f8f8",
   "ink": "#1f2533"
  },
  "13108208": {
-  "olid": 10556853,
+  "src": "goodreads",
+  "aspect": 0.598,
   "colour": "#080808",
   "ink": "#fbf7ee"
  },
  "13536860": {
-  "olid": 14566669,
-  "colour": "#080808",
+  "src": "goodreads",
+  "aspect": 0.648,
+  "colour": "#181818",
   "ink": "#fbf7ee"
  },
  "17248798": {
-  "olid": 9078085,
-  "colour": "#f8e818",
+  "src": "goodreads",
+  "aspect": 0.65,
+  "colour": "#f8f8f8",
+  "ink": "#1f2533"
+ },
+ "18897254": {
+  "src": "goodreads",
+  "aspect": 0.632,
+  "colour": "#f8f8d8",
   "ink": "#1f2533"
  },
  "21094993": {
-  "olid": 7827531,
-  "colour": "#f89848",
-  "ink": "#fbf7ee"
+  "src": "goodreads",
+  "aspect": 0.658,
+  "colour": "#e8a808",
+  "ink": "#1f2533"
  },
  "21464366": {
-  "olid": 14636359,
+  "src": "goodreads",
+  "aspect": 0.684,
   "colour": "#080808",
   "ink": "#fbf7ee"
  },
  "21983173": {
-  "olid": 1109260,
+  "src": "goodreads",
+  "aspect": 0.719,
   "colour": "#f8f8b8",
   "ink": "#1f2533"
  },
  "22008879": {
-  "olid": 13274634,
-  "colour": "#080818",
+  "src": "goodreads",
+  "aspect": 0.684,
+  "colour": "#080808",
   "ink": "#fbf7ee"
  },
  "22464158": {
-  "olid": 7083755,
-  "colour": "#f8f8d8",
+  "src": "goodreads",
+  "aspect": 0.684,
+  "colour": "#080808",
   "ink": "#fbf7ee"
  },
  "23129659": {
-  "olid": 11301956,
+  "src": "goodreads",
+  "aspect": 0.667,
   "colour": "#484848",
   "ink": "#fbf7ee"
  },
  "23664702": {
-  "olid": 7350360,
+  "src": "goodreads",
+  "aspect": 0.64,
   "colour": "#080808",
   "ink": "#fbf7ee"
  },
  "23995376": {
-  "olid": 3177168,
-  "colour": "#f8f8e8",
+  "src": "goodreads",
+  "aspect": 0.647,
+  "colour": "#f8c838",
   "ink": "#1f2533"
  },
  "25327843": {
-  "olid": 10531739,
-  "colour": "#f8f8f8",
-  "ink": "#fbf7ee"
- },
- "25541028": {
-  "olid": 8463846,
-  "colour": "#080808",
-  "ink": "#fbf7ee"
- },
- "26839419": {
-  "olid": 7883308,
-  "colour": "#f8f8f8",
-  "ink": "#1f2533"
- },
- "27840555": {
-  "olid": 12800616,
-  "colour": "#d8d8c8",
-  "ink": "#1f2533"
- },
- "29844228": {
-  "olid": 15162168,
+  "src": "goodreads",
+  "aspect": 0.644,
   "colour": "#181818",
   "ink": "#fbf7ee"
  },
- "41014688": {
-  "olid": 11008400,
-  "colour": "#989898",
+ "25435981": {
+  "src": "goodreads",
+  "aspect": 0.799,
+  "colour": "#f8f8e8",
+  "ink": "#1f2533"
+ },
+ "25541028": {
+  "src": "goodreads",
+  "aspect": 0.663,
+  "colour": "#080808",
   "ink": "#fbf7ee"
  },
+ "27840555": {
+  "src": "goodreads",
+  "aspect": 0.665,
+  "colour": "#e8d898",
+  "ink": "#1f2533"
+ },
+ "28265240": {
+  "src": "goodreads",
+  "aspect": 0.66,
+  "colour": "#181818",
+  "ink": "#fbf7ee"
+ },
+ "29844228": {
+  "src": "goodreads",
+  "aspect": 0.662,
+  "colour": "#080808",
+  "ink": "#fbf7ee"
+ },
+ "35068105": {
+  "src": "goodreads",
+  "aspect": 0.75,
+  "colour": "#b8a878",
+  "ink": "#1f2533"
+ },
+ "37846923": {
+  "src": "goodreads",
+  "aspect": 0.708,
+  "colour": "#f8f8f8",
+  "ink": "#1f2533"
+ },
+ "41014688": {
+  "src": "goodreads",
+  "aspect": 0.664,
+  "colour": "#f8f8f8",
+  "ink": "#1f2533"
+ },
+ "41724711": {
+  "src": "goodreads",
+  "aspect": 0.704,
+  "colour": "#f8f8f8",
+  "ink": "#1f2533"
+ },
  "41795421": {
-  "olid": 8801612,
-  "colour": "#d86838",
+  "src": "goodreads",
+  "aspect": 0.667,
+  "colour": "#e86838",
   "ink": "#fbf7ee"
  },
  "41795733": {
-  "olid": 8782615,
+  "src": "goodreads",
+  "aspect": 0.665,
   "colour": "#98e8c8",
   "ink": "#1f2533"
  },
+ "43198371": {
+  "src": "goodreads",
+  "aspect": 0.688,
+  "colour": "#481838",
+  "ink": "#fbf7ee"
+ },
+ "46060960": {
+  "src": "goodreads",
+  "aspect": 0.751,
+  "colour": "#f8c828",
+  "ink": "#1f2533"
+ },
+ "46248321": {
+  "src": "goodreads",
+  "aspect": 0.8,
+  "colour": "#f8f8e8",
+  "ink": "#1f2533"
+ },
  "48845304": {
-  "olid": 12784981,
-  "colour": "#a89898",
+  "src": "goodreads",
+  "aspect": 0.87,
+  "colour": "#989898",
+  "ink": "#fbf7ee"
+ },
+ "48995472": {
+  "src": "goodreads",
+  "aspect": 0.804,
+  "colour": "#e8c8a8",
+  "ink": "#1f2533"
+ },
+ "49020683": {
+  "src": "goodreads",
+  "aspect": 0.648,
+  "colour": "#184878",
   "ink": "#fbf7ee"
  },
  "49624566": {
-  "olid": 11287538,
-  "colour": "#383848",
+  "src": "goodreads",
+  "aspect": 0.621,
+  "colour": "#383838",
   "ink": "#fbf7ee"
  },
  "52037104": {
-  "olid": 8315603,
+  "src": "goodreads",
+  "aspect": 0.695,
   "colour": "#080808",
+  "ink": "#fbf7ee"
+ },
+ "53181228": {
+  "src": "goodreads",
+  "aspect": 0.65,
+  "colour": "#f8f8f8",
+  "ink": "#1f2533"
+ },
+ "53326791": {
+  "src": "goodreads",
+  "aspect": 0.641,
+  "colour": "#d8d8a8",
+  "ink": "#1f2533"
+ },
+ "54116222": {
+  "src": "goodreads",
+  "aspect": 0.697,
+  "colour": "#c86828",
   "ink": "#fbf7ee"
  },
  "54189753": {
-  "olid": 6552114,
-  "colour": "#283888",
+  "src": "goodreads",
+  "aspect": 0.628,
+  "colour": "#c8c8c8",
+  "ink": "#1f2533"
+ },
+ "55350872": {
+  "src": "goodreads",
+  "aspect": 0.598,
+  "colour": "#6898b8",
   "ink": "#fbf7ee"
  },
  "55892954": {
-  "olid": 9319360,
-  "colour": "#080808",
-  "ink": "#1f2533"
+  "src": "goodreads",
+  "aspect": 0.652,
+  "colour": "#080818",
+  "ink": "#fbf7ee"
  },
  "55963632": {
-  "olid": 10514910,
+  "src": "goodreads",
+  "aspect": 0.679,
+  "colour": "#f8f8f8",
+  "ink": "#1f2533"
+ },
+ "56331654": {
+  "src": "goodreads",
+  "aspect": 0.696,
+  "colour": "#e89818",
+  "ink": "#1f2533"
+ },
+ "56439848": {
+  "src": "goodreads",
+  "aspect": 0.724,
+  "colour": "#788878",
+  "ink": "#fbf7ee"
+ },
+ "56507829": {
+  "src": "goodreads",
+  "aspect": 0.69,
+  "colour": "#f8f8e8",
+  "ink": "#1f2533"
+ },
+ "56507885": {
+  "src": "goodreads",
+  "aspect": 0.687,
+  "colour": "#882808",
+  "ink": "#fbf7ee"
+ },
+ "56629767": {
+  "src": "goodreads",
+  "aspect": 0.682,
+  "colour": "#08a8c8",
+  "ink": "#fbf7ee"
+ },
+ "56652802": {
+  "src": "goodreads",
+  "aspect": 0.65,
   "colour": "#f8f8f8",
   "ink": "#1f2533"
  },
  "56865129": {
-  "olid": 11675908,
-  "colour": "#184888",
+  "src": "goodreads",
+  "aspect": 0.61,
+  "colour": "#486888",
   "ink": "#fbf7ee"
  },
+ "59530823": {
+  "src": "goodreads",
+  "aspect": 0.667,
+  "colour": "#e8d8c8",
+  "ink": "#1f2533"
+ },
+ "59538765": {
+  "src": "goodreads",
+  "aspect": 0.683,
+  "colour": "#f8b808",
+  "ink": "#1f2533"
+ },
  "59627738": {
-  "olid": 13124216,
+  "src": "goodreads",
+  "aspect": 0.662,
   "colour": "#f8d808",
   "ink": "#1f2533"
  },
  "61992094": {
-  "olid": 14794940,
-  "colour": "#182848",
+  "src": "goodreads",
+  "aspect": 0.662,
+  "colour": "#782838",
   "ink": "#fbf7ee"
  },
  "198980213": {
-  "olid": 6802201,
-  "colour": "#e86808",
+  "src": "goodreads",
+  "aspect": 0.653,
+  "colour": "#e8e8e8",
+  "ink": "#1f2533"
+ },
+ "220515001": {
+  "src": "goodreads",
+  "aspect": 0.655,
+  "colour": "#380808",
+  "ink": "#fbf7ee"
+ },
+ "221910963": {
+  "src": "goodreads",
+  "aspect": 0.666,
+  "colour": "#f85808",
   "ink": "#fbf7ee"
  },
  "245026190": {
-  "olid": 15200851,
+  "src": "goodreads",
+  "aspect": 0.618,
   "colour": "#f8f8f8",
-  "ink": "#fbf7ee"
+  "ink": "#1f2533"
  }
 }

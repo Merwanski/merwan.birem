@@ -99,9 +99,10 @@ for (const b of shown.filter(b => b.shelf !== 'to-read')) {
 }
 for (const s of cats.shelves) if (!libHtml.includes(`${s.label.replaceAll('&', '&amp;')}</span>`)) fail('/library', `shelf "${s.label}" not rendered`);
 const covers = JSON.parse(readFileSync('src/data/book-covers.json', 'utf8'));
-for (const id of Object.keys(covers))
-  for (const dir of ['covers', 'spines'])
-    if (!existsSync(join(DIST, 'library', dir, `${id}.webp`))) fail('book-covers.json', `missing library/${dir}/${id}.webp`);
+for (const [id, c] of Object.entries(covers)) {
+  if (c.src && !existsSync(join(DIST, 'library', 'covers', `${id}.webp`))) fail('book-covers.json', `missing library/covers/${id}.webp`);
+  if (c.spine && !existsSync(join(DIST, 'library', 'spines', `${id}.webp`))) fail('book-covers.json', `missing library/spines/${id}.webp`);
+}
 for (const id of ['stand', 'catalog']) if (!libHtml.includes(`id="${id}"`)) fail('/library', `#${id} missing`);
 for (const [id, n] of Object.entries(notes)) {
   if (!n.summary) continue;

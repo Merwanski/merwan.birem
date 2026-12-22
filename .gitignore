@@ -28,3 +28,7 @@ inbox/projects/
 
 # Goodreads export: holds private reviews/notes, only books.json is committed
 goodreads_library_export*.csv
+
+# Book photos: processed locally (phone photos carry GPS), only public/library/ is committed
+inbox/books/*
+!inbox/books/NEEDED.md

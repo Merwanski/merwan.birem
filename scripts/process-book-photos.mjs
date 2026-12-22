@@ -1,0 +1,107 @@
+/**
+ * Turn your own photos of books into /library images, on your computer.
+ *
+ * Usage:
+ *   1. Put photos in inbox/books/, named with the book's Goodreads id and "front" or "spine",
+ *      e.g. 11468377-spine.jpg or thinking-fast-11468377-front.jpg (inbox/books/NEEDED.md lists every id).
+ *   2. node scripts/process-book-photos.mjs
+ *   3. Commit public/library/ and src/data/book-covers.json.
+ *
+ * Photos are processed locally and inbox/books/ is git-ignored, so the originals never reach
+ * GitHub: phone photos carry GPS (your home) and the output keeps no metadata at all.
+ * Crop close to the book if you can; plain margins around it are trimmed automatically.
+ * Processed originals move to inbox/books/processed/. A spine photographed lying down is turned upright.
+ * Run without photos to just refresh NEEDED.md.
+ */
+
+import { readFileSync, writeFileSync, readdirSync, mkdirSync, renameSync, existsSync } from 'node:fs';
+import { join, extname } from 'node:path';
+import sharp from 'sharp';
+import { saveFront } from './fetch-book-covers.mjs';
+
+const INBOX = 'inbox/books', DONE = join(INBOX, 'processed'), SPINES = 'public/library/spines', OUT = 'src/data/book-covers.json';
+mkdirSync(DONE, { recursive: true });
+mkdirSync(SPINES, { recursive: true });
+
+const books = JSON.parse(readFileSync('src/data/books.json', 'utf8'));
+const notes = JSON.parse(readFileSync('src/data/book-notes.json', 'utf8'));
+const covers = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : {};
+const ids = new Set(books.map(b => b.id));
+
+const hex = ({ r, g, b }) => '#' + [r, g, b].map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
+const lum = ({ r, g, b }) => [r, g, b].map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; })
+  .reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
+
+const photos = readdirSync(INBOX).filter(f => /\.(jpe?g|png|webp|heic|heif|tiff?)$/i.test(f));
+let done = 0;
+for (const file of photos) {
+  const id = file.match(/\d{3,}/g)?.find(n => ids.has(n));
+  const kind = /spine|side|dos|tranche/i.test(file) ? 'spine' : /front|cover|couverture/i.test(file) ? 'front' : null;
+  if (!id || !kind) { console.warn(`skip ${file}: name needs a Goodreads id from NEEDED.md and "front" or "spine"`); continue; }
+
+  const path = join(INBOX, file);
+  let img;
+  try {
+    // rotate() applies the EXIF orientation; trim() cuts plain margins; no metadata is written out
+    img = sharp(await sharp(path).rotate().toBuffer()).trim({ threshold: 30 });
+    await img.clone().metadata();
+  } catch (e) {
+    console.warn(`skip ${file}: cannot read it (${e.message.split('\n')[0]}). HEIC may need converting to JPG first.`);
+    continue;
+  }
+
+  if (kind === 'front') {
+    const entry = await saveFront(await img.toBuffer(), id, 'photo');
+    if (!entry) { console.warn(`skip ${file}: does not look like a front cover (wider than tall?)`); continue; }
+    covers[id] = { ...entry, ...(covers[id]?.spine && { spine: covers[id].spine, spineAspect: covers[id].spineAspect }) };
+  } else {
+    let buf = await img.toBuffer();
+    const { width, height } = await sharp(buf).metadata();
+    if (width > height) buf = await sharp(buf).rotate(90).toBuffer(); // photographed lying down
+    const tall = sharp(buf);
+    const m = await tall.metadata();
+    await tall.clone().resize({ height: 640, withoutEnlargement: true }).webp({ quality: 82 }).toFile(join(SPINES, `${id}.webp`));
+    const { dominant } = await tall.clone().stats();
+    covers[id] = {
+      ...(covers[id] ?? { src: null, aspect: 0.66, colour: hex(dominant), ink: lum(dominant) > 0.35 ? '#1f2533' : '#fbf7ee' }),
+      spine: 'photo',
+      spineAspect: +(m.width / m.height).toFixed(4),
+    };
+  }
+  renameSync(path, join(DONE, file));
+  console.log(`✓ ${kind} of "${books.find(b => b.id === id).title}"`);
+  done++;
+}
+if (photos.length) writeFileSync(OUT, JSON.stringify(covers, null, 1) + '\n');
+
+// ── NEEDED.md: which photos would still help ──
+const EBOOK = /kindle|ebook|audio/i;
+const pile = books.filter(b => b.shelf === 'to-read').sort((a, b) => (b.dateAdded ?? '').localeCompare(a.dateAdded ?? '')).slice(0, 10);
+const list = [...books.filter(b => b.shelf !== 'to-read'), ...pile].filter(b => !notes[b.id]?.hide);
+const row = b => {
+  const c = covers[b.id];
+  const front = !c?.src ? '**needed**' : c.src === 'photo' ? 'your photo' : `ok (${c.src})`;
+  const spine = c?.spine ? 'your photo' : EBOOK.test(b.binding ?? '') ? 'n/a (ebook/audio)' : 'wanted';
+  return `| ${(notes[b.id]?.title ?? b.title).replaceAll('|', '/')} | ${notes[b.id]?.author ?? b.author} | \`${b.id}\` | ${front} | ${spine} |`;
+};
+const head = '| Book | Author | Goodreads id | Front | Spine |\n|---|---|---|---|---|';
+const missingFront = list.filter(b => !covers[b.id]?.src);
+const section = (title, bs) => bs.length ? `### ${title}\n\n${head}\n${bs.map(row).join('\n')}\n` : '';
+writeFileSync(join(INBOX, 'NEEDED.md'), `# Book photos for /library
+
+Generated by \`node scripts/process-book-photos.mjs\` — do not edit by hand.
+
+Name each photo with the book's Goodreads id and \`front\` or \`spine\`, e.g. \`${list[0].id}-spine.jpg\`,
+drop it in this folder and run the script. Photos stay on your computer (this folder is git-ignored);
+only the cleaned, metadata-free images in \`public/library/\` are committed.
+
+**Front** = the cover, straight on. **Spine** = the side you see on a shelf, filling most of the frame.
+Ebooks and audiobooks have no spine, so they are drawn from their cover colour.
+
+Fronts missing: **${missingFront.length}** · spines photographed: **${list.filter(b => covers[b.id]?.spine).length}** of ${list.filter(b => !EBOOK.test(b.binding ?? '')).length} printed books.
+
+${section('Front cover needed', missingFront)}
+${section('On the desk and the shelf (read and reading)', list.filter(b => b.shelf !== 'to-read' && covers[b.id]?.src))}
+${section('On the pile', pile.filter(b => covers[b.id]?.src && !notes[b.id]?.hide))}`.replace(/\n{3,}/g, '\n\n'));
+
+console.log(`${done} photo(s) processed · NEEDED.md: ${missingFront.length} fronts missing`);
