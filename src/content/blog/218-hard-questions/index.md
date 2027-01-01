@@ -12,7 +12,7 @@ tags:
 - difficult-conversations
 - career-growth
 summary: 'A hard question in a meeting feels like an attack, so we answer the attack instead of the question. Four short moves slow the room down first: name the concern you hear ("It sounds like the deadline worries you"), acc...'
-medium_url: ''
+medium_url: 'https://just-merwan.medium.com/how-to-answer-hard-questions-at-work-without-starting-a-fight-7c742f61d143'
 canonical: ''
 hero: ./assets/cover.png
 hero_alt: 'A small bridge of wooden blocks joining two separate stacks: from two sides to one conversation (AI-generated image, FLUX.1 schnell)'

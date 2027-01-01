@@ -12,7 +12,7 @@ tags:
 - ai-agents
 - self-hosted
 summary: 'Three everyday AI tools can run on your own hardware today, and we measured how well. Local dictation is solved for clean speech: faster-whisper transcribed speech with about 4 % of words wrong, faster than real time ...'
-medium_url: ''
+medium_url: 'https://just-merwan.medium.com/how-to-run-private-ai-on-your-own-box-dictation-web-search-and-a-coding-agent-tested-837df5a5c8f1'
 canonical: ''
 hero: ./assets/cover.png
 hero_alt: 'A small AI computer sealed under a glass bell jar: the model stays at home (AI-generated image, FLUX.1 schnell)'

@@ -12,7 +12,7 @@ tags:
 - engineering-leadership
 - critical-thinking
 summary: Your mind has a fast part that answers immediately and a slow part that is supposed to check, but the slow part is lazy. When a question is hard, the fast part often answers an easier one, and you don't notice the swa...
-medium_url: ''
+medium_url: 'https://just-merwan.medium.com/thinking-fast-and-slow-you-answered-an-easier-question-94296d0eb339'
 canonical: ''
 hero: ./assets/cover.png
 hero_alt: Two rods of exactly the same length. The fins make the lower one look longer, and knowing it doesn't help (own render of the Müller-Lyer illusion, which the book uses in chapter 1)

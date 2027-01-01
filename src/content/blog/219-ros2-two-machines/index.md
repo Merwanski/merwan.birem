@@ -12,7 +12,7 @@ tags:
 - zenoh
 - dds
 summary: 'Two ROS 2 machines on the same network normally find each other with no setup. When they don''t, the cause is usually one of three things: a different domain ID, a network that blocks multicast, or two different subnet...'
-medium_url: ''
+medium_url: 'https://just-merwan.medium.com/how-to-connect-ros-2-across-two-machines-discovery-domain-ids-and-zenoh-tested-a812dfce4745'
 canonical: ''
 hero: ./assets/cover.png
 hero_alt: Two small computers on a bench joined by a tin-can telephone, and the string is cut (own 3D render)
