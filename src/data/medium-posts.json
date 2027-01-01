@@ -1,5 +1,61 @@
 [
   {
+    "title": "How to Connect ROS 2 Across Two Machines: Discovery, Domain IDs and Zenoh, Tested",
+    "url": "https://just-merwan.medium.com/how-to-connect-ros-2-across-two-machines-discovery-domain-ids-and-zenoh-tested-a812dfce4745",
+    "date": "2027-01-01",
+    "summary": "",
+    "tags": [
+      "dd",
+      "ros2",
+      "zenoh",
+      "networking"
+    ],
+    "readingTime": null,
+    "image": "https://cdn-images-1.medium.com/max/1024/1*llV5B8CMw1AXuj76uCYodQ.png"
+  },
+  {
+    "title": "How to Answer Hard Questions at Work Without Starting a Fight",
+    "url": "https://just-merwan.medium.com/how-to-answer-hard-questions-at-work-without-starting-a-fight-7c742f61d143",
+    "date": "2026-12-31",
+    "summary": "",
+    "tags": [
+      "engineering-mangement",
+      "communication",
+      "career-growth",
+      "leadership"
+    ],
+    "readingTime": null,
+    "image": "https://cdn-images-1.medium.com/max/1024/1*cVR6MTbEOqP8GtcE9d-TEg.png"
+  },
+  {
+    "title": "How to Run Private AI on Your Own Box: Dictation, Web Search and a Coding Agent, Tested",
+    "url": "https://just-merwan.medium.com/how-to-run-private-ai-on-your-own-box-dictation-web-search-and-a-coding-agent-tested-837df5a5c8f1",
+    "date": "2026-12-31",
+    "summary": "",
+    "tags": [
+      "local-llm",
+      "ai-agent",
+      "speech-recognition",
+      "privacy"
+    ],
+    "readingTime": null,
+    "image": "https://cdn-images-1.medium.com/max/884/1*93awuAQJxvM34Q67YgUm9w.png"
+  },
+  {
+    "title": "What Is Model Compression? Pruning, Quantization and Distillation, Measured on One Model",
+    "url": "https://just-merwan.medium.com/what-is-model-compression-pruning-quantization-and-distillation-measured-on-one-model-8e9ff2071825",
+    "date": "2026-12-19",
+    "summary": "",
+    "tags": [
+      "deep-learning",
+      "edge-ai",
+      "model-compression",
+      "quantization"
+    ],
+    "readingTime": null,
+    "image": "https://cdn-images-1.medium.com/max/1024/1*QAiMlqpoHpyOyQflJ2-28Q.png"
+  },
+  {
     "title": "What Is Anomaly Detection for Visual Inspection?",
     "url": "https://just-merwan.medium.com/what-is-anomaly-detection-for-visual-inspection-b6626b22573c",
     "date": "2026-12-03",
@@ -82,61 +138,5 @@
     ],
     "readingTime": null,
     "image": "https://cdn-images-1.medium.com/max/1024/1*B-DU_9G8dp-ecDLruCQ8YQ.png"
-  },
-  {
-    "title": "Is Manual Labelling Dead? Auto-Labelling for Computer Vision in 2026",
-    "url": "https://just-merwan.medium.com/is-manual-labelling-dead-auto-labelling-for-computer-vision-in-2026-f0e0c9652e4f",
-    "date": "2026-11-07",
-    "summary": "",
-    "tags": [
-      "data-labeling",
-      "machine-learning",
-      "computer-vision",
-      "foundation-models"
-    ],
-    "readingTime": null,
-    "image": "https://cdn-images-1.medium.com/max/1024/1*esnkvpOeyiMnUdaspy7BwQ.png"
-  },
-  {
-    "title": "TensorRT or OpenVINO? One Vision Model, NVIDIA and Intel Hardware, Measured",
-    "url": "https://just-merwan.medium.com/tensorrt-or-openvino-one-vision-model-nvidia-and-intel-hardware-measured-cb671cdf906a",
-    "date": "2026-11-04",
-    "summary": "",
-    "tags": [
-      "tensorrt",
-      "ai",
-      "openvino",
-      "nvidia"
-    ],
-    "readingTime": null,
-    "image": "https://cdn-images-1.medium.com/max/1024/0*0P0iA7b5tVw8uFGM.png"
-  },
-  {
-    "title": "What Is Camera Calibration? Intrinsics, Extrinsics and the Photos That Make or Break It",
-    "url": "https://just-merwan.medium.com/what-is-camera-calibration-intrinsics-extrinsics-and-the-photos-that-make-or-break-it-39d96dfe36f9",
-    "date": "2026-11-01",
-    "summary": "",
-    "tags": [
-      "python",
-      "cameras",
-      "calibration",
-      "robotics"
-    ],
-    "readingTime": null,
-    "image": "https://cdn-images-1.medium.com/max/1024/1*B3o37HWu_m4LiLiEBqYeZQ.png"
-  },
-  {
-    "title": "How to Access an NVIDIA GPU from Docker in 2026",
-    "url": "https://just-merwan.medium.com/how-to-access-an-nvidia-gpu-from-docker-in-2026-507cc7de0737",
-    "date": "2026-10-23",
-    "summary": "Docker Tips & Tricks Series",
-    "tags": [
-      "deep-learning",
-      "artificial-intelligence",
-      "docker",
-      "cuda"
-    ],
-    "readingTime": null,
-    "image": "https://cdn-images-1.medium.com/max/1600/1*JnfeRE0vMuIxZcUCWcIfyg.png"
   }
 ]
