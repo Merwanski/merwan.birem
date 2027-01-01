@@ -1,7 +1,7 @@
 ---
 title: 'How to Run Private AI on Your Own Box: Dictation, Web Search and a Coding Agent, Tested'
 subtitle: 'faster-whisper, SearXNG and OpenCode with local Qwen3 and Qwen4 models on a laptop GPU and a Jetson: what works offline, how fast, and where it still fails'
-date: '2026-12-27'
+date: '2026-12-31'
 article_no: 217
 category: AI & Computer Vision
 pillar: ai-systems
